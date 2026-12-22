@@ -78,13 +78,15 @@ void main(){vec2 p=vP.xz;vec3 V=normalize(uCam-vP);float L=length(uCam-vP);float
  if(wat>.01){vec2 wo=uO2*130.*.35;mat2 r1=mat2(.80,.60,-.60,.80);vec3 na=texture(uNoise,r1*(p-wo)/9.).rgb,nb=texture(uNoise,(p.yx*1.7-wo*1.6)/8.).grb;vec2 sl=((na.rg+nb.rg)-1.)*(.16+.3*g)/(1.+L*.01);vec3 N=normalize(vec3(sl.x,1.,sl.y));
   float fr=.05+.95*pow(1.-max(dot(N,V),0.),4.);vec3 rd=reflect(-V,N);rd.y=abs(rd.y);vec3 wc=mix(vec3(.030,.075,.070),skyc(rd)*vec3(.62,.66,.66),clamp(fr*.8+.1,0.,1.));wc+=SUNC*1.2*pow(max(dot(rd,uSun),0.),160.)*sh;col=mix(col,wc*(.55+.45*sh),wat);}
  o=fin(fog(col,vP),1.);}`];
-// 建物などの固定物 aM: 0帯窓 1個別窓 2ガラス 3窓少 4屋上 5無地 6草の土手 7瓦 9水 10ガラス 11無地 12ひだ+穴 13れんが 14舗装れんが 15小さいタイル(まだら) 16扇の石だたみ 17たて板 18小さいタイル(1色) 19ひだ 20点字ブロック 21四角いブロック(こい目地)
+// 建物などの固定物 aM: 0帯窓 1個別窓 2ガラス 3窓少 4屋上 5無地 6草の土手 7瓦 9水 10ガラス 11無地 12ひだ+穴 13れんが 14舗装れんが 15小さいタイル(まだら) 16扇の石だたみ 17たて板 18小さいタイル(1色) 19ひだ 20点字ブロック 21四角いブロック(こい目地) 25生けがきの葉
 // 12以上は vU をm単位で使う
 const SOLID_FS=LIT+IND+`uniform float uShell;in vec3 vP,vN,vC;in vec2 vU;flat in float vM;
 float hs(vec2 p){return textureLod(uNoise,(floor(p)+.5)/256.,0.).b;}
 float jn(vec2 q,vec2 s,float w){vec2 f=abs(fract(q)-.5)*s,d=fwidth(q)*s;float e=max(d.x,d.y);return max(smoothstep(s.x*.5-w-d.x,s.x*.5-w*.5,f.x),smoothstep(s.y*.5-w-d.y,s.y*.5-w*.5,f.y))*smoothstep(s.y*.8,s.y*.2,e);}
 vec2 hs2(vec2 p){return vec2(hs(p),hs(p+vec2(37.,11.)));}
 vec3 mat2x(vec3 a,vec3 n,float L){float md=smoothstep(90.,25.,L);vec2 u=vU;
+ if(vM>24.5){vec3 an=abs(n);vec2 q=(an.y>.5?vP.xz:an.x>an.z?vP.zy:vP.xy)/.07,i=floor(q);float d1=9.,id=0.,w=fwidth(q.x)+fwidth(q.y);if(L<40.)for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 c=i+vec2(x,y),e=q-c-.1-.8*hs2(c);float t=hs(c+5.)*6.28;e=mat2(cos(t),-sin(t),sin(t),cos(t))*e;float d=length(e*vec2(1.,1.9))+.5*hs(c+9.);if(d<d1){d1=d;id=hs(c+23.);}}
+  float k=smoothstep(1.7,.4,w)*smoothstep(40.,25.,L);float g=texture(uNoise,q/27.).r;a*=.62+.75*g;a*=mix(1.,(.45+1.1*id)*(1.25-.75*d1),k);return mix(a,a*vec3(1.35,1.15,.8),step(.86,id)*k);}
  if(vM<12.5||vM>18.5&&vM<19.5){float fx=fract(u.x/.32),w=fwidth(u.x)/.32,k=smoothstep(1.,.3,w);float r=smoothstep(.0,.12+w,fx)*(1.-smoothstep(.5,.62+w,fx));if(abs(n.y)<.5)a*=mix(.82,.62+.42*r,k);
   if(vM<12.5&&abs(n.y)<.5){float s=smoothstep(.62-w,.66,fx)*(1.-smoothstep(.92,.96+w,fx))*smoothstep(.50,.53,u.y)*(1.-smoothstep(.72,.75,u.y));a=mix(a,vec3(.02,.022,.025),s*mix(.3,.95,k));}
   a*=.86+.2*texture(uNoise,vec2(u.x/3.,u.y/9.)).g;return a;}
@@ -136,8 +138,8 @@ void main(){vec3 n=normalize(vN),V=normalize(uCam-vP);float L=length(uCam-vP);ve
  else if(m==2){vec2 t=vS.x>vS.z?w.yx:w;if(!top)t=w;float pl=floor(t.x/.11);a*=.80+.24*h1(vec2(pl,floor(t.y/1.3+h1(vec2(pl,3.))*4.)))+.14*nz(vec2(t.x*3.,t.y*.22)).r;a*=1.-.35*ln1(t.x/.11,.03);}
  else if(m==3){float pl=floor(q.x/.09);a*=.86+.18*h1(vec2(pl,floor(q.y/1.8+pl*.37)))+.06*nz(q/5.).g;vec2 c=(vQ.xz-.5)*vS.xz;if(vS.z>vS.x)c=c.yx;vec2 b=abs(c);float lw=.035+fwidth(c.x)*.7;
    #define RL(X_,Y_) (step(b.x,X_+lw)*step(b.y,Y_+lw)*step(min(abs(b.x-X_),abs(b.y-Y_)),lw))
-   float l1=max(max(RL(14.,7.5),step(abs(length(c)-1.8),lw)),step(b.x,lw)*step(b.y,7.5));l1=max(l1,step(abs(length(vec2(b.x-12.4,b.y))-6.75),lw)*step(b.x,14.));l1=max(l1,step(8.2,b.x)*RL(14.,2.45));a=mix(a,vec3(.75),l1*.8);
-   vec2 d2=vec2(abs(b.x-6.6),b.y);float l2=step(d2.x,3.05+lw)*step(d2.y,6.7+lw)*step(min(min(abs(d2.x-3.05),abs(d2.y-6.7)),abs(d2.y-1.98)),lw);a=mix(a,vec3(.05,.25,.45),l2*.6);}
+   float l1=max(max(RL(14.,7.5),step(abs(length(c)-1.8),lw)),step(b.x,lw)*step(b.y,7.5));l1=max(l1,step(abs(length(vec2(b.x-12.4,b.y))-6.75),lw)*step(b.x,14.));l1=max(l1,step(8.2,b.x)*RL(14.,2.45));a=mix(a,vec3(.04,.30,.13),l1*.8);
+   vec2 d2=vec2(abs(b.x-6.6),b.y);float l2=step(d2.x,3.05+lw)*step(d2.y,6.7+lw)*step(min(min(abs(d2.x-3.05),abs(d2.y-6.7)),abs(d2.y-1.98)),lw);a=mix(a,vec3(.42,.05,.05),l2*.65);}
  else if(m==4){vec2 t=q/vec2(.91,1.82);float od=mod(floor(q.y/1.82),2.);t.x+=od*.5;a*=.88+.2*nz(vec2(q.x*2.,q.y*24.)/9.).r+.1*h1(t);float e=abs(fract(t.x)-.5);a=mix(a,vec3(.02,.05,.02),smoothstep(.465,.475,e));a*=1.-.5*ln1(t.y,.004);}
  else if(m==5){if(vO.y<-.5){vec2 t=q/.9;a*=1.-.10*max(ln1(t.x,.01),ln1(t.y,.01));vec2 g=vec2(fract(q.x/2.7)*2.7,fract(q.y/3.6)*3.6);if(vC.r>.5){float s=step(.75,g.x)*step(g.x,1.05)*step(.9,g.y)*step(g.y,2.15);add=WARM*1.3*s;a*=1.-s;}else a*=.9+.2*nz(q/3.).r;}}
  else if(m==6&&side&&big>.5){float r=vS.y/5.,y=w.y/r;float fy=fract(y);vec2 id=vec2(floor(w.x/.038),floor(y)+floor(vP.x)*7.);float h=h1(id),h2=h1(id+31.);float bh=.62+.28*h2;vec3 bc=hue(h)*.55+.08;bc=mix(mix(vec3(dot(bc,vec3(.33))),bc,.5)*.85,vec3(.75,.70,.58),step(.62,h2));bc*=.55+.9*sqrt(max(0.,1.-pow(2.*fract(w.x/.038)-1.,2.)));float on=step(.07,fy)*step(fy,bh)*step(.05,h);float fw=smoothstep(.9,.35,fwidth(w.x/.038));a=mix(vec3(.05,.035,.025),mix(vec3(.30,.24,.19),bc,fw),mix(.75,on,fw));a=mix(a,vec3(.42,.30,.17),step(fy,.07));}
