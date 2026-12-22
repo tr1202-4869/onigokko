@@ -38,24 +38,24 @@ function readInput(){let x=0,y=0;if(stick){x=stick.dx;y=stick.dy;const l=Math.hy
 let clock=0,cnt=0,endT=0,sayT=0,atk=null;const parts=[];
 function say(s,t=1.6){const e=$('say');e.textContent=s;e.classList.add('on');sayT=t}
 const RC=['#2f7fd0','#4aa35a','#d9468f','#8a5bd1','#e0b02a','#20a3a0','#f3f1ea','#c9622b'].map(lin),MEC=lin('#e8541e'),OC=[lin('#c8281e'),lin('#2c62b8'),lin('#3d8a3f'),lin('#7a3fa0'),lin('#c9861c')];
-function menu(){vsLeave();state='title';G=null;letGo();show('hud',false);show('pause',false);show('result',false);show('title',true);attract();best()}
+function menu(){bigMap(false);vsLeave();state='title';G=null;letGo();show('hud',false);show('pause',false);show('result',false);show('title',true);attract();best()}
 function best(){const b=save.best[mode+level];put('bestline',b?(mode=='run'?(b.g=='不可'?`いちばん長く逃げた時間　${b.s}秒`:`最高記録　${b.g}　${b.u}単位`):`最高記録　${b.g}　${b.c}人${b.left?`　残り${b.left}秒`:''}`):'まだ記録はありません');
- $('brun').setAttribute('aria-pressed',mode=='run');$('boni').setAttribute('aria-pressed',mode=='oni');for(let i=0;i<3;i++)$('b'+i).setAttribute('aria-pressed',i==level);walkTitle()}
+ $('brun').setAttribute('aria-pressed',mode=='run');$('boni').setAttribute('aria-pressed',mode=='oni');for(let i=0;i<3;i++)$('b'+i).setAttribute('aria-pressed',i==level);walkTitle();misView()}
 $('brun').addEventListener('click',()=>{mode='run';best()});$('boni').addEventListener('click',()=>{mode='oni';best()});for(let i=0;i<3;i++)$('b'+i).addEventListener('click',()=>{level=i;best()});
 function begin(e,g){if(!g&&vsAgain())return;snd.start();letGo();G=g||new Game(S.nav,mode,level);phCast();parts.length=0;state='count';cnt=3.2;endT=0;cam.yaw=Math.PI;cam.pitch=.24;cam.cut=true;lastLook=-9;coinK=0;lastN=null;
  for(const id of['title','pause','result'])show(id,false);show('hud',true);show('count',true);show('bwind',true);txt.count=null;$('say').classList.remove('on');cv.focus({preventScroll:true});if(document.activeElement&&document.activeElement!=cv)document.activeElement.blur();fpBegin();hud(0)}
 for(const id of['bstart','bagain','bagain2'])$(id).addEventListener('click',begin);for(const id of['btitle','bquit'])$(id).addEventListener('click',()=>{snd.start();menu()});
-let before='play';function pause(){if(state!='play'&&state!='count')return;if(G.vs){if(vsMenuOn&&performance.now()-FP.esc<400)return;if(!document.hidden)vsMenu(!vsMenuOn);else if(!G.spec)vsMenu(true);return}before=state;state='pause';letGo();show('pause',true);$('bresume').focus()}
+let before='play';function pause(){if(state!='play'&&state!='count')return;bigMap(false);if(G.vs){if(vsMenuOn&&performance.now()-FP.esc<400)return;if(!document.hidden)vsMenu(!vsMenuOn);else if(!G.spec)vsMenu(true);return}before=state;state='pause';letGo();show('pause',true);$('bresume').focus()}
 function resume(){if(state!='pause')return;snd.start();state=before;show('pause',false);$('bresume').blur();last=0;fpLock()}
 $('bpause').addEventListener('click',pause);$('bresume').addEventListener('click',resume);document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(snd.c)snd.c.suspend().catch(()=>{})}else if(snd.c)snd.c.resume().catch(()=>{})});
 function mute(){save.mute=!save.mute;keep();snd.start();snd.setMute(save.mute);muteView()}
 function muteView(){const b=$('bmute');b.setAttribute('aria-pressed',save.mute);b.setAttribute('aria-label',save.mute?'音を出す':'音を消す');$('wave').setAttribute('d',save.mute?'M16 9l5 6M21 9l-5 6':'M17 9q2 3 0 6')}
 snd.mute=save.mute;muteView();$('bmute').addEventListener('click',mute);
-function finish(){if(G.vs){vsFinish();return}state='end';letGo();show('hud',false);const g=G.grade(),w=G.over.win,run=mode=='run',id=mode+level,o=save.best[id],R=['不可','可','良','優','秀'];const sec=Math.min(TIME,Math.round(G.t)),left=Math.floor(G.left);const rec=run?{g,u:w?G.units:0,s:sec}:{g,c:G.caught,left};
+function finish(){bigMap(false);if(G.vs){vsFinish();return}state='end';letGo();show('hud',false);const g=G.grade(),w=G.over.win,run=mode=='run',id=mode+level,o=save.best[id],R=['不可','可','良','優','秀'];const sec=Math.min(TIME,Math.round(G.t)),left=Math.floor(G.left);const rec=run?{g,u:w?G.units:0,s:sec}:{g,c:G.caught,left};
  const sc=r=>r?R.indexOf(r.g)*1e4+(run?(r.u||0)*10+(r.s||0)/100:r.c*200+(r.left||0)):-1,nw=sc(rec)>sc(o);if(nw){save.best[id]=rec;keep()}
  $('stamp').textContent=g;$('stamp').classList.toggle('long',g.length>1);$('stamp').classList.remove('hit');void $('stamp').offsetWidth;$('stamp').classList.add('hit');
  $('verdict').textContent=run?(w?'2分間、逃げきった':'鬼につかまった'):(w?'全員つかまえた':'時間切れ');
- const left2=G.A.filter(a=>a.kind=='run'&&!a.me&&!a.conv).length,rows=run?[['生きのびた時間',sec+' 秒'],['集めた単位',G.units+' 単位'],['逃げている仲間',left2+' 人'],['むずかしさ',LEVELS[level].n]]:[['つかまえた人数',G.caught+' / 8 人'],['自分でつかまえた',(G.mine||0)+' 人'],['残り時間',left+' 秒'],['むずかしさ',LEVELS[level].n]];
+ const left2=G.A.filter(a=>a.kind=='run'&&!a.me&&!a.conv).length,rows=run?[['生きのびた時間',sec+' 秒'],['集めた単位',G.units+' 単位'],['逃げている仲間',left2+' 人'],...(misOn()?[['ミッション',MIS.done+' 回成功']]:[]),['むずかしさ',LEVELS[level].n]]:[['つかまえた人数',G.caught+' / 8 人'],['自分でつかまえた',(G.mine||0)+' 人'],['残り時間',left+' 秒'],['むずかしさ',LEVELS[level].n]];
  const dl=$('rows');dl.textContent='';for(const[a,b]of rows){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;dl.append(t,d)}
  const need=run?(w?(g=='秀'?'これ以上ない成績です。鬼むずにも挑戦できます。':`あと${{'可':20,'良':40,'優':60}[g]-G.units}単位でひとつ上の成績です。`):(G.wind>0?'突風がまだ残っていました。囲まれたら早めに使うと逃げられます。':'建物の角を曲がると、鬼は見失いやすくなります。')):(w?'残り40秒より早く終えると秀です。':'つかまえた学生と、はさみうちにすると早くつかまります。');$('rnote').textContent=(nw&&g!='不可'?'最高記録です。':'')+need;
  show('result',true);snd.stamp();$('bagain').focus()}
@@ -119,7 +119,8 @@ function mapBase(){base.width=Math.round(GW*GS*BS);base.height=Math.round(GH*GS*
 let mq=0,mz=62;function minimap(){const R=112,dp=Math.min(2,devicePixelRatio||1),W=R*dp;if(mapC.width!=W){mapC.width=mapC.height=W}const g=mapC.getContext('2d'),m=G.me,b=S.nav.bld(m.x,m.z);mz+=((b>=0?30:62)-mz)*.12;const z=W/2/mz,u=mz/62;g.setTransform(1,0,0,1,0,0);g.fillStyle='#17463a';g.fillRect(0,0,W,W);g.translate(W/2,W*.58);g.rotate(cam.yaw+Math.PI);g.scale(z,z);
  g.drawImage(base,GX0-m.x,GZ0-m.z,base.width/BS,base.height/BS);if(b>=0){const q=FLP[b][m.f]||FLP[b][0];g.save();g.translate(GX0-m.x,GZ0-m.z);g.fillStyle='#fffaf0';g.fill(q.o);g.strokeStyle='#e0941a';g.lineWidth=.45;g.stroke(q.t);g.strokeStyle='#4a4033';g.lineWidth=.5;g.stroke(q.p);g.restore()}
  const dot=(o,r,c)=>{g.globalAlpha=o.f==m.f?1:.4;g.fillStyle=c;g.beginPath();g.arc(o.x-m.x,o.z-m.z,r*u,0,TAU);g.fill();g.globalAlpha=1};for(const c of G.coins)if(c.on)dot(c,1.6,b>=0?'#d99a00':'#ffd23a');for(const f of G.fans)if(f.on){dot(f,3.6,'#fff');dot(f,2.5,'#d3301c')}
- for(const a of G.A){if(a.me)continue;if(a.kind=='oni'){dot(a,4.6,'#1d1a16');dot(a,3.6,mode=='run'?'#ff3b1f':'#ff9a3a')}else{dot(a,3.6,'#1d1a16');dot(a,2.7,'#7fd0ff')}}
+ const hide=m.kind=='run',al=hide?pingA():0;if(al>0)for(const o of PING.L){g.globalAlpha=al;g.fillStyle='#1d1a16';g.beginPath();g.arc(o.x-m.x,o.z-m.z,5*u,0,TAU);g.fill();g.fillStyle='#ff3b1f';g.beginPath();g.arc(o.x-m.x,o.z-m.z,3.9*u,0,TAU);g.fill();g.globalAlpha=1}{const p=misGoal();if(p){const dx=p[0]-m.x,dz=p[1]-m.z,l=Math.hypot(dx,dz),k=Math.min(1,mz*.72/l);g.strokeStyle='#fff';g.lineWidth=3.4*u;g.beginPath();g.arc(dx*k,dz*k,5*u,0,TAU);g.stroke();g.strokeStyle=MIS.go.have?'#1f9a5a':'#e08a00';g.lineWidth=2*u;g.stroke()}}
+ for(const a of G.A){if(a.me||a==m||hide&&a.kind=='oni')continue;if(a.kind=='oni'){dot(a,4.6,'#1d1a16');dot(a,3.6,'#ff9a3a')}else{dot(a,3.6,'#1d1a16');dot(a,2.7,'#7fd0ff')}}
  g.setTransform(dp,0,0,dp,W/2,W*.58);g.fillStyle='#fff';g.strokeStyle='#1d1a16';g.lineWidth=1.5;g.rotate(-angd(m.yaw,cam.yaw));g.beginPath();g.moveTo(0,-8);g.lineTo(5.5,6);g.lineTo(0,3);g.lineTo(-5.5,6);g.closePath();g.fill();g.stroke()}
 // いまいる場所の名前
 const HERE={stairs:'階段'};function placeName(m){const n=S.nav,b=n.bld(m.x,m.z);if(b<0){const a=areaAt(m.x,m.z);return a?a+' のあたり':''}const G=IN.B[b],k=n.stair(m.x,m.z)?null:IN.cellAt(b,m.x,m.z,m.f);let r=n.stair(m.x,m.z)?'階段':k?(k.n||TN[k.t]||''):'';r=r.replace(/^[12]階 ?/,'');return G.n+' '+(G.nf>1?(m.f+1)+'階 ':'')+r}
@@ -130,7 +131,7 @@ let lastN=null,plT=0,danger=0,coinK=0;
 function hud(dt){if(G.spec){vsWatchHud(dt);return}const g=G,left=Math.ceil(g.left);put('time',String(left));$('time').classList.toggle('last',left<=20);const sc=g.vs?`${mode=='run'?'逃げる':'鬼'}　${g.units}単位`:mode=='run'?g.units+' 単位':`あと ${g.A.filter(a=>a.kind=='run').length} 人`;put('score',sc);plT-=dt;if(plT<=0){plT=.4;put('place',placeName(g.me))}
  put('windn','あと'+g.wind);if($('bwind').disabled!=(g.wind<=0))$('bwind').disabled=g.wind<=0;const st=g.me.sta.toFixed(2);if(txt.sta!=st){txt.sta=st;$('bdash').style.setProperty('--sta',st)}$('bdash').classList.toggle('tired',!!g.me.tired);$('bdash').classList.toggle('on',!!g.me.dash);
  let nd=99;if(mode=='run')for(const o of g.onis())if(!(o.stun>0))nd=Math.min(nd,Math.hypot(o.x-g.me.x,o.z-g.me.z)+(o.f!=g.me.f?9:0));danger+=((state=='play'?1-ss(4,20,nd):0)-danger)*Math.min(1,dt*5);const dv=(danger*(calm?.6:.62+.3*Math.sin(clock*9))).toFixed(2);if(txt.dv!=dv){txt.dv=dv;$('danger').style.opacity=dv}
- if(mq++%3==0)minimap();arrows();if(g.vs)vsHud()}
+ if(mq++%3==0)minimap();arrows();extraHud();if(g.vs)vsHud()}
 
 // ---------- 出来事 ----------
 function events(){for(const e of G.ev){const k=e[0];if(k=='vs')vsEvent(e);
@@ -154,12 +155,12 @@ function frame(now){if(dead)return;requestAnimationFrame(frame);if(state=='load'
   if(sayT>0&&(sayT-=dt)<=0)$('say').classList.remove('on');
   if(state=='title')attractStep(dt);
   else if(state=='count'){const a=Math.ceil(cnt-.2);cnt-=dt;const b=Math.ceil(cnt-.2);const s=b>0?String(Math.min(3,b)):'';if(txt.count!=s&&s){$('count').classList.remove('word');put('count',s);snd.tick()}for(const q of G.A){q.ph+=dt*1.6}if(b<=0){state='play';show('stick',true);$('count').classList.add('word');put('count',G.spec?'スタート':mode=='run'?'逃げろ':'追え');goT=.8;snd.go()}}
-  else if(state=='play'){const i=walkInput(readInput());let r=dt;while(r>1e-5&&state=='play'){const h=Math.min(r,1/60);G.step(h,i);r-=h;if(G.over)break}steps();events()}
+  else if(state=='play'){const i=walkInput(readInput());let r=dt;while(r>1e-5&&state=='play'){const h=Math.min(r,1/60);G.step(h,i);r-=h;if(G.over)break}misStep();steps();events()}
   else if(state=='over'){const sl=dt*.35;for(const a of G.A){if(!a.down&&!a.cheer){a.v=0;a.ph+=dt*1.6}if(a.cheer){a.v=0;a.ph+=dt*7}}endT-=dt;if(endT<=0)finish()}
   if(goT>0&&(goT-=dt)<=0)show('count',false);
   if(G){camera(dt);if(state!='end')hud(dt)}}
  const g=G?G.gust:0;gustV=mix(gustV,g,Math.min(1,dt*7));const w=.05+gustV*1.7;/* 風はふかせない。突風ボタンのときだけ少しの間ゆれる */if(state!='pause')trav+=dt*(1+28*gustV);snd.run(dt,state=='play'&&mode!='walk',danger);
- drawParts(state=='pause'?0:dt);actors(state=='pause'?0:dt);const m=G?G.me:atk?atk.A[0]:{x:0,z:0};S.render(cv.width,cv.height,cam,{t:wT,w,travel:trav,dust:gustV*.35,flash:0,cloud:clock*2,leaves:cam.in?0:gustV*3400,focus:[m.x,fpOn()?0:1,m.z],lod:low?45:70,tuft:scale<.75||cam.in?0:1,streak:0,act:G?G.A:atk?atk.A:[],dt:state=='pause'?0:dt});cam.cut=false}
+ drawParts(state=='pause'?0:dt);actors(state=='pause'?0:dt);misDraw();const m=G?G.me:atk?atk.A[0]:{x:0,z:0};S.render(cv.width,cv.height,cam,{t:wT,w,travel:trav,dust:gustV*.35,flash:0,cloud:clock*2,leaves:cam.in?0:gustV*3400,focus:[m.x,fpOn()?0:1,m.z],lod:low?45:70,tuft:scale<.75||cam.in?0:1,streak:0,act:G?G.A:atk?atk.A:[],dt:state=='pause'?0:dt});cam.cut=false}
 let goT=0;
 // ---------- 読みこみ ----------
 let gen=null,ls=0;function loadStep(){try{if(!gen){if(ls++<2)return;gl=cv.getContext('webgl2',{antialias:!low,alpha:false,stencil:true,powerPreference:'high-performance'});if(!gl){fail('この端末のブラウザでは3Dの画面を出せませんでした。');return}size();gen=createScene(gl,{low})}const r=gen.next();if(!r.done)$('loadfill').style.transform=`scaleX(${r.value})`;else{S=r.value;mapBase();show('load',false);menu();vsAuto();window.oni={get G(){return G},get S(){return S},get state(){return state},cam}}}catch(e){console.error(e);fail('読みこみに失敗しました。もう一度ためしてください。')}}

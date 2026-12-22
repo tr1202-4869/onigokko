@@ -23,7 +23,7 @@ function site(){if(SITE)return SITE;const m=new Mesh(),hi=[],lo=[],hf=[],pt=[],n
  // 階段つきの台の、階段の部分。n段、1段の高さ T/n、奥行き w。e=[西,北,東,南] に階段があるか
  const steps=(x0,z0,x1,z1,T,n,w,e,col,mt)=>{for(let i=0;i<n-1;i++){const o=w*(n-1-i);b(x0-e[0]*o,z0-e[1]*o,x1+e[2]*o,z1+e[3]*o,0,T*(i+1)/n,col,mt)}const R=w*n;const X=[],Z=[];if(e[0])X.push(x0-R);X.push(x0,x1);if(e[2])X.push(x1+R);if(e[1])Z.push(z0-R);Z.push(z0,z1);if(e[3])Z.push(z1+R);
   hf.push({a:A,step:[x0,z0,x1,z1,T,R],e,r:[X[0],Z[0],X[X.length-1],Z[Z.length-1]]})};
- const paint=(k,...P)=>{for(const p of P)pt.push([k,p.length==4&&!p[0].length?rc(...p):p.map(q=>W(...q))])},notree=(...r)=>nt.push(rc(...r)),tree=(x,z,h,kind,col)=>{const p=W(x,z);tr.push([p[0],0,p[1],h,...col,kind])};
+ const paint=(k,...P)=>{for(const p of P)pt.push([k,p.length==4&&!p[0].length?rc(...p):p.map(q=>W(...q))])},notree=(...r)=>nt.push(rc(...r)),ntp=P=>nt.push(P),tree=(x,z,h,kind,col)=>{const p=W(x,z);tr.push([p[0],0,p[1],h,...col,kind])};
  const plate=(x,y,z,n,t,k,sc,bi)=>{const p=W(x,z),q=W(...n);IN.plates.push([p[0],y,p[1],Math.atan2(q[0],q[1]),t,k,bi,sc])};
  // 多角形の低い当たり、平らな多角形、丸い帯(石だたみ)、丸い壁。角度は度、c はまん中。N は1周の分け方
  const LP=P=>lo.push(P.map(q=>W(...q))),HP=P=>hi.push(P.map(q=>W(...q))),up=[0,1,0];
@@ -36,7 +36,7 @@ function site(){if(SITE)return SITE;const m=new Mesh(),hi=[],lo=[],hf=[],pt=[],n
  // 街灯: 細い柱と、丸く平たい笠
  const lamp=(x,z,h=4.4)=>{const w=W(x,z);m.box(w[0],w[1],.11,.11,0,0,h,lin('#7d8488'),5);for(const[r,y,q,c]of[[.16,h-.1,.18,'#d8d6cc'],[.42,h+.06,.10,'#7d8488'],[.22,h+.16,.06,'#8b9296']]){const P=[];for(let i=0;i<10;i++)P.push([w[0]+Math.cos(i*.62832)*r,w[1]+Math.sin(i*.62832)*r]);m.prism(P,y,y+q,lin(c),5)}L(x-.1,z-.1,x+.1,z+.1)};
  const S=(a,fn)=>{A=a*Math.PI/180;fn()};
- const D={LP,HP,poly,pol,ring,arc,lamp,b,H,L,f,bal,rail,field,steps,paint,notree,tree,plate,W,m,rnd:(()=>{let s=77;return()=>{s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0;s^=s>>>13;return(s>>>0)/4294967296}})()};
+ const D={LP,HP,poly,pol,ring,arc,lamp,b,H,L,f,bal,rail,field,steps,paint,notree,ntp,tree,plate,W,m,rnd:(()=>{let s=77;return()=>{s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0;s^=s>>>13;return(s>>>0)/4294967296}})()};
  for(const[a,fn]of SITES)S(a,()=>fn(D));
  return SITE={m,hi,lo,hf,pt,nt,tr}}
 // 地面(1階)の高さ。site() の台や階段の上だけ 0 でない
@@ -487,11 +487,11 @@ const SITES=[
 [-10.6,({b,H,L,HP,poly,f,bal,paint,notree,W,m,rnd})=>{
  const wh='#e4e3df',dk='#2b353b',gy='#838a8c',FL=(k0,k1,g)=>{for(let k=k0;k<=k1;k++)g(k*3.8)};
  bal(0,149.2,1,93.4,171.2,1,6,26.6,{d:1.2,p:'#e6e5e1',w:'#d3d2cc',st:6.5,mt:11});for(const x of[107,117.6,128.6]){f(0,149.2,1,x,x+4.4,1.22,1.36,7.6,26,gy,19)}
- b(85,142,90.6,149.1,26.6,30.4,wh,11,11,'#9b7a72');b(138.4,141,145,148,26.6,30.2,wh,11,11,'#9b7a72');for(let i=0;i<8;i++){const x=95+i*5+rnd();b(x,137+rnd(),x+2,140+rnd(),26.6,28+rnd()*.4,'#a9adab',11)}
+ b(85,142,90.6,149.1,26.6,30.4,wh,11,11,'#a3adb5');b(138.4,141,145,148,26.6,30.2,wh,11,11,'#a3adb5');for(let i=0;i<8;i++){const x=95+i*5+rnd();b(x,137+rnd(),x+2,140+rnd(),26.6,28+rnd()*.4,'#a9adab',11)}
  f(1,80.2,-1,131.4,149,0,.5,4.6,12.4,gy,19);FL(3,6,y=>{if(y>12)f(1,80.2,-1,141.2,142.5,0,.04,y+1.2,y+2.5,dk,10)});
  // 西の3階の棟と、その上の1階ぶん
  for(let i=0;i<5;i++)for(const y of[6.5,9.7])f(1,80.2,-1,150+i*7,155.4+i*7,0,.04,y,y+.7,dk,10);
- b(82,169.4,92.6,183,11.4,15.4,wh,11,11,'#9b7a72');f(1,82,-1,171,176.5,0,.04,13.1,13.9,dk,10);
+ b(82,169.4,92.6,183,11.4,15.4,wh,11,11,'#a3adb5');f(1,82,-1,171,176.5,0,.04,13.1,13.9,dk,10);
  // 赤い屋根の低い棟の、灰色の細かい格子
  f(1,66,-1,148.6,170.2,.05,.16,.7,4.3,'#5a6063',19);f(0,170.6,1,66.4,79.8,.05,.16,.7,4.3,'#5a6063',19);
  // 南の棟: バルコニーと暗い格子
