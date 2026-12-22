@@ -3,7 +3,7 @@
 //  nav.dist(x,z,f) いちばん近い壁や物までの距離(m)  nav.wd(x,z,f) 壁だけの距離  nav.y(x,z,f) 床の高さ
 //  nav.clear(ax,az,bx,bz,r,f) まっすぐ通れるか  nav.path(ax,az,af,bx,bz,bf) 道の点 [[x,z,f],...]
 //  nav.settle(o) 階段にいるときの階と高さ(o.f,o.y)を決める  nav.bld(x,z) 建物の番号(外は-1)
-const START=[-8,72];
+const START=[-16.5,77];
 const YARD=[[-193.3,-337],[-45,-337],[-24,-308],[-12,-291],[93.5,-288],[94,-166],[98,-141],[114,-131],[190,-129],[270,-127],[285,-103],[299,-42],[307,20],[313,120],[313,244],[262,246],[196,247],[104,251],[86,276],[30,279],[-40,298],[-96,293],[-117,285],[-137,276.5],[-146,270.5],[-153,259.2],[-159.4,249.8],[-164.4,239.8],[-169.4,230.8],[-174.8,221.8],[-179.3,211.8],[-183.8,199.8],[-186.8,189.8],[-189.8,179.8],[-191.3,170],[-192.3,155],[-193.3,130]];
 const GX0=-204,GZ0=-350,GS=.5,GW=1048,GH=1312,NS=2,NW=262,NH=328;
 const IN=makeInterior(),STAIRS=IN.B.flatMap((G,b)=>G.segs.map(s=>({...s,b})));
@@ -29,7 +29,7 @@ function makeNav(maps,trees,carL){
  {const an=Math.atan2(37,-19),n=[-Math.sin(an),Math.cos(an)],bx=(x,z,w,d,a)=>polySD(s0,[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[x+(u*Math.cos(a)-v*Math.sin(a))/2,z+(u*Math.sin(a)+v*Math.cos(a))/2]),3);for(const s of[-1,1]){bx(-147.5+n[0]*s*6.4,287.5+n[1]*s*6.4,Math.hypot(19,37)+3,.5,an);bx(-133+n[0]*s*8.6,258+n[1]*s*8.6,3.6,1.1,an+Math.PI/2)}}
  const disc=(x,z,r,R)=>{const i0=Math.max(0,Math.floor((x-R-GX0)/GS)),i1=Math.min(GW-1,Math.ceil((x+R-GX0)/GS)),j0=Math.max(0,Math.floor((z-R-GZ0)/GS)),j1=Math.min(GH-1,Math.ceil((z+R-GZ0)/GS));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(GX0+i*GS-x,GZ0+j*GS-z)-r,k=j*GW+i;if(d<s0[k])s0[k]=d}};
  for(const t of trees)disc(t[0],t[2],.024*t[3]+.12,3);
- disc(-36.8,87.6,8.5,13);
+ disc(...FX,5.1,13);
  // 水面
  const wat=(i,j)=>!B[j*GW+i]&&maps.A[(clamp(Math.round((GZ0+j*GS+512)*2-.5),0,NT-1)*NT+clamp(Math.round((GX0+i*GS+512)*2-.5),0,NT-1))*4+2]>127;
  for(let j=1;j<GH-1;j++)for(let i=1;i<GW-1;i++)if(wat(i,j)){const k=j*GW+i;if(wat(i-1,j)&&wat(i+1,j)&&wat(i,j-1)&&wat(i,j+1)){s0[k]=Math.min(s0[k],-.6)}else disc(GX0+i*GS,GZ0+j*GS,.45,3)}
@@ -63,7 +63,7 @@ function makeNav(maps,trees,carL){
  for(const s of STAIRS){const pt=(q,f)=>add(s.o[0]+s.u[0]*q,s.o[1]+s.u[1]*q,f,3);if(s.fl>0&&s.fl<s.L)lnk.push(s.L>5?[pt(3,0),pt(5,1),pt(-1,0),pt(1,0),pt(7,1),pt(9,1)]:[pt(.93,0),pt(s.L-.93,1)]);else for(const q of[-.8,.6,1.9,3.1,4.4])pt(q,s.fl<0?1:0)}
  let N=X.length;const bk=[new Map(),new Map()],bkey=(x,z)=>((z-GZ0)/NS|0)*NW+((x-GX0)/NS|0);for(let i=0;i<N;i++){const m=bk[F[i]],k=bkey(X[i],Z[i]);if(!m.has(k))m.set(k,[]);m.get(k).push(i)}
  const nb=Array.from({length:N},()=>[]);
- for(let j=1;j<NH-1;j++)for(let i=1;i<NW-1;i++){const a=own[j*NW+i];if(a<0)continue;for(const[p,q]of[[1,0],[0,1],[1,1],[-1,1]]){const b=own[(j+q)*NW+i+p];if(b<0||p&&q&&(own[j*NW+i+p]<0||own[(j+q)*NW+i]<0))continue;nb[a].push(b);nb[b].push(a)}}
+ for(let j=1;j<NH-1;j++)for(let i=1;i<NW-1;i++){const a=own[j*NW+i];if(a<0)continue;for(const[p,q]of[[1,0],[0,1],[1,1],[-1,1]]){const b=own[(j+q)*NW+i+p];if(b<0||p&&q&&(own[j*NW+i+p]<0||own[(j+q)*NW+i]<0)||!clear(X[a],Z[a],X[b],Z[b],.46,0))continue;nb[a].push(b);nb[b].push(a)}}
  for(let i=nOut;i<N;i++){const cx=(X[i]-GX0)/NS|0,cz=(Z[i]-GZ0)/NS|0,m=bk[F[i]];for(let b=-2;b<3;b++)for(let a=-2;a<3;a++)for(const k of m.get((cz+b)*NW+cx+a)||[]){if(k>=i&&k>=nOut||k==i)continue;const d=Math.hypot(X[i]-X[k],Z[i]-Z[k]);if(d>4.1||!clear(X[i],Z[i],X[k],Z[k],.46,F[i]))continue;nb[i].push(k);nb[k].push(i)}}
  for(const[a,b]of lnk){nb[a].push(b);nb[b].push(a)}
  // 行けない点を消して、つなぎ直す

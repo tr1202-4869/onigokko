@@ -4,12 +4,25 @@
 const FH=3.8,CH=3.3,SL=8,SW=1.25;
 const rotA=(x,z,a)=>[x*Math.cos(a)-z*Math.sin(a),x*Math.sin(a)+z*Math.cos(a)];
 const TN={class:'講義室',lab:'実験室',office:'研究室',jimu:'事務室',pc:'情報演習室',wood:'木工室',metal:'金工室',art:'美術室',music:'音楽室',piano:'練習室',stacks:'書架',read:'閲覧室',cafe:'食堂',kitchen:'ちゅうぼう',shop:'売店',court:'コート',dojo:'柔道場',kendo:'剣道場',seats:'ホール',seminar:'演習室',fit:'トレーニング室',lobby:'ホール',cor:'ろうか',stair:'階段',store:'準備室',meas:'測定室',change:'更衣室',pass:'通りぬけ通路',prac:'実習室'};
+// 図書館の窓 (写真と空からの写真)。面 'ax,c,向き' ごとに [左,右,下,上]。外がわの枠は site.js がこの表から作る
+const LW=(()=>{const o={},add=(k,L)=>(o[k]=o[k]||[]).push(...L),row=(a,b,n,w,y0,y1)=>Array.from({length:n},(_,i)=>{const u=a+(b-a)*(n>1?i/(n-1):.5);return[u-w/2,u+w/2,y0,y1]});
+ add('0,47.6,1',[...row(-52.6,-34.4,7,1.7,.9,2.9),...row(-13.2,-1.2,5,1.7,.9,2.9),...row(-52.6,-.9,19,1.7,4.7,6.9),...row(-52.6,-.9,19,1.7,8.5,10.7),[-31.4,-26.5,.1,2.95],[-26.1,-25.02,.1,2.7],[-21.58,-20.6,.1,2.7],[-20.5,-16.1,.1,2.95]]);
+ for(const x of[-68.3,-64.4,-60.5])add('0,47.6,1',[[x-.45,x+.45,.4,3.2]]);for(const y of[[4.5,6.9],[8.1,10.7]])add('0,47.6,1',[[-70.3,-55.9,...y]]);
+ add('0,9.4,-1',[...row(-51,-.8,13,1.7,4.7,6.9),...row(-51,-.8,13,1.7,8.5,10.7),...row(-51,-38.4,4,1.7,.9,2.9),...row(-30,-.8,8,1.7,.9,2.9),[-70.3,-55.9,4.5,6.9],[-70.3,-55.9,8.1,10.7],...row(-68,-58,3,1.7,.9,2.9)]);
+ add('1,1,1',[...row(32.7,45.3,4,2.1,.8,2.9),...row(32.7,45.3,4,2.1,4.7,6.8),...row(32.7,45.3,4,2.1,8.6,10.7),...row(10.9,18,4,1.4,9,10.4),[10.2,18.9,4.9,6.5],...row(11.2,16,2,1.7,.9,2.9)]);
+ add('1,-3,1',[[19.8,24.1,4,7],[27.5,30.2,4,7],[19.8,30.2,7.1,11.2],[19.8,24.1,.1,3.2],[27.5,30.2,.1,3.2]]);
+ for(const y of[[4.5,6.9],[8.1,10.7]])add('1,-71,-1',[[10.4,46.6,...y]]);add('1,-71,-1',[...row(12,23,3,1.7,.9,2.9),...row(33,45,3,1.7,.9,2.9)]);return o})();
+const libWin=s=>(LW[s.ax+','+s.c+','+s.s]||[]).filter(w=>w[0]>=s.u0-.05&&w[1]<=s.u1+.05&&w[2]>=s.y0-.01);
 const EB=[
-{k:'lib',n:'図書館',a:-10.3,h:12,c:'#cfc3b2',st:1,roof:'#50575e',R:[[-54.4,9.4,1,47.6],[-71,9.4,-54.4,47.6,8.2,'#d9dcdc','#ece9e1'],[1,20.4,6,31.8,4.2,'#8a5f55','#9a6a5c',1]],D:[[6,26],[-22,47.6],[-71,28],[-35,9.4]],
- P:F=>{const f=F.f;if(!f)F.c([1,20.4,6,31.8],'lobby',1);if(!f){F.c([-16,18,1,34],'lobby',1);F.c([-16,9.4,1,18],'seminar');F.c([-16,34,1,47.6],'pc',0,'ラーニングコモンズ')}else{F.c([-16,18,1,34],'read',1);F.c([-16,9.4,1,18],'office');F.c([-16,34,1,47.6],'read')}
+{k:'lib',n:'図書館',a:-10.3,h:12,c:'#5f3b32',st:13,roof:'#50575e',rb:1,win:libWin,cap:'#b58a80',R:[[-54.4,9.4,-3,47.6],[-3,9.4,1,19.5],[-3,30.5,1,47.6],[-71,9.4,-54.4,47.6,12,'#8f9290','#574239']],D:[[-3,25.8,{np:1,hh:2.7}],[-3,25.8,{f:1,np:1,hh:2.7}],[-23.3,47.6,{w:1.65,np:1,hh:2.7}],[-71,28],[-35,9.4]],
+ // 東の外階段: 南と北から上がる2本、まん中のおどり場、西へもう1本のぼると2階の入口の前に出る
+ ext:[{r:[-3.2,20.2,8,31.2],s:[8,25.4,12.6,28.6],q:[]}],sg:[[14.2,34,0,-1,5.4,0,2.3,1.5,99],[14.2,20,0,1,5.4,0,2.3,1.5,99],[14.2,28.6,0,-1,3.2,2.3,2.3,1.6,99],[12.6,27,-1,0,4.6,2.3,3.8,1.6,2.2]],
+ npt:[[6.6,27,1],[4.2,25.8,1],[4.6,28.9,1],[4.6,22.8,1]],
+ pw:[[1,-3,20,8.2,20.2],[1,8,20,8.2,25.4],[1,8,28.6,8.2,31.4],[1,1,31.2,8.2,31.4],...[0,1].flatMap(f=>[[f,8,25.2,12.7,25.4],[f,8,28.6,12.7,28.8]]),[0,15.7,20,15.9,34],[0,12.5,20,12.7,25.4],[0,12.5,28.6,12.7,34],[0,8,25.4,9.2,28.6],[1,11.4,25.2,12.7,28.8]],
+ P:F=>{const f=F.f;F.c([-16,19.5,-3,30.5],f?'read':'lobby',1);F.c([-3,9.4,1,19.5],f?'office':'seminar');F.c([-16,9.4,-3,19.5],f?'office':'seminar');F.c([-16,30.5,1,47.6],f?'read':'pc',0,f?'':'ラーニングコモンズ');
   F.c([-54.4,9.4,-16,24],'stacks',1);F.c([-54.4,24,-16,33],'lobby',1);F.c([-54.4,33,-16,47.6],f?'stacks':'read',1);F.st(-51,28.5,0,1);F.st(-22,28.5,0,-1);
   F.c([-71,9.4,-54.4,22],f?'seminar':'pc');F.c([-71,22,-54.4,34],'lobby',1);F.c([-71,34,-54.4,47.6],f?'office':'read')}},
-{k:'hall',n:'講堂',a:-11.2,h:11,c:'#b9836c',st:3,roof:'#5b2f2a',fl:1,R:[[-14,-11.6,10.9,6],[-14,6,2,9.1,5]],D:[[7.6,6],[0,-11.6],[-14,7.5],[2,7.5]],P:F=>{F.c([-14,-11.6,10.9,6],'seats',0,'大ホール');F.c([-14,6,2,9.1],'lobby',1)}},
+{k:'hall',n:'講堂',a:-11.2,h:11,c:'#6a4236',st:3,roof:'#4a3531',fl:1,R:[[-14,-11.6,10.9,6],[-14,6,2,9.1,5]],D:[[7.6,6],[0,-11.6],[-14,7.5],[2,7.5]],P:F=>{F.c([-14,-11.6,10.9,6],'seats',0,'大ホール');F.c([-14,6,2,9.1],'lobby',1)}},
 {k:'gym',n:'体育館',a:-10.8,h:12.5,c:'#dfe0dc',st:3,roof:'#aeb4b6',fl:1,R:[[47.4,-250.6,113.4,-215.6],[42.8,-261.4,75.8,-250.6,6,'#9aa1a4'],[66.7,-215.6,107.3,-204,6,'#9aa1a4'],[52.5,-204,106.7,-186.2,8.5]],D:[[66.7,-210],[47.4,-233],[113.4,-233],[79.5,-186.2],[59,-261.4],[52.5,-195]],
  P:F=>{F.c([47.4,-250.6,113.4,-215.6],'court',0,'アリーナ');F.w([42.8,-261.4,75.8,-250.6],'x',-254,3.4,[[12,'R','store:12:器具庫'],[8.4,'H'],['*','R','seminar:13:更衣室']]);F.c([66.7,-215.6,91,-204],'lobby',1);F.c([91,-215.6,107.3,-204],'fit');F.c([52.5,-204,76,-186.2],'dojo');F.c([76,-204,83,-186.2],'lobby',1);F.c([83,-204,106.7,-186.2],'kendo')}},
 {k:'edu',n:'教育学部',a:-10.07,h:26.6,c:'#c2bdb2',st:0,roof:'#5e4842',R:[[-131,-68,-80.6,-50.8],[-80.6,-68,-64,-50.8],[-142.6,-68,-131,-50.8,22.8,'#b9b8b2'],[-64,-68,-41.6,-50.8,22.8,'#b9b8b2'],[-80.6,-50.8,-41.6,-47.7,7.6,'#8a5a4c'],[-80.6,-47.7,-41.6,-44.6,3.8,'#8a5a4c','',1],[-139,-50.8,-131.6,-48,4.2,'#8c9aa5','',1],[-95.4,-72,-91.2,-68,8.2,'#c9ccca','#e6e1d6'],[-95.4,-50.8,-92.8,-45.9,7.7,'#d8dcdb','#e6e1d6'],
@@ -73,10 +86,10 @@ function makeInterior(){const out=[],plates=[];
     const rooms=(a,b,c,d,T)=>{if(!T||d-c<1.5)return;const[t,m,n]=T.split(':'),k=Math.max(1,Math.round((b-a)/m));for(let i=0;i<k;i++)F.c(rc(a+(b-a)*i/k,a+(b-a)*(i+1)/k,c,d),t,0,n)};
     S.forEach((s,i)=>{const e=i==S.length-1?u1:u+(s[0]=='*'?L:+s[0]);if(s[1]=='H')F.c(rc(u,e,v0,v1),'lobby',1);else{F.c(rc(u,e,c0,c0+cw),'cor',1);if(s[1]=='R'){rooms(u,e,v0,c0,s[2]);rooms(u,e,c0+cw,v1,s[3])}
       else{const lo=s[2]=='lo',c=lo?v0:c0+cw,d=lo?c0:v1;F.c(rc(u,e,c,d),'stair',1);const v=lo?c+1.55:d-1.55,m=(u+e)/2;if(!f)G.stairs.push(X?{x:m-SL/2,z:v,ax:0,d:1}:{x:v,z:m-SL/2,ax:1,d:1});if(lo)rooms(u,e,c0+cw,v1,s[3]);else rooms(u,e,v0,c0,s[3])}}u=e})}};b.P(F)}
-  if(nf<2)G.stairs=[];if(b.man)techStairs(G);
+  if(nf<2)G.stairs=[];if(b.man)techStairs(G);if(b.ext){G.ext=b.ext;G.pts=b.npt}
   // 階段: s=0(下)からs=8(上)へ。ax0はx方向、1はz方向。d=-1は逆向き
   for(const s of G.stairs){const lo=s.ax?s.z:s.x;s.p0=s.d>0?lo:lo+SL;s.c=s.ax?s.x:s.z;const lx=q=>s.ax?[s.c,s.p0+q*s.d]:[s.p0+q*s.d,s.c];const A=rotA(...lx(0),a),B=rotA(...lx(1),a);s.o=A;s.u=[B[0]-A[0],B[1]-A[1]];s.hw=s.w||SW;s.r=s.ax?[s.c-s.hw,lo,s.c+s.hw,lo+SL]:[lo,s.c-s.hw,lo+SL,s.c+s.hw];s.lx=lx}
-  if(!G.segs)G.segs=[];for(const s of G.stairs)G.segs.push({o:s.o,u:s.u,L:SL,y0:0,y1:FH,hw:s.hw,fl:SL/2});G.hole=G.hole||G.stairs.map(s=>s.r);
+  if(!G.segs)G.segs=(b.sg||[]).map(([x,z,dx,dz,L,y0,y1,hw,fl])=>({o:rotA(x,z,a),u:rotA(dx,dz,a),L,y0,y1,hw,fl}));for(const s of G.stairs)G.segs.push({o:s.o,u:s.u,L:SL,y0:0,y1:FH,hw:s.hw,fl:SL/2});G.hole=G.hole||G.stairs.map(s=>s.r);
   const I=G.inst,W=(x,z)=>rotA(x,z,a);
   // 絵の箱: 建物の向きにそろえた直方体 (x0,z0,x1,z1,y0,y1)
   const cube=(L,f,x0,z0,x1,z1,y0,y1,col,mat)=>{const p=W((x0+x1)/2,(z0+z1)/2);L.push(p[0],y0,p[1],-a,x1-x0,y1-y0,z1-z0,mat+32*f,col[0],col[1],col[2],0)};
@@ -114,12 +127,13 @@ function makeInterior(){const out=[],plates=[];
      if(!f)cube(I,f,...c.r,.0,.04,col,m);else for(const q of cutR(c.r,hole))cube(I,f,...q,y-.12,y,col,m);
      for(const q of(f==0&&nf>1&&Rh.fl>1?cutR(c.r,hole):[c.r]))cube(I,f,...q,y+top,y+top+.08,b.man&&c.o&&!(LOWC+' tlnk0 tlnk4 tx').split(' ').includes(c.t)?LC('#b8b3a6'):CLR.white,b.man?(top==LOW||c.t.startsWith('t213')?24:c.o||c.t=='tst'||c.t=='store'||c.t=='t217'?20:5):5)}
    // となりが低い棟の2階の外壁
-   if(f)for(const s of G.shell)if(s.y0>0&&s.up<2&&s.y0<FH+CH+1){const q=s.ax?[s.c-.1,s.u0,s.c+.1,s.u1]:[s.u0,s.c-.1,s.u1,s.c+.1];cube(I,f,...q,y,y+CH,CLR.wall,0)}
+   if(f&&!b.win)for(const s of G.shell)if(s.y0>0&&s.up<2&&s.y0<FH+CH+1){const q=s.ax?[s.c-.1,s.u0,s.c+.1,s.u1]:[s.u0,s.c-.1,s.u1,s.c+.1];cube(I,f,...q,y,y+CH,CLR.wall,0)}
    for(const s of G.shell){if(s.y0>0){if(f&&s.R.fl>1&&s.up<2){box(G.wall,f,...(s.ax?[s.c-.15,s.u0,s.c+.15,s.u1]:[s.u0,s.c-.15,s.u1,s.c+.15]))}continue}if(f&&s.R.fl<2)continue;
      const ds=G.doors.filter(d=>d.f==f&&d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u>s.u0&&d.u<s.u1&&d.s==s.s);const seg=(p,q)=>{if(q-p<.05)return;box(G.wall,f,...(s.ax?[s.c-.2,p-.1,s.c+.2,q+.1]:[p-.1,s.c-.2,q+.1,s.c+.2]));G.lines[f].push([W(...(s.ax?[s.c,p]:[p,s.c])),W(...(s.ax?[s.c,q]:[q,s.c]))])};let u=s.u0;for(const d of ds.sort((a,b)=>a.u-b.u)){seg(u,d.u0);u=d.u1}seg(u,s.u1)}}
   for(const d of G.doors){for(const c of G.cells[d.f]){const q=c.r,x=d.q[0],z=d.q[1];if(x>q[0]-.3&&x<q[2]+.3&&z>q[1]-.3&&z<q[3]+.3)c.dr.push({ax:d.ax,c:d.c,u:d.u,ex:1})}
    if(b.man){techDoor(G,d.f,d.ax,d.c,d.u,d.vis,d.o,I,cube,.05);continue}
    const e=(u0,u1,y0,y1,t0,t1,col)=>{const c0=d.c+Math.min(t0*d.s,t1*d.s),c1=d.c+Math.max(t0*d.s,t1*d.s);cube(I,d.f,...(d.ax?[c0,u0,c1,u1]:[u0,c0,u1,c1]),y0+d.f*FH,y1+d.f*FH,col,0)},hh=d.o.hh||2.8;e(d.u0-.12,d.u0+.06,0,hh,-.3,.12,CLR.grey);e(d.u1-.06,d.u1+.12,0,hh,-.3,.12,CLR.grey);e(d.u0-.12,d.u1+.12,hh-.18,hh,-.3,.12,CLR.grey);if(!d.o.hh)e(d.u0,d.u1,.02,.05,-1.4,.6,LC('#4b5a52'))}
+  for(const[f,...q]of b.pw||[])box(G.furn,f,...q);
   // --- 階段の絵と当たり
   for(const s of G.stairs){const yaw=Math.atan2(-s.u[1],s.u[0]),P=(q,v)=>[s.o[0]+s.u[0]*q-s.u[1]*v,s.o[1]+s.u[1]*q+s.u[0]*v],sh=(q0,q1,v0,v1,y,h,col,mat,rise)=>{const p=P((q0+q1)/2,(v0+v1)/2);I.push(p[0],y,p[1],yaw,q1-q0,h,v1-v0,mat,col[0],col[1],col[2],rise)};
    if(!s.out){sh(0,SL,-SW,SW,FH/2-.42,.32,LC('#d9d3c3'),0,FH);for(let i=0;i<20;i++){sh(i*SL/20,(i+1)*SL/20+.02,-SW,SW,Math.max(0,(i-.6)*FH/20),i<1?FH/20:FH/20*1.6,LC('#b9b1a0'),1,0);sh(i*SL/20-.01,i*SL/20+.05,-SW+.02,SW-.02,(i+1)*FH/20,.012,LC('#4d5a55'),0,0)}for(const v of[-SW-.06,SW-.02]){sh(0,SL,v,v+.08,FH/2-.35,.95,LC('#e9e4d6'),0,FH);sh(0,SL,v-.02,v+.10,FH/2+.6,.07,CLR.wood,0,FH);
