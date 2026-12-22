@@ -67,10 +67,10 @@ function ico(sub){const t=1.618;let v=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1
 
 // 中に入れる建物の外がわ。b.v0,b.vn に描く範囲を入れる
 function buildShell(){const m=new Mesh();
- for(const G of IN.B){G.v0=m.v.length/12;const W=(x,z)=>rotA(x,z,G.a),st=G.b.st,px=st<1?3.6:st<2?3.2:st<3?1.9:9,q3=(s,u0,u1,y0,y1,a0,a1,col,sty,off=.03)=>{if(u0==s.u0)u0-=off;if(u1==s.u1)u1+=off;const c=s.c+off*s.s,p=s.ax?[c,u0]:[u0,c],q=s.ax?[c,u1]:[u1,c],P=W(...p),Q=W(...q),n=rotA(...(s.ax?[s.s,0]:[0,s.s]),G.a);m.quad([P[0],y0,P[1]],[Q[0],y0,Q[1]],[Q[0],y1,Q[1]],[P[0],y1,P[1]],[n[0],0,n[1]],[a0,y0],[a1,y1],col,sty)};
+ for(const G of IN.B){G.v0=m.v.length/12;const W=(x,z)=>rotA(x,z,G.a),px0=t=>t<1?3.6:t<2?3.2:t<3?1.9:9,q3=(s,u0,u1,y0,y1,a0,a1,col,sty,off=.03)=>{if(u0==s.u0)u0-=off;if(u1==s.u1)u1+=off;const c=s.c+off*s.s,p=s.ax?[c,u0]:[u0,c],q=s.ax?[c,u1]:[u1,c],P=W(...p),Q=W(...q),n=rotA(...(s.ax?[s.s,0]:[0,s.s]),G.a);m.quad([P[0],y0,P[1]],[Q[0],y0,Q[1]],[Q[0],y1,Q[1]],[P[0],y1,P[1]],[n[0],0,n[1]],[a0,y0],[a1,y1],col,sty)};
   if(G.man)techShell(G,q3);
-  for(const s of G.shell){const L=s.u1-s.u0,k=Math.max(1,Math.round(L/px)),A=u=>(u-s.u0)/L*k*px,col=lin(s.R.c),h=s.R.h;const ds=s.y0>0?[]:G.doors.filter(d=>d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u>s.u0&&d.u<s.u1&&d.s==s.s).sort((a,b)=>a.u-b.u);let u=s.u0;
-   if(!G.man){for(let i=0;i<ds.length;){const d=ds[i],g=ds.filter(e=>Math.abs(e.u-d.u)<.1).sort((a,b)=>a.f-b.f);i+=g.length;q3(s,u,d.u0,0,h,A(u),A(d.u0),col,st);let y=0;for(const e of g){if(e.f*3.8>y)q3(s,d.u0,d.u1,y,e.f*3.8,A(d.u0),A(d.u1),col,st);y=e.f*3.8+2.8}q3(s,d.u0,d.u1,y,h,A(d.u0),A(d.u1),col,st);u=d.u1}q3(s,u,s.u1,s.y0,h,A(u),A(s.u1),col,st)}
+  for(const s of G.shell){const st=G.b.sf?G.b.sf(s):G.b.st,px=px0(st),L=s.u1-s.u0,k=Math.max(1,Math.round(L/(G.b.bay||px))),A=u=>(u-s.u0)/L*k*px,col=lin(s.R.c),h=s.R.h;const ds=s.y0>0?[]:G.doors.filter(d=>d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u>s.u0&&d.u<s.u1&&d.s==s.s).sort((a,b)=>a.u-b.u);let u=s.u0;
+   if(!G.man){for(let i=0;i<ds.length;){const d=ds[i],g=ds.filter(e=>Math.abs(e.u-d.u)<.1).sort((a,b)=>a.f-b.f);i+=g.length;q3(s,u,d.u0,0,h,A(u),A(d.u0),col,st);let y=0;for(const e of g){if(e.f*3.8>y)q3(s,d.u0,d.u1,y,e.f*3.8,A(d.u0),A(d.u1),col,st);y=e.f*3.8+(e.o.hh||2.8)}q3(s,d.u0,d.u1,y,h,A(d.u0),A(d.u1),col,st);u=d.u1}q3(s,u,s.u1,s.y0,h,A(u),A(s.u1),col,st)}
    q3(s,s.u0-.05,s.u1+.05,h,h+.8,0,L,col.map(c=>c*.7),5);q3(s,s.u0-.05,s.u1+.05,h-.25,h,0,L,col.map(c=>c*1.1),5,.06)}
   if(!G.man)for(const d of G.doors){if(d.o.np)continue;// ひさし
    const c=d.c+d.s*1.3,p=W(...(d.ax?[c,d.u]:[d.u,c])),col=lin(G.b.c);m.box(p[0],p[1],d.ax?2.6:d.w*2+1.6,d.ax?d.w*2+1.6:2.6,G.a,2.95,3.2,col.map(v=>v*.8),5,[.5,.5,.48]);for(const s of[-1,1]){const e=d.c+d.s*2.4,u=d.u+s*(d.w+.55),k=W(...(d.ax?[e,u]:[u,e]));m.box(k[0],k[1],.18,.18,G.a,0,2.95,[.7,.7,.68],5)}}
@@ -79,7 +79,7 @@ function buildShell(){const m=new Mesh();
      if(X){m.quad(P(q[0]-.4,hh(t),a),P(q[2]+.4,hh(t),a),P(q[2]+.4,hh(u),b),P(q[0]-.4,hh(u),b),nn,[0,0],[1,1],roof,4);for(const e of[0,2]){const n=rotA(e-1,0,G.a);m.quad(P(q[e],R.h-.1,a),P(q[e],R.h-.1,b),P(q[e],hh(u),b),P(q[e],hh(t),a),[n[0],0,n[1]],[0,0],[1,1],lin(R.c),5)}}
      else m.quad(P(a,hh(t),q[1]-.4),P(a,hh(t),q[3]+.4),P(b,hh(u),q[3]+.4),P(b,hh(u),q[1]-.4),nn,[0,0],[1,1],roof,4)}}
    else{m.quad(P(q[0],R.h,q[1]),P(q[2],R.h,q[1]),P(q[2],R.h,q[3]),P(q[0],R.h,q[3]),[0,1,0],[0,0],[1,1],roof,4);
-    const w=q[2]-q[0],d=q[3]-q[1];let n=Math.min(5,w*d/260|0),g=0;while(n>0&&g++<40){const bw=3+rnd()*5,bd=2.5+rnd()*2.5,x=q[0]+bw/2+1.5+rnd()*Math.max(0,w-bw-3),z=q[1]+bd/2+1.5+rnd()*Math.max(0,d-bd-3);if(w<bw+3||d<bd+3)break;const p=W(x,z);m.box(p[0],p[1],bw,bd,G.a,R.h,R.h+1.4+rnd()*(R.h>14?2.4:1),n%3?[.55,.55,.53]:lin(R.c),5);n--}}});
+    const w=q[2]-q[0],d=q[3]-q[1];let n=G.b.rb?0:Math.min(5,w*d/260|0),g=0;while(n>0&&g++<40){const bw=3+rnd()*5,bd=2.5+rnd()*2.5,x=q[0]+bw/2+1.5+rnd()*Math.max(0,w-bw-3),z=q[1]+bd/2+1.5+rnd()*Math.max(0,d-bd-3);if(w<bw+3||d<bd+3)break;const p=W(x,z);m.box(p[0],p[1],bw,bd,G.a,R.h,R.h+1.4+rnd()*(R.h>14?2.4:1),n%3?[.55,.55,.53]:lin(R.c),5);n--}}});
   G.vn=m.v.length/12-G.v0}
  return m}
 function buildSolids(){const m=new Mesh(),foot=[];
@@ -102,6 +102,7 @@ function buildSolids(){const m=new Mesh(),foot=[];
  {const a=[-138,269],b=[-157,306],an=Math.atan2(b[1]-a[1],b[0]-a[0]),n=[-Math.sin(an),Math.cos(an)];for(const s of[-1,1])m.box((a[0]+b[0])/2+n[0]*s*6.4,(a[1]+b[1])/2+n[1]*s*6.4,Math.hypot(b[0]-a[0],b[1]-a[1])+3,.5,an,0,1.2,[.72,.70,.64],5);
   for(const s of[-1,1]){const x=-133+n[0]*s*8.6,z=258+n[1]*s*8.6;m.box(x,z,3.6,1.1,an+Math.PI/2,0,2.3,[.42,.22,.15],5)}}
  {const X=-36.8,Z=87.6,r=[];for(let i=0;i<14;i++)r.push([X+8*Math.cos(i*Math.PI/7),Z+8*Math.sin(i*Math.PI/7)]);m.prism(r,0,.8,[.42,.40,.37],5,[.10,.42,.56]);m.box(X,Z,1.6,1.6,0,.8,4.4,[.75,.73,.68],5)}
+ {const v=site().m.v;for(let i=0;i<v.length;i++)m.v.push(v[i])}
  // 岐阜城 (金華山の頂上。遠くても見えるよう大きめ)
  {const X=4080,Z=3300,y=hgt(X,Z)-6,w=[.62,.60,.56],r=[.10,.12,.13];let b=y;for(const[s,h]of[[62,20],[50,16],[36,16],[24,16]]){m.box(X,Z,s,s*.86,.4,b,b+h*.7,w,5);m.box(X,Z,s*1.25,s*1.08,.4,b+h*.7,b+h,r,5);b+=h}}
  return{m,foot}}
@@ -131,6 +132,8 @@ function buildMaps(foot){const A=new Uint8Array(NT*NT*4),B=new Uint8Array(NT*NT*
   for(let y=0;y<594;y++)for(let x=1204;x<NT;x++){const q=(y*NT+x)*4;B[q+3]=A[q+3];A[q+3]=0}}
  // 建物の下は草の生えないコンクリート
  {const P=IN.B.flatMap(G=>G.poly);k(A,1,P,0);k(C,2,P,0);k(C,3,P,0);k(B,0,P,255)}
+ // 建物のまわりの作りこみの塗り (1舗装 2芝 4赤れんが 5広場 6土 7アスファルト 8コンクリート 9コート 10水)
+ for(const[t,P]of site().pt){for(let c=0;c<4;c++){k(A,c,[P],0);k(C,c,[P],0);if(c!=2)k(B,c,[P],0)}k(B,2,[P]);const q={1:[B,0],2:[A,1],4:[C,0],5:[C,1],6:[A,3],7:[A,0],9:[C,3],10:[A,2]}[t];if(q)k(q[0],q[1],[P])}
  // 白線: 車道、横断歩道、駐車ます
  for(const l of D.ln){const Q=curve(l,1);for(let i=0;i+1<Q.length;i++){const a=Q[i],b=Q[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let u=0;u<L;u+=9)k(B,1,[band([[mix(a[0],b[0],u/L),mix(a[1],b[1],u/L)],[mix(a[0],b[0],Math.min(1,(u+5)/L)),mix(a[1],b[1],Math.min(1,(u+5)/L))]],.3)],210)}}
  for(const[x0,z0,x1,z1,w]of D.cw){const L=Math.hypot(x1-x0,z1-z0),d=[(x1-x0)/L,(z1-z0)/L],n=[-d[1]*w/2,d[0]*w/2];for(let u=.4;u<L-.3;u+=1.05){const p=[x0+d[0]*u,z0+d[1]*u];k(B,1,[band([[p[0]-n[0],p[1]-n[1]],[p[0]+n[0],p[1]+n[1]]],.55)],235)}}
@@ -154,7 +157,7 @@ function plant(){const T=[],near=new Map();
   const con=inWood(x,z)&&rnd()<.16;put(x,z,(con?6:4)+2.3*r*(.9+.2*rnd()),con?1:0,con?[.05,.09,.03]:spec(x,z),1)}
  // 川沿いと外の木
  for(let i=0;i<620;i++){const a=rnd()*6.28,r=360+rnd()*rnd()*2300,x=Math.cos(a)*r,z=Math.sin(a)*r;if(inR(x,z,6)||segD(x,z,IJIRA)<60||segD(x,z,LEVEE)<30||segD(x,z,SHIN)<16||ROADS.some(l=>segD(x,z,l)<14)||hgt(x,z)>0||D.o.some(b=>inPoly(x,z,b[4])||segD(x,z,[...b[4],b[4][0]])<5))continue;put(x,z,6+rnd()*6,rnd()<.2?1:0,spec(x,z),5)}
- return T}
+ const E=site();return T.filter(t=>!E.nt.some(P=>inPoly(t[0],t[2],P))).concat(E.tr)}
 function houses(){const H=[],roof=[[.10,.11,.12],[.13,.09,.07],[.16,.17,.18],[.07,.09,.12],[.22,.12,.08],[.12,.13,.12]];const near=new Map();let n=0;
  for(let i=0;i<52000&&n<2600;i++){const a=rnd()*6.283,r=300+Math.pow(rnd(),1.4)*3900,x=Math.cos(a)*r,z=Math.sin(a)*r;if(TOWN(x,z)<.30&&rnd()<.985)continue;if(inR(x,z,14)||x<-255&&x>-425&&z>-470&&z<-40||x>300&&x<620&&Math.abs(z)<560)continue;
   if(segD(x,z,IJIRA)<78||segD(x,z,LEVEE)<34||segD(x,z,SHIN)<18||ROADS.some(l=>segD(x,z,l)<17)||segD(x,z,HWAY)<26||segD(x,z,NAGARA)<130||hgt(x,z)>-3)continue;const g=16,ci=Math.floor(x/g),cj=Math.floor(z/g);let bad=false;for(let p=-1;p<2;p++)for(let q=-1;q<2;q++)for(const o of near.get((ci+p)+','+(cj+q))||[])if(Math.hypot(o[0]-x,o[1]-z)<14.5)bad=true;if(bad)continue;const k=ci+','+cj;if(!near.has(k))near.set(k,[]);near.get(k).push([x,z]);

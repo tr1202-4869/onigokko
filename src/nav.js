@@ -4,7 +4,7 @@
 //  nav.clear(ax,az,bx,bz,r,f) まっすぐ通れるか  nav.path(ax,az,af,bx,bz,bf) 道の点 [[x,z,f],...]
 //  nav.settle(o) 階段にいるときの階と高さ(o.f,o.y)を決める  nav.bld(x,z) 建物の番号(外は-1)
 const START=[-8,72];
-const YARD=[[-190,-337],[-45,-337],[-24,-308],[-12,-291],[93.5,-288],[94,-166],[98,-141],[114,-131],[190,-129],[270,-127],[285,-103],[299,-42],[307,20],[313,120],[313,244],[262,246],[196,247],[104,251],[86,276],[30,279],[-40,298],[-96,293],[-130,276],[-152,244],[-176,212],[-189,180]];
+const YARD=[[-193.3,-337],[-45,-337],[-24,-308],[-12,-291],[93.5,-288],[94,-166],[98,-141],[114,-131],[190,-129],[270,-127],[285,-103],[299,-42],[307,20],[313,120],[313,244],[262,246],[196,247],[104,251],[86,276],[30,279],[-40,298],[-96,293],[-117,285],[-137,276.5],[-146,270.5],[-153,259.2],[-159.4,249.8],[-164.4,239.8],[-169.4,230.8],[-174.8,221.8],[-179.3,211.8],[-183.8,199.8],[-186.8,189.8],[-189.8,179.8],[-191.3,170],[-192.3,155],[-193.3,130]];
 const GX0=-204,GZ0=-350,GS=.5,GW=1048,GH=1312,NS=2,NW=262,NH=328;
 const IN=makeInterior(),STAIRS=IN.B.flatMap((G,b)=>G.segs.map(s=>({...s,b})));
 const GR0={x:GX0,z:GZ0,s:GS,w:GW,h:GH};
@@ -14,7 +14,7 @@ function polySD(arr,P,R,neg,g=GR0){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=g.x+i*g.s,z=g.z+j*g.s;let m=1e9;for(const e of E){const px=x-e[0],pz=z-e[1];let t=(px*e[2]+pz*e[3])*e[4];t=t<0?0:t>1?1:t;const qx=px-e[2]*t,qz=pz-e[3]*t,d=qx*qx+qz*qz;if(d<m)m=d}m=Math.sqrt(m);if(inPoly(x,z,P)!=!!neg)m=-m;const k=j*g.w+i;if(m<arr[k])arr[k]=m}}
 function makeNav(maps,trees,carL){
  const w0=new Float32Array(GW*GH).fill(5),w1=new Float32Array(GW*GH).fill(5),B=new Uint8Array(GW*GH),U=new Uint8Array(GW*GH);
- for(const b of D.b)polySD(w0,b[4],5);
+ for(const b of D.b)polySD(w0,b[4],5);const E=site(),gy=siteY();for(const P of E.hi)polySD(w0,P,4);
  IN.B.forEach((G,bi)=>{G.R.forEach((R,ri)=>{const P=G.poly[ri],xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);for(let j=Math.max(0,Math.floor((Math.min(...zs)-GZ0)/GS));j<=Math.min(GH-1,(Math.max(...zs)-GZ0)/GS);j++)for(let i=Math.max(0,Math.floor((Math.min(...xs)-GX0)/GS));i<=Math.min(GW-1,(Math.max(...xs)-GX0)/GS);i++)if(inPoly(GX0+i*GS,GZ0+j*GS,P)){B[j*GW+i]=bi+1;if(R.fl>1)U[j*GW+i]=1}});
   // 外階段の上は、建物の外でも2階として歩ける
   for(const e of G.ext||[])for(const q of[e.r,e.s]){const P=[[q[0],q[1]],[q[2],q[1]],[q[2],q[3]],[q[0],q[3]]].map(p=>rotA(p[0],p[1],G.a)),xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);for(let j=Math.floor((Math.min(...zs)-GZ0)/GS);j<=(Math.max(...zs)-GZ0)/GS+1;j++)for(let i=Math.floor((Math.min(...xs)-GX0)/GS);i<=(Math.max(...xs)-GX0)/GS+1;i++)if(inPoly(GX0+i*GS,GZ0+j*GS,P))U[j*GW+i]=1}
@@ -24,7 +24,7 @@ function makeNav(maps,trees,carL){
  const PLUG=[[68.7,-94.5,0,.45],[68.7,-94.5,1,.45],[12.4,-143.9,0,.5],[-143.95,-124.85,1,.4]];for(const[x,z,f,r]of PLUG)polySD(f?s1:s0,[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]],3);
  for(let k=0;k<U.length;k++)if(!U[k]){w1[k]=-clamp(Math.abs(w1[k]),.2,1);s1[k]=-clamp(Math.abs(s1[k]),.2,1)}
  for(const c of carL){const s=Math.sin(c[3]),k=Math.cos(c[3]);polySD(s0,[[-2.15,-.9],[2.15,-.9],[2.15,.9],[-2.15,.9]].map(([x,z])=>[c[0]+k*x+s*z,c[2]-s*x+k*z]),3)}
- for(const s of D.sh)if(s[0]=='g')polySD(s0,s[2],3);
+ for(const s of D.sh)if(s[0]=='g')polySD(s0,s[2],3);for(const P of E.lo)polySD(s0,P,3);
  // 南西の橋のらんかんと門柱 (world.js の buildSolids と同じ場所)
  {const an=Math.atan2(37,-19),n=[-Math.sin(an),Math.cos(an)],bx=(x,z,w,d,a)=>polySD(s0,[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[x+(u*Math.cos(a)-v*Math.sin(a))/2,z+(u*Math.sin(a)+v*Math.cos(a))/2]),3);for(const s of[-1,1]){bx(-147.5+n[0]*s*6.4,287.5+n[1]*s*6.4,Math.hypot(19,37)+3,.5,an);bx(-133+n[0]*s*8.6,258+n[1]*s*8.6,3.6,1.1,an+Math.PI/2)}}
  const disc=(x,z,r,R)=>{const i0=Math.max(0,Math.floor((x-R-GX0)/GS)),i1=Math.min(GW-1,Math.ceil((x+R-GX0)/GS)),j0=Math.max(0,Math.floor((z-R-GZ0)/GS)),j1=Math.min(GH-1,Math.ceil((z+R-GZ0)/GS));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(GX0+i*GS-x,GZ0+j*GS-z)-r,k=j*GW+i;if(d<s0[k])s0[k]=d}};
@@ -47,8 +47,8 @@ function makeNav(maps,trees,carL){
  // 階段: その上にいれば [番号, 進み(m), よこの位置]。まっすぐな階段は1本、折り返し階段は3本(下、おどり場、上)に分けてある
  const stm=new Uint8Array(NW*NH);STAIRS.forEach((s,i)=>{for(let q=-1;q<=s.L+1;q+=.5)for(let v=-1.5;v<=1.5;v+=.5){const x=s.o[0]+s.u[0]*q-s.u[1]*v,z=s.o[1]+s.u[1]*q+s.u[0]*v,a=(x-GX0)/NS|0,b=(z-GZ0)/NS|0;stm[b*NW+a]|=1}});
  const stair=(x,z)=>{const a=(x-GX0)/NS|0,b=(z-GZ0)/NS|0;if(a<0||b<0||a>=NW||b>=NH||!stm[b*NW+a])return null;for(let i=0;i<STAIRS.length;i++){const s=STAIRS[i],dx=x-s.o[0],dz=z-s.o[1],q=dx*s.u[0]+dz*s.u[1];if(q<0||q>s.L)continue;const v=dz*s.u[0]-dx*s.u[1];if(v>-s.hw-.12&&v<s.hw+.12)return[i,q,v]}return null};
- const sy=s=>{const k=STAIRS[s[0]];return k.y0+(k.y1-k.y0)*s[1]/k.L},y=(x,z,f=0)=>{const s=stair(x,z);if(s){const h=sy(s);if(Math.abs(h-f*FH)<=.75*FH)return h}return f*FH};
- const settle=o=>{const s=stair(o.x,o.z);if(s){o.f=s[1]>STAIRS[s[0]].fl?1:0;o.y=sy(s)}else o.y=o.f*FH};
+ const sy=s=>{const k=STAIRS[s[0]];return k.y0+(k.y1-k.y0)*s[1]/k.L},y=(x,z,f=0)=>{const s=stair(x,z);if(s){const h=sy(s);if(Math.abs(h-f*FH)<=.75*FH)return h}return f?f*FH:gy(x,z)};
+ const settle=o=>{const s=stair(o.x,o.z);if(s){o.f=s[1]>STAIRS[s[0]].fl?1:0;o.y=sy(s)}else o.y=o.f?o.f*FH:gy(o.x,o.z)};
  // 半径rで a->b をまっすぐ走れるか
  const clear=(ax,az,bx,bz,r=.5,f=0)=>{const a=f?s1:s0,L=Math.hypot(bx-ax,bz-az);if(L<.01)return true;const ux=(bx-ax)/L,uz=(bz-az)/L;let t=0;while(t<L){const d=smp(a,ax+ux*t,az+uz*t)-r;if(d<0)return false;t+=Math.max(d,.25)}return smp(a,bx,bz)>=r};
  // --- 道さがしの点: 外は2mのます目、中は建物の向きにそろえた2mのます目 + ドア + 階段
