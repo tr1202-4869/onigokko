@@ -4,8 +4,8 @@
 //  nav.clear(ax,az,bx,bz,r,f) まっすぐ通れるか  nav.path(ax,az,af,bx,bz,bf) 道の点 [[x,z,f],...]
 //  nav.settle(o) 階段にいるときの階と高さ(o.f,o.y)を決める  nav.bld(x,z) 建物の番号(外は-1)
 const START=[-8,72];
-const YARD=[[-171,-240],[-38,-266],[-14,-286],[87,-283],[85,-169],[93,-134],[111,-124],[190,-118],[200,-43],[222,-46],[241,118],[252,200],[128,214],[96,246],[24,258],[-24,264],[-112,276],[-128,246],[-171,190]];
-const GX0=-190,GZ0=-300,GS=.5,GW=904,GH=1160,NS=2,NW=226,NH=290;
+const YARD=[[-190,-337],[-45,-337],[-24,-308],[-12,-291],[93.5,-288],[94,-166],[98,-141],[114,-131],[190,-129],[270,-127],[285,-103],[299,-42],[307,20],[313,120],[313,244],[262,246],[196,247],[104,251],[86,276],[30,279],[-40,298],[-96,293],[-130,276],[-152,244],[-176,212],[-189,180]];
+const GX0=-204,GZ0=-350,GS=.5,GW=1048,GH=1312,NS=2,NW=262,NH=328;
 const IN=makeInterior(),STAIRS=IN.B.flatMap((G,b)=>G.segs.map(s=>({...s,b})));
 const GR0={x:GX0,z:GZ0,s:GS,w:GW,h:GH};
 function polySD(arr,P,R,neg,g=GR0){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x,z]of P){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
@@ -25,6 +25,8 @@ function makeNav(maps,trees,carL){
  for(let k=0;k<U.length;k++)if(!U[k]){w1[k]=-clamp(Math.abs(w1[k]),.2,1);s1[k]=-clamp(Math.abs(s1[k]),.2,1)}
  for(const c of carL){const s=Math.sin(c[3]),k=Math.cos(c[3]);polySD(s0,[[-2.15,-.9],[2.15,-.9],[2.15,.9],[-2.15,.9]].map(([x,z])=>[c[0]+k*x+s*z,c[2]-s*x+k*z]),3)}
  for(const s of D.sh)if(s[0]=='g')polySD(s0,s[2],3);
+ // 南西の橋のらんかんと門柱 (world.js の buildSolids と同じ場所)
+ {const an=Math.atan2(37,-19),n=[-Math.sin(an),Math.cos(an)],bx=(x,z,w,d,a)=>polySD(s0,[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[x+(u*Math.cos(a)-v*Math.sin(a))/2,z+(u*Math.sin(a)+v*Math.cos(a))/2]),3);for(const s of[-1,1]){bx(-147.5+n[0]*s*6.4,287.5+n[1]*s*6.4,Math.hypot(19,37)+3,.5,an);bx(-133+n[0]*s*8.6,258+n[1]*s*8.6,3.6,1.1,an+Math.PI/2)}}
  const disc=(x,z,r,R)=>{const i0=Math.max(0,Math.floor((x-R-GX0)/GS)),i1=Math.min(GW-1,Math.ceil((x+R-GX0)/GS)),j0=Math.max(0,Math.floor((z-R-GZ0)/GS)),j1=Math.min(GH-1,Math.ceil((z+R-GZ0)/GS));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(GX0+i*GS-x,GZ0+j*GS-z)-r,k=j*GW+i;if(d<s0[k])s0[k]=d}};
  for(const t of trees)disc(t[0],t[2],.024*t[3]+.12,3);
  disc(-36.8,87.6,8.5,13);

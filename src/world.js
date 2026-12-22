@@ -70,9 +70,9 @@ function buildShell(){const m=new Mesh();
  for(const G of IN.B){G.v0=m.v.length/12;const W=(x,z)=>rotA(x,z,G.a),st=G.b.st,px=st<1?3.6:st<2?3.2:st<3?1.9:9,q3=(s,u0,u1,y0,y1,a0,a1,col,sty,off=.03)=>{if(u0==s.u0)u0-=off;if(u1==s.u1)u1+=off;const c=s.c+off*s.s,p=s.ax?[c,u0]:[u0,c],q=s.ax?[c,u1]:[u1,c],P=W(...p),Q=W(...q),n=rotA(...(s.ax?[s.s,0]:[0,s.s]),G.a);m.quad([P[0],y0,P[1]],[Q[0],y0,Q[1]],[Q[0],y1,Q[1]],[P[0],y1,P[1]],[n[0],0,n[1]],[a0,y0],[a1,y1],col,sty)};
   if(G.man)techShell(G,q3);
   for(const s of G.shell){const L=s.u1-s.u0,k=Math.max(1,Math.round(L/px)),A=u=>(u-s.u0)/L*k*px,col=lin(s.R.c),h=s.R.h;const ds=s.y0>0?[]:G.doors.filter(d=>d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u>s.u0&&d.u<s.u1&&d.s==s.s).sort((a,b)=>a.u-b.u);let u=s.u0;
-   if(!G.man){for(const d of ds){q3(s,u,d.u0,0,h,A(u),A(d.u0),col,st);q3(s,d.u0,d.u1,2.8,h,A(d.u0),A(d.u1),col,st);u=d.u1}q3(s,u,s.u1,s.y0,h,A(u),A(s.u1),col,st)}
+   if(!G.man){for(let i=0;i<ds.length;){const d=ds[i],g=ds.filter(e=>Math.abs(e.u-d.u)<.1).sort((a,b)=>a.f-b.f);i+=g.length;q3(s,u,d.u0,0,h,A(u),A(d.u0),col,st);let y=0;for(const e of g){if(e.f*3.8>y)q3(s,d.u0,d.u1,y,e.f*3.8,A(d.u0),A(d.u1),col,st);y=e.f*3.8+2.8}q3(s,d.u0,d.u1,y,h,A(d.u0),A(d.u1),col,st);u=d.u1}q3(s,u,s.u1,s.y0,h,A(u),A(s.u1),col,st)}
    q3(s,s.u0-.05,s.u1+.05,h,h+.8,0,L,col.map(c=>c*.7),5);q3(s,s.u0-.05,s.u1+.05,h-.25,h,0,L,col.map(c=>c*1.1),5,.06)}
-  if(!G.man)for(const d of G.doors){// ひさし
+  if(!G.man)for(const d of G.doors){if(d.o.np)continue;// ひさし
    const c=d.c+d.s*1.3,p=W(...(d.ax?[c,d.u]:[d.u,c])),col=lin(G.b.c);m.box(p[0],p[1],d.ax?2.6:d.w*2+1.6,d.ax?d.w*2+1.6:2.6,G.a,2.95,3.2,col.map(v=>v*.8),5,[.5,.5,.48]);for(const s of[-1,1]){const e=d.c+d.s*2.4,u=d.u+s*(d.w+.55),k=W(...(d.ax?[e,u]:[u,e]));m.box(k[0],k[1],.18,.18,G.a,0,2.95,[.7,.7,.68],5)}}
   G.R.forEach((R,ri)=>{const q=R.r,roof=lin(R.roof).map(v=>v*1.7),X=q[2]-q[0]>q[3]-q[1],bow=G.b.barrel||(G.b.k=='gym'&&!ri?2.2:G.b.k=='gym'&&ri==3?1.6:0);const P=(x,y,z)=>{const p=W(x,z);return[p[0],y,p[1]]};
    if(bow){const N=10,hh=t=>R.h+bow*(1-(2*t-1)**2);for(let i=0;i<N;i++){const t=i/N,u=(i+1)/N,a=X?mix(q[1],q[3],t):mix(q[0],q[2],t),b=X?mix(q[1],q[3],u):mix(q[0],q[2],u),dy=(hh(u)-hh(t))/(b-a),n0=vnorm(X?[0,1,-dy]:[-dy,1,0]),n=rotA(n0[0],n0[2],G.a),nn=[n[0],n0[1],n[1]];

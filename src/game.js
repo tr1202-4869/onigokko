@@ -159,8 +159,8 @@ function frame(now){if(dead)return;requestAnimationFrame(frame);if(state=='load'
   else if(state=='over'){const sl=dt*.35;for(const a of G.A){if(!a.down&&!a.cheer){a.v=0;a.ph+=dt*1.6}if(a.cheer){a.v=0;a.ph+=dt*7}}endT-=dt;if(endT<=0)finish()}
   if(goT>0&&(goT-=dt)<=0)show('count',false);
   if(G){camera(dt);if(state!='end')hud(dt)}}
- const g=G?G.gust:0;gustV=mix(gustV,g,Math.min(1,dt*7));const w=.55+.25*Math.sin(clock*.31)*Math.sin(clock*.17+1)+gustV*1.7;if(state!='pause')trav+=dt*(9+20*w);snd.run(dt,state=='play'&&mode!='walk',danger,state=='pause'?.2:w);
- drawParts(state=='pause'?0:dt);actors(state=='pause'?0:dt);const m=G?G.me:atk?atk.A[0]:{x:0,z:0};S.render(cv.width,cv.height,cam,{t:wT,w,travel:trav,dust:gustV*.35,flash:0,cloud:clock*2,leaves:cam.in?0:(low?900:1700)+gustV*3400,focus:[m.x,fpOn()?0:1,m.z],lod:low?45:70,tuft:scale<.75||cam.in?0:1,streak:w>.7&&!cam.in?1:0,act:G?G.A:atk?atk.A:[],dt:state=='pause'?0:dt});cam.cut=false}
+ const g=G?G.gust:0;gustV=mix(gustV,g,Math.min(1,dt*7));const w=.05+gustV*1.7;/* 風はふかせない。突風ボタンのときだけ少しの間ゆれる */if(state!='pause')trav+=dt*(1+28*gustV);snd.run(dt,state=='play'&&mode!='walk',danger);
+ drawParts(state=='pause'?0:dt);actors(state=='pause'?0:dt);const m=G?G.me:atk?atk.A[0]:{x:0,z:0};S.render(cv.width,cv.height,cam,{t:wT,w,travel:trav,dust:gustV*.35,flash:0,cloud:clock*2,leaves:cam.in?0:gustV*3400,focus:[m.x,fpOn()?0:1,m.z],lod:low?45:70,tuft:scale<.75||cam.in?0:1,streak:0,act:G?G.A:atk?atk.A:[],dt:state=='pause'?0:dt});cam.cut=false}
 let goT=0;
 // ---------- 読みこみ ----------
 let gen=null,ls=0;function loadStep(){try{if(!gen){if(ls++<2)return;gl=cv.getContext('webgl2',{antialias:!low,alpha:false,stencil:true,powerPreference:'high-performance'});if(!gl){fail('この端末のブラウザでは3Dの画面を出せませんでした。');return}size();gen=createScene(gl,{low})}const r=gen.next();if(!r.done)$('loadfill').style.transform=`scaleX(${r.value})`;else{S=r.value;mapBase();show('load',false);menu();vsAuto();window.oni={get G(){return G},get S(){return S},get state(){return state},cam}}}catch(e){console.error(e);fail('読みこみに失敗しました。もう一度ためしてください。')}}

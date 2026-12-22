@@ -2,8 +2,7 @@
 class Sound{
  constructor(){this.c=null;this.mute=false;this.bt=0;this.beat=0;this.on=false;this.dg=0}
  start(){try{if(!this.c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.c=new A();const m=this.m=c.createGain();m.gain.value=this.mute?0:.8;const k=c.createDynamicsCompressor();m.connect(k);k.connect(c.destination);
-   const n=c.sampleRate*2,b=this.nb=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
-   const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=this.wf=c.createBiquadFilter();f.type='bandpass';f.frequency.value=420;f.Q.value=.7;const g=this.wg=c.createGain();g.gain.value=.05;s.connect(f);f.connect(g);g.connect(m);s.start()}
+   const n=c.sampleRate*2,b=this.nb=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;}
   if(this.c.state!='running')this.c.resume().catch(()=>{})}catch(e){this.c=null}}
  setMute(v){this.mute=v;if(this.c)this.m.gain.setTargetAtTime(v?0:.8,this.c.currentTime,.02)}
  tone(f0,f1,d,v,type='sine',at=0){const c=this.c;if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.02)}
@@ -22,6 +21,6 @@ class Sound{
  lose(){[392,349,311,262].forEach((f,i)=>this.tone(f,f*.98,.34,.16,'triangle',.35+i*.22));this.don(.7,1.25)}
  stamp(){this.don(.9);this.hiss(500,.7,.1,.5)}
  // 毎フレーム: 太鼓のはやさが鬼の近さで変わる
- run(dt,playing,danger,w){const c=this.c;if(!c)return;this.wg.gain.setTargetAtTime(.03+.05*w,c.currentTime,.25);this.wf.frequency.setTargetAtTime(300+260*w,c.currentTime,.3);if(!playing)return;this.dg+=(danger-this.dg)*Math.min(1,dt*2);this.bt-=dt;if(this.bt>0)return;const d=this.dg,b=this.beat++%8;this.bt=60/(118+58*d)/2;const v=.12+.30*d;
+ run(dt,playing,danger){if(!this.c||!playing)return;this.dg+=(danger-this.dg)*Math.min(1,dt*2);this.bt-=dt;if(this.bt>0)return;const d=this.dg,b=this.beat++%8;this.bt=60/(118+58*d)/2;const v=.12+.30*d;
   if(b==0)this.don(v+.08);else if(b==3||b==6)this.don(v*.7);if(b==4)this.ka(.07+.10*d);if(d>.45&&(b==5||b==7))this.ka(.05+.08*d);if(d>.75&&b%2)this.don(v*.45)}
 }

@@ -224,7 +224,7 @@ void main(){float B=620.;vec3 w=vec3(uDir.x,0.,uDir.y);vec2 lo=uFocus.xz-B*.5;ve
 LIT+`in vec2 vQ;in float vA;in vec3 vP;void main(){float r=dot(vQ,vQ);if(r>1.||vA<.01)discard;float n=texture(uNoise,vQ*.22+vP.xz/300.-uO1).r;float a=vA*(1.-r)*(1.-r)*smoothstep(.36,.62,n)*.62;a*=smoothstep(0.,4.,vP.y);o=vec4(fin(fog(vec3(1.15,.88,.58),vP),1.).rgb,a);}`];
 // 旗
 SH.flag=[`layout(location=0)in vec3 aP;layout(location=5)in vec4 iA;layout(location=6)in vec4 iB;out vec3 vP,vN,vC;
-vec3 f(vec2 q){float g=.55+.6*min(gust(iA.xz),1.4);float x=q.x*iA.w*1.5;float w=sin(q.x*7.-uT*(9.+5.*uW)+iA.x)*.32*q.x*iA.w/2.+sin(q.x*15.+q.y*3.-uT*17.)*.07*q.x*iA.w/2.;vec3 d=vec3(uDir.x,0.,uDir.y),r=vec3(-uDir.y,0.,uDir.x);return iA.xyz+d*x*min(g,1.)+r*w-vec3(0,1,0)*(q.y*iA.w+q.x*q.x*iA.w*max(1.-g,0.)*.9);}
+vec3 f(vec2 q){float g=.12+.9*min(gust(iA.xz),1.2),v=.2+.8*min(uW,1.);float x=q.x*iA.w*1.5;float w=(sin(q.x*7.-uT*9.*step(.3,uW)+iA.x)*.32+sin(q.x*15.+q.y*3.-uT*17.*step(.3,uW))*.07)*v*q.x*iA.w/2.;vec3 d=vec3(uDir.x,0.,uDir.y),r=vec3(-uDir.y,0.,uDir.x);return iA.xyz+d*x*min(g,1.)+r*w-vec3(0,1,0)*(q.y*iA.w+q.x*q.x*iA.w*max(1.-g,0.)*.9);}
 void main(){vP=f(aP.xy);vec3 a=f(aP.xy+vec2(.02,0.))-vP,b=f(aP.xy+vec2(0.,.02))-vP;vN=normalize(cross(a,b));float k=step(.34,aP.y)*step(aP.y,.67);vC=mix(iB.rgb,vec3(.9),k*iB.w);gl_Position=uVP*vec4(vP,1.);}`,
 LIT+`in vec3 vP,vN,vC;void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 c=vC*(SUNC*(max(dot(n,uSun),0.)+.25*max(-dot(n,uSun),0.))+amb(n));o=fin(fog(c,vP),1.);}`];
 // 人と鬼: aK=体の部分 0胴 1頭 2,3左腕 4,5右腕 6,7左脚 8,9右脚 10はちまきの端  aM 0そのまま 1個体の色 2とら模様 3つや
