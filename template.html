@@ -68,11 +68,15 @@ summary::-webkit-details-marker{display:none}
 #place{font-size:14px;line-height:1.5}
 #mapbox{position:absolute;right:calc(12px + var(--r));top:calc(12px + var(--t));width:112px;height:112px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--ita),0 0 0 6px var(--kami)}
 #map{width:112px;height:112px;display:block}
+#mapbox{pointer-events:auto;cursor:pointer;touch-action:none}#mapbox:focus-visible{outline:3px solid var(--ki);outline-offset:6px}
+#mis{position:absolute;left:0;right:0;margin:auto;width:max-content;max-width:calc(100% - 28px);top:calc(188px + var(--t));display:flex;align-items:center;gap:8px;background:var(--ita);color:var(--kami);padding:6px 12px 6px 8px;font:700 15px/1.3 var(--body)}#mis[hidden]{display:none}#mis svg{width:24px;height:24px;flex:none}
+#big{position:absolute;inset:calc(8px + var(--t)) calc(8px + var(--r)) calc(8px + var(--b,0px)) calc(8px + var(--l));pointer-events:auto;touch-action:none;display:grid;place-items:center;align-content:center;gap:6px;background:rgba(12,32,26,.72)}#big[hidden]{display:none}#big canvas{display:block;box-shadow:0 0 0 3px var(--kami)}#big p{margin:0;color:#fff;font:700 14px/1.4 var(--body)}
+#hud.watch #mis{display:none}
 #tools{position:absolute;right:calc(12px + var(--r));top:calc(136px + var(--t));display:flex;gap:8px}
 #tools button{pointer-events:auto;width:48px;height:44px;background:var(--ita);display:grid;place-items:center}
 #tools svg{width:22px;height:22px;fill:none;stroke:var(--kami);stroke-width:2.6;stroke-linecap:square}
 #danger{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 55%,transparent 52%,rgba(190,20,8,.78) 118%)}
-#say{position:absolute;left:0;right:0;top:max(27%,calc(192px + var(--t)));text-align:center;font:400 clamp(20px,5.6vw,30px)/1.35 var(--disp);padding:0 16px;opacity:0;transition:opacity .18s}
+#say{position:absolute;left:0;right:0;top:max(27%,calc(238px + var(--t)));text-align:center;font:400 clamp(20px,5.6vw,30px)/1.35 var(--disp);padding:0 16px;opacity:0;transition:opacity .18s}
 #say.on{opacity:1}
 #count{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(110px,34vw,210px)/1 var(--disp);color:var(--kami);-webkit-text-stroke:16px var(--shu);paint-order:stroke fill;padding-bottom:12vh}
 #count.word{font-size:clamp(64px,18vw,130px)}
@@ -202,7 +206,8 @@ body:not(.pc) #bvspc{display:none}
   <div id="arrows" aria-hidden="true"></div>
   <div id="names" aria-hidden="true" hidden></div>
   <div id="timebox" class="shade"><div id="time" role="timer">120</div><div id="score"></div><div id="place"></div><div id="rank" hidden></div></div>
-  <div id="mapbox"><canvas id="map" aria-label="まわりの地図"></canvas></div>
+  <div id="mapbox" role="button" tabindex="0" aria-label="全体の地図を開く"><canvas id="map" aria-hidden="true"></canvas></div>
+  <div id="mis" hidden><svg id="misa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 18-8-5-8 5z" fill="#ffd23a" stroke="#1d1a16" stroke-width="1.5"/></svg><span id="mist"></span></div>
   <div id="tools">
    <button id="bview" type="button" aria-label="一人称視点" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-12 20 0q-10 12-20 0z"/><circle cx="12" cy="12" r="2.4"/></svg></button>
    <button id="bmute" type="button" aria-label="音を消す" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M17 9q2 3 0 6"/></svg></button>
@@ -218,7 +223,8 @@ body:not(.pc) #bvspc{display:none}
   <button id="bwind" class="act" type="button"><span>突風</span><small id="windn"></small></button>
   <button id="bdash" class="act" type="button" aria-label="ダッシュ"><span>ダッシュ</span></button>
   <button id="bback" class="act" type="button" aria-label="うしろを見る"><span>うしろ</span></button>
-  <div id="keys" class="shade">走る WASD・矢印　ダッシュ Space　突風 E　見まわす ドラッグ　休けい P</div>
+  <div id="keys" class="shade">走る WASD・矢印　ダッシュ Space　突風 E　見まわす ドラッグ　地図 T　休けい P</div>
+  <div id="big" hidden><canvas id="bigc" aria-label="キャンパス全体の地図"></canvas><p>押すと閉じる（試合は続いています）</p></div>
  </div>
  <div id="title" hidden>
   <div id="logo"><span>岐阜大学</span><h1>鬼<b>ごっこ</b></h1></div>
@@ -230,6 +236,9 @@ body:not(.pc) #bvspc{display:none}
    </div>
    <div id="lvrow" class="pick three" role="group" aria-label="むずかしさ">
     <button id="b0" type="button" aria-pressed="false">やさしい</button><button id="b1" type="button" aria-pressed="true">ふつう</button><button id="b2" type="button" aria-pressed="false">鬼むず</button>
+   </div>
+   <div id="misrow" class="pick two" role="group" aria-label="ミッション">
+    <button id="m1" type="button" aria-pressed="true">ミッションあり</button><button id="m0" type="button" aria-pressed="false">ミッションなし</button>
    </div>
    <div id="sprow" class="pick three" role="group" aria-label="歩きはじめる場所" hidden>
     <button id="p0" type="button" aria-pressed="true">噴水の前</button><button id="p1" type="button" aria-pressed="false">技術棟の前</button><button id="p2" type="button" aria-pressed="false">図書館の前</button>
@@ -245,6 +254,8 @@ body:not(.pc) #bvspc{display:none}
    <button id="bvs" class="sub" type="button">友だちと対戦（2〜4人）</button>
    <details><summary>あそび方</summary><div id="how">
     <h2>逃げる</h2><ul><li>2分間つかまらなければ合格。つかまった学生は鬼になるので、鬼はだんだん増える。</li><li>落ちている単位は1枚2単位。集めた数で成績が決まる（60で秀、40で優、20で良）。</li></ul>
+    <h2>地図</h2><ul><li>右上の丸い地図を押すと、キャンパス全体が見える。見ているあいだも試合は止まらない。</li><li>逃げる側の地図には、鬼の位置が5秒に1回だけ出て、すぐ消える。</li></ul>
+    <h2>ミッション</h2><ul><li>ひとりで逃げるときに出る。決まった場所の荷物を取って、別の建物へ運ぶと20単位。はじめは正門から技術棟まで。運んでいるあいだは少し遅い。</li></ul>
     <h2>鬼になる</h2><ul><li>2分間で8人みんなつかまえたら勝ち。つかまえた学生は鬼になって手伝う。</li></ul>
     <h2>建物の中</h2><ul><li>オレンジの点が入口。扉は近づくと開く。階段で2階へ上がれる。</li></ul>
     <h2>キャラ</h2><ul><li>ポロシャツかパーカーをえらぶと、逃げる側でも鬼でもその人で遊べる。鬼のときは角と、とら柄の腰巻きが付く。</li><li>ひとりで遊ぶときは、もう1人が相手の役で出てくる。</li></ul>
@@ -253,7 +264,7 @@ body:not(.pc) #bvspc{display:none}
     <h2>突風</h2><ul><li>近くの相手を吹き飛ばして、しばらく動けなくする。赤いうちわを拾うと1回増える。</li></ul>
     <h2>友だちと対戦</h2><ul><li>2〜4人が、それぞれのスマホやパソコンで遊ぶ。1人が部屋を作り、ほかの人はリンクか部屋番号で入る。</li><li>PCがあれば「このPCをサーバーにする」がおすすめ。PCは試合を動かして大きく映す役で、4人は別の端末から入る。部屋の画面で、PCの人もいっしょに遊ぶ形に変えられる。</li><li>鬼は1人。つかまえると10単位もらって、つかまった人と鬼を交代する。つかまった人は10単位へる。鬼が長くつづくと、少しずつ足が速くなる。</li><li>逃げる人は単位を拾う（1枚2単位）。2分後に単位がいちばん多い人の勝ち。</li><li>2〜3人のときは、コンピューターの鬼も出る。ぶつかると6単位へる。</li><li>部屋を作った人がページを閉じると、部屋も試合も終わる。</li><li>相手をさがすときに外部の無料サービス（PeerJS）を使い、そのあとは端末どうしが直接通信する。名前は本名でなくてよい。</li></ul>
     <h2>スマホ・iPad</h2><ul><li>左側を指ですべらせると走る。右側をすべらせると見まわす。ダッシュは押しているあいだ。</li><li>一人称視点では、ダッシュを押したまま指をすべらせても見まわせる。</li></ul>
-    <h2>パソコン</h2><ul><li>走る <kbd>W A S D</kbd> か矢印、ダッシュ <kbd>Space</kbd> か <kbd>Shift</kbd>、突風 <kbd>E</kbd>、休けい <kbd>P</kbd>。画面をドラッグすると見まわす。</li><li>一人称視点では、画面をクリックするとマウスだけで見まわせる（使えないときはドラッグ）。<kbd>←</kbd> <kbd>→</kbd> で向きを変え、<kbd>Q</kbd> でうしろを見る。視点の切りかえは <kbd>V</kbd>。</li></ul>
+    <h2>パソコン</h2><ul><li>走る <kbd>W A S D</kbd> か矢印、ダッシュ <kbd>Space</kbd> か <kbd>Shift</kbd>、突風 <kbd>E</kbd>、全体の地図 <kbd>T</kbd>、休けい <kbd>P</kbd>。画面をドラッグすると見まわす。</li><li>一人称視点では、画面をクリックするとマウスだけで見まわせる（使えないときはドラッグ）。<kbd>←</kbd> <kbd>→</kbd> で向きを変え、<kbd>Q</kbd> でうしろを見る。視点の切りかえは <kbd>V</kbd>。</li></ul>
     <h2>このゲームについて</h2><p>地図をもとに個人で作った遊びです。岐阜大学の公式のものではありません。建物の高さは推定です。建物の中の間取りは想像で作りました。美術・技術棟だけは、2階のろうかなどを動画をもとに再現しています。</p><p>地図のもと: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>（ODbL）、<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 地理院タイル（全国最新写真）</a>を加工して作成。</p>
    </div></details>
   </div>
