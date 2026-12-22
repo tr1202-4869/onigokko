@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>岐阜大学 鬼ごっこ</title>
+<meta name="description" content="岐阜大学の柳戸キャンパスを3Dで走りまわる鬼ごっこゲーム。2分間、鬼から逃げながら単位を集めるか、自分が鬼になって学生8人を追いかける。スマホのタッチとパソコンのキーボードで遊べる。むずかしさは3段階。友だちと2〜4人の対戦もできる。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17463a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:only light;--ita:#17463a;--ita2:#0f3329;--kami:#f3ecd9;--sumi:#1d1a16;--shu:#d3301c;--shu2:#a92010;--ki:#f6b91e;--sora:#bfe0ee;
+ --disp:"Dela Gothic One","Hiragino Kaku Gothic StdN","Yu Gothic",sans-serif;--body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif;
+ --t:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#8fb4c4;overflow:hidden;overscroll-behavior:none}
+body{font:700 15px/1.6 var(--body);color:var(--kami);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ki);outline-offset:3px}
+h1,h2,p,dl,dd,ul{margin:0;padding:0}
+.tape{height:14px;background:repeating-linear-gradient(115deg,var(--ki) 0 18px,var(--sumi) 18px 36px)}
+
+/* 読みこみ */
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:14px;background:var(--ita);text-align:center;padding:24px}
+#load p{font:400 22px/1.5 var(--disp)}
+#loadbar{width:min(300px,70vw);height:16px;background:var(--ita2);overflow:hidden;margin:auto}
+#loadbar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(.03);background:repeating-linear-gradient(115deg,var(--ki) 0 18px,var(--sumi) 18px 36px)}
+#load button{justify-self:center}
+
+/* タイトル */
+#title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(18px + var(--t)) calc(16px + var(--r)) calc(14px + var(--b)) calc(16px + var(--l))}
+#title>*{pointer-events:auto}
+#logo{pointer-events:none;align-self:center;text-align:center;transform:rotate(-3deg);margin-top:min(3vh,26px)}
+#logo span{display:inline-block;background:var(--ita);font:400 clamp(17px,5vw,24px)/1 var(--disp);letter-spacing:.14em;padding:9px 12px 9px 16px;box-shadow:inset 0 0 0 3px var(--ita),inset 0 0 0 5px var(--kami)}
+#logo h1{white-space:nowrap;font:400 clamp(58px,18.5vw,118px)/1.02 var(--disp);letter-spacing:-.02em;color:var(--kami);margin-top:6px;-webkit-text-stroke:14px var(--shu);paint-order:stroke fill;text-shadow:0 7px 0 var(--shu2)}
+#logo h1 b{font-weight:400;color:var(--ki)}
+.board{background:var(--ita);width:min(460px,100%);align-self:center;padding:18px 18px 14px;box-shadow:inset 0 0 0 6px var(--ita),inset 0 0 0 8px var(--kami),0 10px 0 rgba(20,20,20,.22)}
+#title .board{min-height:0;max-height:100%;margin-top:auto;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#title:has(details[open]) #logo{display:none}
+.pick{display:grid;gap:8px;margin-bottom:10px}
+.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+.pick button{min-height:46px;padding:6px 4px;background:var(--ita2);font-weight:900;font-size:16px;line-height:1.3}
+.pick button small{display:block;font-weight:700;font-size:13px;opacity:.85}
+.pick button[aria-pressed=true]{background:var(--kami);color:var(--sumi)}
+.go{display:block;width:100%;min-height:58px;background:var(--shu);color:#fff;font:400 24px/1 var(--disp);letter-spacing:.08em;box-shadow:0 5px 0 var(--shu2)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shu2)}
+#bestline{text-align:center;font-size:14px;margin:8px 0 0;min-height:1.6em}
+details{margin-top:2px}
+summary{min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:4px}
+summary::-webkit-details-marker{display:none}
+#how{max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;font-size:14px;line-height:1.7;padding:2px 4px 6px;font-weight:500}
+#how h2{font:400 15px/1.5 var(--disp);color:var(--ki);margin:8px 0 2px}
+#how ul{padding-left:1.2em}
+#how kbd{font:inherit;font-weight:700;background:var(--ita2);padding:0 6px}
+
+/* 走っているとき */
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud .shade{text-shadow:0 0 5px rgba(15,20,16,.9),0 2px 2px rgba(15,20,16,.75)}
+#timebox{position:absolute;left:calc(14px + var(--l));top:calc(8px + var(--t))}
+#time{font:400 clamp(44px,12vw,62px)/1 var(--disp);font-variant-numeric:tabular-nums}
+#time.last{color:var(--ki)}
+#score{font:400 20px/1.3 var(--disp)}#score small{font:700 14px/1 var(--body);margin-left:3px}
+#place{font-size:14px;line-height:1.5}
+#mapbox{position:absolute;right:calc(12px + var(--r));top:calc(12px + var(--t));width:112px;height:112px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--ita),0 0 0 6px var(--kami)}
+#map{width:112px;height:112px;display:block}
+#tools{position:absolute;right:calc(12px + var(--r));top:calc(136px + var(--t));display:flex;gap:8px}
+#tools button{pointer-events:auto;width:48px;height:44px;background:var(--ita);display:grid;place-items:center}
+#tools svg{width:22px;height:22px;fill:none;stroke:var(--kami);stroke-width:2.6;stroke-linecap:square}
+#danger{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 55%,transparent 52%,rgba(190,20,8,.78) 118%)}
+#say{position:absolute;left:0;right:0;top:max(27%,calc(192px + var(--t)));text-align:center;font:400 clamp(20px,5.6vw,30px)/1.35 var(--disp);padding:0 16px;opacity:0;transition:opacity .18s}
+#say.on{opacity:1}
+#count{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(110px,34vw,210px)/1 var(--disp);color:var(--kami);-webkit-text-stroke:16px var(--shu);paint-order:stroke fill;padding-bottom:12vh}
+#count.word{font-size:clamp(64px,18vw,130px)}
+.arrow{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;opacity:0;will-change:transform}
+.arrow svg{width:46px;height:46px;display:block}.arrow b{position:absolute;inset:0;display:grid;place-items:center;font:900 14px/1 var(--body);color:#fff}
+#stick{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;left:calc(92px + var(--l));bottom:calc(30px + var(--b));top:auto;border-radius:50%;background:rgba(15,40,33,.34);box-shadow:inset 0 0 0 3px rgba(243,236,217,.7)}
+#stick.free{bottom:auto}
+#knob{position:absolute;left:34px;top:34px;width:56px;height:56px;border-radius:50%;background:var(--kami);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.act{pointer-events:auto;position:absolute;border-radius:50%;touch-action:none;display:grid;place-content:center;text-align:center;font:400 18px/1.15 var(--disp)}
+#bdash{right:calc(22px + var(--r));bottom:calc(30px + var(--b));width:104px;height:104px;background:conic-gradient(var(--ki) calc(var(--sta,1)*360deg),rgba(15,40,33,.55) 0)}
+#bdash span{width:86px;height:86px;border-radius:50%;background:var(--shu);display:grid;place-content:center;color:#fff}
+#bdash.tired{--ki:#b9b2a2}#bdash.tired span{background:#6d655a}
+#bdash:active span,#bdash.on span{background:var(--shu2)}
+#bwind{right:calc(118px + var(--r));bottom:calc(112px + var(--b));width:78px;height:78px;background:var(--ita);box-shadow:inset 0 0 0 3px var(--kami);font-size:16px}
+#bwind small{font:700 13px/1.3 var(--body)}
+#bwind:disabled{opacity:.5}
+#keys{position:absolute;left:0;right:0;bottom:calc(14px + var(--b));text-align:center;font-size:14px}
+.pc #stick{display:none}
+.pc #bdash{width:84px;height:84px;font-size:15px}.pc #bdash span{width:68px;height:68px}.pc #bwind{right:calc(112px + var(--r));bottom:calc(36px + var(--b))}
+body:not(.pc) #keys{display:none}
+@media (max-width:1000px){.pc #keys{text-align:left;padding:0 206px 0 16px}}
+
+/* 友だちと対戦 */
+#bvs{display:block;width:100%;margin-top:12px;box-shadow:inset 0 0 0 3px var(--ki)}
+#vs .board{gap:10px}
+#vshome,#vsroom{display:grid;gap:10px}
+#vs label{display:grid;gap:3px;text-align:left;font-size:14px}
+#vs input{-webkit-user-select:text;user-select:text;width:100%;min-height:48px;border:0;border-radius:0;background:var(--kami);color:var(--sumi);font:900 18px/1.2 var(--body);padding:8px 12px;outline-offset:3px}
+#vs input:focus{outline:3px solid var(--ki)}
+#vsin{letter-spacing:.3em}
+#vs .join{display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:end;border-top:2px solid var(--ita2);padding-top:10px}
+#vs .sub{padding:4px 10px}#vs button:disabled{opacity:.5;cursor:default}
+#vscode{font:400 clamp(52px,17vw,72px)/1.05 var(--disp);letter-spacing:.08em;color:var(--ki);-webkit-user-select:text;user-select:text}
+#vslist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left}
+#vslist li{background:var(--ita2);min-height:42px;display:flex;align-items:center;gap:8px;padding:4px 10px;font-size:14px;line-height:1.25;min-width:0}#vslist li.no{opacity:.6;font-weight:500}
+#vslist i,#rank i{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--kami)}
+#vslist span{overflow-wrap:anywhere}#vslist small{display:block;font-size:12px;color:var(--ki)}
+#vsmsg,#vswait{font-size:14px}#vsmsg:empty{display:none}#vsmsg{color:var(--ki)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rank{display:grid;gap:3px;margin-top:4px;width:172px}
+#rank div{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.35;padding-left:2px}
+#rank span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rank b{font-weight:900;font-variant-numeric:tabular-nums}
+#say.v{z-index:1}
+#rank .me{color:var(--ki)}
+#names{position:absolute;inset:0;overflow:hidden}
+.nm{position:absolute;left:0;top:0;max-width:150px;white-space:nowrap;background:rgba(15,40,33,.82);border-bottom:3px solid;padding:1px 8px;font-size:14px;line-height:1.5;will-change:transform}
+.nm.oni{background:var(--shu2);color:#fff}
+#vsnet{position:absolute;left:0;right:0;bottom:calc(200px + var(--b));text-align:center;font-size:15px}
+@media (orientation:landscape) and (max-height:480px){#vs .board{width:min(620px,100%);gap:7px;padding:14px 18px}#vs h2{font-size:20px}#vshome{grid-template-columns:1fr 1fr;align-items:end}#vs .join{border:0;padding:0}#vscode{font-size:42px}#vslist{grid-template-columns:repeat(4,1fr)}#vsroom{gap:7px}#rank div{font-size:13px;line-height:1.2}#place{display:none}#say.v{padding:0 210px;font-size:20px}#vsnet{bottom:60px}}
+
+/* 休けいと結果 */
+.cover{position:absolute;inset:0;display:grid;place-items:center;align-items:safe center;background:rgba(14,28,24,.45);padding:calc(12px + var(--t)) calc(16px + var(--r)) calc(12px + var(--b)) calc(16px + var(--l));overflow:auto}
+.cover .board{text-align:center;display:grid;gap:12px;padding:26px 22px}
+.cover h2{font:400 28px/1.3 var(--disp)}
+.sub{min-height:48px;background:var(--ita2);font-weight:900;font-size:16px}
+#paper{position:relative;width:min(400px,100%);background:var(--kami);color:var(--sumi);padding:22px 22px 20px;box-shadow:0 12px 0 rgba(20,20,20,.25);transform:rotate(-1deg)}
+#paper h2{font:400 19px/1.4 var(--disp);letter-spacing:.3em;text-align:center;padding-bottom:10px;border-bottom:3px double var(--sumi)}
+#paper .row{display:grid;grid-template-columns:1fr 128px;align-items:center;gap:8px;min-height:140px}
+#stamp{justify-self:end;width:122px;height:122px;border-radius:50%;border:6px solid var(--shu);color:var(--shu);display:grid;place-content:center;text-align:center;font:400 62px/1 var(--disp);transform:rotate(-13deg);mix-blend-mode:multiply}
+#stamp.long{font-size:42px}
+#stamp.hit{animation:hit .34s cubic-bezier(.2,.9,.3,1) both}
+@keyframes hit{0%{transform:rotate(-26deg) scale(2.6);opacity:0}70%{transform:rotate(-12deg) scale(.95);opacity:1}100%{transform:rotate(-13deg) scale(1);opacity:1}}
+#verdict{font:400 clamp(20px,5.8vw,24px)/1.4 var(--disp)}
+#paper dl{display:grid;grid-template-columns:1fr auto;border-top:1px solid #b9ae94}
+#paper dt,#paper dd{padding:7px 2px;border-bottom:1px solid #b9ae94;font-size:15px}
+#paper dd{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+#rnote{font-size:14px;font-weight:700;padding:10px 0 14px;line-height:1.6}
+#paper .btns{display:grid;grid-template-columns:3fr 2fr;gap:10px;align-items:stretch}
+#paper .btns .go{font-size:19px;min-height:54px}
+#paper .sub{background:#ddd2b8;color:var(--sumi)}
+
+@media (orientation:landscape){
+ #title{flex-direction:row;align-items:center;gap:18px}
+ #logo{flex:1;margin:0;align-self:flex-start}#logo h1{font-size:clamp(48px,10.4vw,146px)}
+ #title:has(details[open]) #logo{display:block}
+ #title .board{margin-top:0}
+ .board{align-self:center;width:min(400px,46vw);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+ #title .board{padding:16px 18px 10px}
+ #how{max-height:none}
+}
+@media (orientation:landscape) and (max-height:480px){
+ #time{font-size:44px}#say{top:22%}#paper h2{font-size:16px;padding-bottom:4px}
+ #paper{width:min(620px,100%);padding:14px 20px}#paper .row{min-height:0;grid-template-columns:1fr 104px}#stamp{width:88px;height:88px;font-size:46px;border-width:5px}#stamp.long{font-size:34px}
+ #paper dl{grid-template-columns:1fr auto 1fr auto;column-gap:14px}#rnote{padding:6px 0 8px}
+ .cover .board{gap:8px;padding:18px 20px}
+ #tools{right:calc(134px + var(--r));top:calc(12px + var(--t))}
+ .pick{margin-bottom:8px}.go{min-height:50px}
+}
+@media (prefers-reduced-motion:reduce){#stamp.hit{animation:none}#say{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <canvas id="view" tabindex="-1" aria-label="岐阜大学のキャンパスを走る3Dの画面"></canvas>
+ <div id="hud" hidden>
+  <div id="danger"></div>
+  <div id="arrows" aria-hidden="true"></div>
+  <div id="names" aria-hidden="true" hidden></div>
+  <div id="timebox" class="shade"><div id="time" role="timer">120</div><div id="score"></div><div id="place"></div><div id="rank" hidden></div></div>
+  <div id="mapbox"><canvas id="map" aria-label="まわりの地図"></canvas></div>
+  <div id="tools">
+   <button id="bmute" type="button" aria-label="音を消す" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M17 9q2 3 0 6"/></svg></button>
+   <button id="bpause" type="button" aria-label="休けい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+  <div id="say" class="shade" role="status"></div>
+  <div id="count" hidden></div>
+  <div id="vsnet" class="shade" role="status"></div>
+  <div id="stick" aria-hidden="true"><div id="knob"></div></div>
+  <button id="bwind" class="act" type="button"><span>突風</span><small id="windn"></small></button>
+  <button id="bdash" class="act" type="button" aria-label="ダッシュ"><span>ダッシュ</span></button>
+  <div id="keys" class="shade">走る WASD・矢印　ダッシュ Space　突風 E　見まわす ドラッグ　休けい P</div>
+ </div>
+ <div id="title" hidden>
+  <div id="logo"><span>岐阜大学</span><h1>鬼<b>ごっこ</b></h1></div>
+  <div class="board">
+   <div class="pick two" role="group" aria-label="どちらで遊ぶか">
+    <button id="brun" type="button" aria-pressed="true">逃げる<small>2分間つかまらない</small></button>
+    <button id="boni" type="button" aria-pressed="false">鬼になる<small>8人みんなつかまえる</small></button>
+   </div>
+   <div class="pick three" role="group" aria-label="むずかしさ">
+    <button id="b0" type="button" aria-pressed="false">やさしい</button><button id="b1" type="button" aria-pressed="true">ふつう</button><button id="b2" type="button" aria-pressed="false">鬼むず</button>
+   </div>
+   <button id="bstart" class="go" type="button">はじめる</button>
+   <p id="bestline"></p>
+   <button id="bvs" class="sub" type="button">友だちと対戦（2〜4人）</button>
+   <details><summary>あそび方</summary><div id="how">
+    <h2>逃げる</h2><ul><li>2分間つかまらなければ合格。つかまった学生は鬼になるので、鬼はだんだん増える。</li><li>落ちている単位は1枚2単位。集めた数で成績が決まる（60で秀、40で優、20で良）。</li></ul>
+    <h2>鬼になる</h2><ul><li>2分間で8人みんなつかまえたら勝ち。つかまえた学生は鬼になって手伝う。</li></ul>
+    <h2>突風</h2><ul><li>近くの相手を吹き飛ばして、しばらく動けなくする。赤いうちわを拾うと1回増える。</li></ul>
+    <h2>友だちと対戦</h2><ul><li>2〜4人が、それぞれのスマホやパソコンで遊ぶ。1人が部屋を作り、ほかの人はリンクか部屋番号で入る。</li><li>鬼は1人。つかまえると10単位もらって、つかまった人と鬼を交代する。つかまった人は10単位へる。鬼が長くつづくと、少しずつ足が速くなる。</li><li>逃げる人は単位を拾う（1枚2単位）。2分後に単位がいちばん多い人の勝ち。</li><li>2〜3人のときは、コンピューターの鬼も出る。ぶつかると6単位へる。</li><li>つなぐときに外部の無料サービス（PeerJS）を使い、端末どうしが直接通信する。名前は本名でなくてよい。</li></ul>
+    <h2>スマホ・iPad</h2><ul><li>左側を指ですべらせると走る。右側をすべらせると見まわす。ダッシュは押しているあいだ。</li></ul>
+    <h2>パソコン</h2><ul><li>走る <kbd>W A S D</kbd> か矢印、ダッシュ <kbd>Space</kbd> か <kbd>Shift</kbd>、突風 <kbd>E</kbd>、休けい <kbd>P</kbd>。画面をドラッグすると見まわす。</li></ul>
+    <h2>このゲームについて</h2><p>地図をもとに個人で作った遊びです。岐阜大学の公式のものではなく、建物の高さや形は推定をふくみます。</p>
+   </div></details>
+  </div>
+ </div>
+ <div id="vs" class="cover" hidden><div class="board"><h2>友だちと対戦</h2>
+  <div id="vshome">
+   <label>名前（8文字まで）<input id="vsname" type="text" maxlength="8" autocomplete="nickname" placeholder="ななし"></label>
+   <button id="bvsmake" class="go" type="button">部屋を作る</button>
+   <div class="join"><label>部屋番号<input id="vsin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けた"></label><button id="bvsjoin" class="sub" type="button">入る</button></div>
+   <button id="bvsclose" class="sub" type="button">タイトルへ</button>
+  </div>
+  <div id="vsroom" hidden>
+   <p>部屋番号</p><div id="vscode"></div>
+   <ul id="vslist"></ul><p id="vswait"></p>
+   <button id="bvsgo" class="go" type="button">試合を始める</button>
+   <div class="two2"><button id="bvslink" class="sub" type="button">リンクを送る</button><button id="bvsout" class="sub" type="button">部屋を出る</button></div>
+  </div>
+  <p id="vsmsg" role="status"></p></div></div>
+ <div id="vsquit" class="cover" hidden><div class="board"><h2>試合は続いています</h2><button id="bvsback" class="go" type="button">つづける</button><button id="bvsquit" class="sub" type="button">試合をぬける</button></div></div>
+ <div id="pause" class="cover" hidden><div class="board"><h2>休けい中</h2><button id="bresume" class="go" type="button">つづける</button><button id="bagain2" class="sub" type="button">はじめからやり直す</button><button id="bquit" class="sub" type="button">タイトルへ</button></div></div>
+ <div id="result" class="cover" hidden><div id="paper"><h2>成績通知書</h2><div class="row"><p id="verdict"></p><div id="stamp"></div></div><dl id="rows"></dl><p id="rnote"></p><div class="btns"><button id="bagain" class="go" type="button">もう一度</button><button id="btitle" class="sub" type="button">タイトルへ</button></div></div></div>
+ <div id="load"><p id="loadtext">キャンパスを準備しています</p><div id="loadbar"><i id="loadfill"></i></div><button id="breload" class="go" type="button" hidden>読みこみ直す</button></div>
+</div>
+<script>
+{
+/*SRC*/
+}
+</script>
+</body>
+</html>
