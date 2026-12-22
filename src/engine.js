@@ -1,25 +1,31 @@
 // ---------- 描画エンジン(ゲーム用) ----------
-const AREAS=[['図書館','lib'],['講堂','hall'],['工学部','eng'],['教育学部','edu'],['美術・技術棟','tech'],['地域科学部','reg'],['全学共通教育','gen'],['応用生物科学部','agr'],['大学会館','union'],['本部棟','hq'],['総合研究棟',null,151,-43],['体育館','gym']];
-const areaPolys=AREAS.map(([n,k,x,z])=>({n,P:D.b.filter(b=>k?b[0]==k:inPoly(x,z,b[4])).map(b=>b[4])}));
-function areaAt(x,z,R=16){let b=null,m=R;for(const a of areaPolys)for(const P of a.P){const d=inPoly(x,z,P)?0:segD(x,z,[...P,P[0]]);if(d<m){m=d;b=a.n}}return b}
-// 文字の絵: 看板12枚 + 単位コイン + うちわ
+const AREAS=[...IN.B.map(G=>({n:G.n,G,P:G.poly})),...D.b.filter(b=>b[6]).map(b=>({n:b[6].replace(/[ⅠⅡ]/g,''),P:[b[4]]}))];
+function areaAt(x,z,R=16){let b=null,m=R;for(const a of AREAS)for(const P of a.P){const d=inPoly(x,z,P)?0:segD(x,z,[...P,P[0]]);if(d<m){m=d;b=a.n}}return b}
+// 看板にする名前 (入れる建物 + 総合研究棟)
+const SIGNS=[...IN.B.map((G,i)=>[G.n,i]),['総合研究棟',-1]];
+// 文字の絵: 看板16枚 + 単位コイン + うちわ
 function atlasDraw(c){const g=c.getContext('2d'),F='"Dela Gothic One","Hiragino Kaku Gothic StdN","Yu Gothic",sans-serif';g.clearRect(0,0,1024,1024);g.textAlign='center';g.textBaseline='middle';
- AREAS.forEach(([n],i)=>{const x=(i%2)*512,y=(i>>1)*128;g.fillStyle='#17463a';g.fillRect(x+4,y+4,504,120);g.fillStyle='#f3ecd9';g.fillRect(x+14,y+14,484,4);g.fillRect(x+14,y+110,484,4);const s=Math.min(70,440/n.length);g.font=`${s|0}px ${F}`;g.fillText(n,x+256,y+66)});
+ SIGNS.forEach(([n],i)=>{const x=(i%2)*512,y=(i>>1)*96;g.fillStyle='#17463a';g.fillRect(x+2,y+2,508,92);g.fillStyle='#f3ecd9';g.fillRect(x+12,y+10,488,3);g.fillRect(x+12,y+83,488,3);const s=Math.min(58,460/n.length);g.font=`${s|0}px ${F}`;g.fillText(n,x+256,y+50)});
  // コイン
  g.fillStyle='#b8790c';g.beginPath();g.arc(128,896,126,0,7);g.fill();g.fillStyle='#f6c02c';g.beginPath();g.arc(128,896,112,0,7);g.fill();g.fillStyle='#d8961a';g.beginPath();g.arc(128,896,98,0,7);g.fill();g.fillStyle='#ffd75a';g.beginPath();g.arc(128,896,92,0,7);g.fill();g.fillStyle='#7a4308';g.font=`84px ${F}`;g.fillText('単位',128,900);
  // うちわ
  g.fillStyle='#8a5a2b';g.fillRect(374,930,20,90);g.fillStyle='#f3ecd9';g.beginPath();g.ellipse(384,868,120,98,0,0,7);g.fill();g.fillStyle='#d3211a';g.beginPath();g.ellipse(384,868,108,87,0,0,7);g.fill();g.fillStyle='#fff6e0';g.font=`112px ${F}`;g.fillText('風',384,874);
  g.fillStyle='#c98a14';g.fillRect(520,776,240,240)}
+// 部屋の札 (5列16段)
+const PNAME=[...new Set(IN.plates.map(p=>p[4]+'|'+(p[5]||0)))];
+function plateDraw(c){const g=c.getContext('2d'),F='"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';g.fillStyle='#ffffff';g.fillRect(0,0,1024,1024);g.textAlign='center';g.textBaseline='middle';
+ PNAME.forEach((k,i)=>{const[n,s]=k.split('|'),x=(i%5)*204,y=(i/5|0)*64;g.fillStyle=s=='1'?'#dda562':s=='3'?'#cf3f6b':s=='2'?'#f4f4f0':'#24504a';g.fillRect(x+1,y+1,202,62);if(s=='2'){g.fillStyle='#8a8d8f';g.fillRect(x+1,y+58,202,5)}g.fillStyle=s=='1'?'#35200f':s=='2'?'#24282b':'#ffffff';const z=Math.min(s=='0'?38:46,186/[...n].length*(/^[\x20-\x7e]+$/.test(n)?1.6:1));g.font=`bold ${z|0}px ${F}`;g.fillText(n,x+102,y+33)})}
 function extraMesh(nav){const m=new Mesh();
  // しま模様のテープで囲む
  const W=[1,1,1];for(let i=0;i<YARD.length;i++){const a=YARD[i],b=YARD[(i+1)%YARD.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.round(L/4),n=[(b[1]-a[1])/L,0,-(b[0]-a[0])/L];const pt=t=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
   for(let j=0;j<k;j++){const p=pt(j/k),q=pt((j+1)/k),c=pt((j+.5)/k);const wp=nav.wd(...p),wq=nav.wd(...q);if(wp>.15)m.box(p[0],p[1],.10,.10,0,0,1.12,[.92,.30,.05],5,[.95,.95,.9]);if(wp>.05&&wq>.05&&nav.wd(...c)>.05)for(const[y0,y1]of[[.93,1.06],[.50,.60]]){const s=-.05;const M=[(p[0]+q[0])/2,(p[1]+q[1])/2],u=j*4;m.quad([p[0],y0,p[1]],[M[0],y0+s,M[1]],[M[0],y1+s,M[1]],[p[0],y1,p[1]],n,[u,y0],[u+2,y1],W,8);m.quad([M[0],y0+s,M[1]],[q[0],y0,q[1]],[q[0],y1,q[1]],[M[0],y1+s,M[1]],n,[u+2,y0],[u+4,y1],W,8)}}}
  // 噴水の石のふち
- {const c=MX(597,856),N=40;for(const[r0,r1,h,col]of[[7.4,8.4,.98,[.50,.47,.42]]])for(let i=0;i<N;i++){const f=(i,r,y)=>{const a=i/N*6.2832;return[c[0]+Math.cos(a)*r,y,c[1]+Math.sin(a)*r]},a=(i+.5)/N*6.2832,n=[Math.cos(a),0,Math.sin(a)];m.quad(f(i,r1,0),f(i+1,r1,0),f(i+1,r1,h),f(i,r1,h),n,[0,0],[1,h],col,5);m.quad(f(i,r0,0),f(i+1,r0,0),f(i+1,r0,h),f(i,r0,h),n.map(v=>-v),[0,0],[1,h],col.map(v=>v*.7),5);m.quad(f(i,r0,h),f(i+1,r0,h),f(i+1,r1,h),f(i,r1,h),[0,1,0],[0,0],[1,1],col.map(v=>v*1.15),5);m.quad(f(i,.8,.86),f(i+1,.8,.86),f(i+1,7.5,.86),f(i,7.5,.86),[0,1,0],[0,0],[1,1],[.05,.16,.18],9)}}
+ {const c=[-36.8,87.6],N=40;for(const[r0,r1,h,col]of[[7.4,8.4,.98,[.50,.47,.42]]])for(let i=0;i<N;i++){const f=(i,r,y)=>{const a=i/N*6.2832;return[c[0]+Math.cos(a)*r,y,c[1]+Math.sin(a)*r]},a=(i+.5)/N*6.2832,n=[Math.cos(a),0,Math.sin(a)];m.quad(f(i,r1,0),f(i+1,r1,0),f(i+1,r1,h),f(i,r1,h),n,[0,0],[1,h],col,5);m.quad(f(i,r0,0),f(i+1,r0,0),f(i+1,r0,h),f(i,r0,h),n.map(v=>-v),[0,0],[1,h],col.map(v=>v*.7),5);m.quad(f(i,r0,h),f(i+1,r0,h),f(i+1,r1,h),f(i,r1,h),[0,1,0],[0,0],[1,1],col.map(v=>v*1.15),5);m.quad(f(i,.8,.86),f(i+1,.8,.86),f(i+1,7.5,.86),f(i,7.5,.86),[0,1,0],[0,0],[1,1],[.05,.16,.18],9)}}
  return m}
-// 看板を壁に付ける場所: 遊べる場所に面した長い壁
-function signList(nav){const o=[];areaPolys.forEach((a,id)=>{const E=[];for(const P of a.P)for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<6.5)continue;for(const s of[1,-1]){const nx=(q[1]-p[1])/L*s,nz=-(q[0]-p[0])/L*s;for(const t of L>30?[.2,.5,.8]:[.5]){const x=mix(p[0],q[0],t),z=mix(p[1],q[1],t);if(inPoly(x+nx*.4,z+nz*.4,P)||nav.wd(x+nx*.5,z+nz*.5)<.3||nav.dist(x+nx*3,z+nz*3)<1)continue;let open=0;for(let r=3;r<30;r+=1.5){if(nav.wd(x+nx*r,z+nz*r)<.6)break;open=r}E.push([open+L*.1,x+nx*.09,z+nz*.09,Math.atan2(nx,nz),id])}}}
-  E.sort((a,b)=>b[0]-a[0]);const k=[];for(const e of E){if(k.length>=3)break;if(k.every(f=>Math.hypot(e[1]-f[1],e[2]-f[2])>24)){k.push(e);o.push(e.slice(1))}}});return o}
+// 看板を付ける場所: 入り口の上。総合研究棟は、歩ける所に面した壁
+function signList(nav){const o=[];IN.B.forEach((G,id)=>{const k=[];for(const d of G.doors){if(d.f||k.length>=4)continue;if(k.every(e=>Math.hypot(e[0]-d.p[0],e[1]-d.p[1])>22)){k.push(d.p);o.push([d.p[0]+d.n[0]*.14,d.p[1]+d.n[1]*.14,Math.atan2(d.n[0],d.n[1]),id,G.man?3.05:3.35])}}});
+ for(const a of AREAS)if(a.n=='総合研究棟'){const E=[];for(const P of a.P)for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<6.5)continue;for(const s of[1,-1]){const nx=(q[1]-p[1])/L*s,nz=-(q[0]-p[0])/L*s,x=(p[0]+q[0])/2,z=(p[1]+q[1])/2;if(inPoly(x+nx*.4,z+nz*.4,P)||nav.dist(x+nx*3,z+nz*3,0)<1)continue;E.push([L,x+nx*.09,z+nz*.09,Math.atan2(nx,nz)])}}E.sort((a,b)=>b[0]-a[0]);for(const e of E.slice(0,2))o.push([e[1],e[2],e[3],SIGNS.length-1,3.1])}
+ return o}
 function*createScene(gl,opt){
  const S={};
  const mk=(vs,fs)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,HEAD+s);gl.compileShader(h);gl.attachShader(p,h);(mk.L=mk.L||[]).push(h)}gl.linkProgram(p);return{p,u:{}}};
@@ -32,12 +38,12 @@ function*createScene(gl,opt){
  const par=(w,mn)=>{gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,w);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mn);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);if(aniso)gl.texParameterf(gl.TEXTURE_2D,0x84FE,8)};
  const tex=(unit,N,int,fmt,data,wrap,min)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,int,N,N,0,fmt,gl.UNSIGNED_BYTE,data);gl.generateMipmap(gl.TEXTURE_2D);par(wrap,min)};
  tex(0,256,gl.RGBA8,gl.RGBA,noiseTex(),RE,LM);yield .2;
- const{m,foot}=buildSolids();yield .28;const maps=buildMaps(foot);yield .5;
- tex(2,NT,gl.RGBA8,gl.RGBA,maps.A,CE,LM);tex(3,NT,gl.RGBA8,gl.RGBA,maps.B,CE,LM);tex(4,FT,gl.RGBA8,gl.RGBA,maps.F,CE,LM);tex(5,OT,gl.R8,gl.RED,maps.O,CE,LM);
+ const{m,foot}=buildSolids(),shm=buildShell();yield .28;const maps=buildMaps(foot);yield .5;
+ tex(2,NT,gl.RGBA8,gl.RGBA,maps.A,CE,LM);tex(3,NT,gl.RGBA8,gl.RGBA,maps.B,CE,LM);tex(7,NT,gl.RGBA8,gl.RGBA,maps.C,CE,LM);tex(4,FT,gl.RGBA8,gl.RGBA,maps.F,CE,LM);tex(5,OT,gl.R8,gl.RED,maps.O,CE,LM);
  const trees=plant(maps),cs=cars(maps);yield .6;
  const nav=S.nav=makeNav(maps,trees,cs);S.maps=maps;yield .75;
  // 文字の絵
- const at=S.atlas=document.createElement('canvas');at.width=at.height=1024;const atT=gl.createTexture();S.redrawAtlas=()=>{atlasDraw(at);gl.activeTexture(gl.TEXTURE0+6);gl.bindTexture(gl.TEXTURE_2D,atT);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,at);gl.generateMipmap(gl.TEXTURE_2D);par(CE,LM)};S.redrawAtlas();
+ const at=S.atlas=document.createElement('canvas');at.width=at.height=1024;const pc=document.createElement('canvas');pc.width=pc.height=1024;const atT=gl.createTexture(),plT=gl.createTexture();S.redrawAtlas=()=>{atlasDraw(at);gl.activeTexture(gl.TEXTURE0+6);gl.bindTexture(gl.TEXTURE_2D,atT);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,at);gl.generateMipmap(gl.TEXTURE_2D);par(CE,LM);plateDraw(pc);gl.activeTexture(gl.TEXTURE0+8);gl.bindTexture(gl.TEXTURE_2D,plT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,pc);gl.generateMipmap(gl.TEXTURE_2D);par(CE,LM)};S.redrawAtlas();
  // --- 形
  const buf=(d,t=gl.ARRAY_BUFFER,u=gl.STATIC_DRAW)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,u);return b};
  const vao=(sets)=>{const v=gl.createVertexArray();gl.bindVertexArray(v);for(const[b,st,div,at]of sets){gl.bindBuffer(gl.ARRAY_BUFFER,b);let o=0;for(const[l,n]of at){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,st*4,o*4);gl.vertexAttribDivisor(l,div);o+=n}}gl.bindVertexArray(null);return v};
@@ -45,7 +51,14 @@ function*createScene(gl,opt){
  const gg=[];{const B=[-20000,-3000,-800,-300,-120,0,120,300,800,3000,20000];for(let j=0;j<B.length-1;j++)for(let i=0;i<B.length-1;i++){const a=B[i],b=B[i+1],c=B[j],d=B[j+1];gg.push(a,0,c,a,0,d,b,0,c,b,0,c,a,0,d,b,0,d)}}
  const gnd=vao([[buf(new Float32Array(gg)),3,0,[[0,3]]]]);
  const ex=extraMesh(nav);for(let i=0;i<ex.v.length;i++)m.v.push(ex.v[i]);
- const sv=new Float32Array(m.v),solid=vao([[buf(sv),12,0,SL]]),nS=sv.length/12;m.v=null;yield .82;
+ const sv=new Float32Array(m.v),solid=vao([[buf(sv),12,0,SL]]),nS=sv.length/12;m.v=null;const hv=new Float32Array(shm.v),shell=vao([[buf(hv),12,0,SL]]),nH=hv.length/12;shm.v=null;yield .82;
+ // --- 建物の中: 箱を並べて描く。部屋ごとに分けて、近いものだけ
+ const cubeV=(()=>{const v=[],F=[[[0,1,0],[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],[[0,-1,0],[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1]],[[1,0,0],[1,0,1],[1,0,-1],[1,1,-1],[1,1,1]],[[-1,0,0],[-1,0,-1],[-1,0,1],[-1,1,1],[-1,1,-1]],[[0,0,1],[-1,0,1],[1,0,1],[1,1,1],[-1,1,1]],[[0,0,-1],[1,0,-1],[-1,0,-1],[-1,1,-1],[1,1,-1]]];for(const[n,...c]of F)for(const i of[0,1,2,0,2,3])v.push(c[i][0]/2,c[i][1],c[i][2]/2,...n);return new Float32Array(v)})(),cubeB=buf(cubeV);
+ const boxes=(b,off,n)=>{const v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,cubeB);for(const l of[0,1]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,l*12)}gl.bindBuffer(gl.ARRAY_BUFFER,b);for(let l=0;l<3;l++){gl.enableVertexAttribArray(5+l);gl.vertexAttribPointer(5+l,4,gl.FLOAT,false,48,off*4+l*16);gl.vertexAttribDivisor(5+l,1)}gl.bindVertexArray(null);return{v,n:36,i:n}};
+ const IND_=IN.B.map(G=>{let n=G.d.length;for(const r of G.rooms)n+=r.d.length;const a=new Float32Array(n);a.set(G.d);let o=G.d.length;const b=buf(a);const rooms=G.rooms.map(r=>{a.set(r.d,o);const v=boxes(b,o,r.d.length/12);o+=r.d.length;return{v,x:r.x,z:r.z,R:r.R+1,f:r.f}});gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);const m=boxes(b,0,G.d.length/12);G.d=null;G.rooms=null;return{m,rooms,bb:G.bb}});
+ const TG=IN.B.find(G=>G.man),TI_=IN.B.indexOf(TG),LAMP=new Float32Array(192),nL=TG?Math.min(16,TG.lamps.length):0;if(TG)TG.lamps.slice(0,16).forEach((l,i)=>{const p=Math.abs(l.p),u0=l.p<0?l.u0+l.p*(l.n-1):l.u0;LAMP.set([l.ax,l.c,u0,p,l.n,l.x0??l.c-l.hw-.2,l.x1??l.c+l.hw+.2,l.y,l.lo-.15,l.hi+.15,l.f,0],i*12)});const BR=TG?[Math.cos(TG.a),Math.sin(TG.a)]:[1,0];
+ // 開け閉めする戸
+ const LEAF=TG?TG.leaf.map(l=>{const p=rotA(...(l.ax?[l.c,l.h+l.d*l.w/2]:[l.h+l.d*l.w/2,l.c]),TG.a);return{l,x:p[0],z:p[1],f:l.f,a:l.o.held?1:0,held:!!l.o.held}}):[];S.leaves=LEAF;const lfB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,lfB);gl.bufferData(gl.ARRAY_BUFFER,900*48,gl.DYNAMIC_DRAW);const lfV=boxes(lfB,0,0);
  const hm=hillMesh();const hill=vao([[buf(hm.V),6,0,[[0,3],[1,3]]]]);gl.bindVertexArray(hill);buf(hm.I,gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);yield .9;
  const Q4=new Float32Array([-1,-1,0,1,-1,0,-1,1,0,1,1,0]),quad=buf(Q4),full=vao([[quad,3,0,[[0,3]]]]);
  const inst=(mesh,data,st,at,lay=V3K,ms=7)=>({v:vao([[buf(mesh),ms,0,lay],[buf(data),st,1,at]]),n:mesh.length/ms,i:data.length/st});
@@ -54,7 +67,7 @@ function*createScene(gl,opt){
  const IA=[[5,4],[6,4],[7,3]];const hs=houses(),HO=inst(houseMesh(),new Float32Array(hs.flat()),11,IA),CA=inst(carMesh(),new Float32Array(cs.flat()),11,IA);
  const TM=[[treeMesh(0,0),treeMesh(0,1)],[treeMesh(1,0),treeMesh(1,1)]],TA=[[5,4],[6,4]];const TS=TM.map(r=>r.map(me=>dyn(me,trees.length,8,TA,V3K,7)));
  const allT=[0,1].map(k=>inst(TM[k][1],new Float32Array(trees.filter(t=>t[7]==k).flat()),8,TA));
- const sortTrees=(e,f,near)=>{for(const r of TS)for(const t of r)t.i=0;const nx=near*near;for(const t of trees){const dx=t[0]-e[0],dz=t[2]-e[2],d=dx*dx+dz*dz;if(d>600&&dx*f[0]+dz*f[2]<Math.sqrt(d)*.12)continue;const q=TS[t[7]][d<nx?1:0];q.d.set(t,q.i++*8)}for(const r of TS)for(const t of r)up(t)};
+ const sortTrees=(e,f,near)=>{for(const r of TS)for(const t of r)t.i=0;const nx=near*near;for(const t of trees){const dx=t[0]-e[0],dz=t[2]-e[2],d=dx*dx+dz*dz;if(d>600&&Math.abs(f[1])<.75&&dx*f[0]+dz*f[2]<Math.sqrt(d)*.12)continue;const q=TS[t[7]][d<nx?1:0];q.d.set(t,q.i++*8)}for(const r of TS)for(const t of r)up(t)};
  let s2=99;const r2=()=>{s2=Math.imul(s2^s2>>>15,2246822519)+0x9e3779b9|0;s2^=s2>>>13;return(s2>>>0)/4294967296};const rn=(n,st)=>Float32Array.from({length:n*st},r2);
  const RA=[[5,4],[6,4]];const NL=5200,ld=rn(NL,8);for(let i=0;i<NL;i++)ld[i*8+4]=i%30==0?1:0;const LE=inst(Q4,ld,8,RA,[[0,3]],3);
  const sm=[];for(let i=0;i<=40;i++)sm.push(i/40,-1,0,i/40,1,0);const ST=inst(new Float32Array(sm),rn(90,8),8,RA,[[0,3]],3);
@@ -64,13 +77,15 @@ function*createScene(gl,opt){
  // 看板・コイン・うちわ
  const TL=[[0,3],[1,3],[2,2]],TI=[[5,4],[6,4]],uv=(x,y,w,h)=>[x/1024,y/1024,(x+w)/1024,(y+h)/1024];
  const flat=(w,h,y0,U2,z=0)=>{const[a,b,c,d]=U2,p=[[-w,y0,a,d],[w,y0,c,d],[w,y0+h,c,b],[-w,y0,a,d],[w,y0+h,c,b],[-w,y0+h,a,b]];return p.flatMap(([x,y,u,v])=>[x,y,z,0,0,1,u,v])};
- const sg=signList(nav),SI=AREAS.map((_,i)=>{const L=sg.filter(e=>e[3]==i);if(!L.length)return null;return inst(new Float32Array(flat(2.6,1.3,0,uv((i%2)*512+4,(i>>1)*128+4,504,120))),new Float32Array(L.flatMap(e=>[e[0],3.1,e[1],e[2],1,0,0,0])),8,TI,TL,8)}).filter(Boolean);S.signs=sg;
+ const sg=signList(nav),SI=SIGNS.map((_,i)=>{const L=sg.filter(e=>e[3]==i);if(!L.length)return null;return inst(new Float32Array(flat(2.5,.92,0,uv((i%2)*512+2,(i>>1)*96+2,508,92))),new Float32Array(L.flatMap(e=>[e[0],e[4],e[1],e[2],1,0,0,0])),8,TI,TL,8)}).filter(Boolean);S.signs=sg;
+  // 部屋の札: 建物ごと
+ const PLM=[.24,.13,.13,.27].map((w,k)=>new Float32Array(flat(k>2?.33:k?.19:w,k>2?.10:k?.15:w*.62,k>2?-.05:k?-.075:0,uv(1,1,202,62)))),PL=IN.B.map(G=>{const o=[];for(let k=0;k<4;k++){const L=IN.plates.filter(p=>(p[5]||0)==k&&p[0]>G.bb[0]-2&&p[0]<G.bb[2]+2&&p[2]>G.bb[1]-2&&p[2]<G.bb[3]+2&&nav.bld(p[0],p[2])==G.i);if(L.length)o.push(inst(PLM[k],new Float32Array(L.flatMap(p=>{const i=PNAME.indexOf(p[4]+'|'+k);return[p[0],p[1],p[2],p[3],1,(i%5)*204/1024,(i/5|0)*64/1024,1]})),8,TI,TL,8))}return o});
  const cm=[];{const N=20,T=.055,gold=[640/1024,900/1024],V=(a,r,z,n)=>[Math.cos(a)*r,Math.sin(a)*r,z,...n,(128+(n[2]<0?-1:1)*Math.cos(a)*122*r/.42)/1024,(896-Math.sin(a)*122*r/.42)/1024];for(let i=0;i<N;i++){const a=i/N*6.2832,b=(i+1)/N*6.2832;for(const s of[1,-1])cm.push(...V(0,0,s*T,[0,0,s]),...V(a,.42,s*T,[0,0,s]),...V(b,.42,s*T,[0,0,s]));const R=(a,z)=>[Math.cos(a)*.42,Math.sin(a)*.42,z,Math.cos(a),Math.sin(a),0,...gold];cm.push(...R(a,-T),...R(b,-T),...R(b,T),...R(a,-T),...R(b,T),...R(a,T))}}
  const CO=dyn(new Float32Array(cm),80,8,TI,TL,8),FA=dyn(new Float32Array(flat(.62,1.24,-.62,uv(256,768,256,256))),12,8,TI,TL,8);
  const PA=dyn(Q4,260,8,RA,[[0,3]],3);S.parts=PA;S.hu=HU;S.on=ON;S.co=CO;S.fa=FA;
  // 旗
- const fl=[],fm=[],m2=new Mesh();const addF=(x,y,h,s,c,k=0)=>{const p=MX(x,y);if(nav.wd(p[0],p[1])<.3)return;fl.push(p[0],h,p[1],s,...lin(c),k);m2.box(p[0],p[1],.12,.12,0,0,h+.2,[.8,.8,.78],5)};
- for(let i=0;i<3;i++)addF(548+i*7,952-i*1.4,14,3.2,['#f3f1ea','#1b8f8a','#d8231a'][i]);for(let i=0;i<6;i++)addF(452+i*24,727-i*4,5,2,'#e8a317',1);
+ const fl=[],fm=[],m2=new Mesh();const addF=(p,h,s,c,k=0)=>{if(nav.dist(p[0],p[1],0)<.3)return;fl.push(p[0],h,p[1],s,...lin(c),k);m2.box(p[0],p[1],.12,.12,0,0,h+.2,[.8,.8,.78],5)};
+ {const G=IN.B.find(G=>G.b.k=='hq'),d=G.doors[0],t=[-d.n[1],d.n[0]];['#f3f1ea','#1b8f8a','#d8231a'].forEach((c,i)=>addF([d.p[0]+d.n[0]*13+t[0]*(i-1)*5,d.p[1]+d.n[1]*13+t[1]*(i-1)*5],11,2.6,c))}
  for(let j=0;j<6;j++)for(let i=0;i<12;i++){const a=i/12,b=(i+1)/12,c=j/6,d=(j+1)/6;fm.push(a,c,0,b,c,0,b,d,0,a,c,0,b,d,0,a,d,0)}const FL=inst(new Float32Array(fm),new Float32Array(fl),8,RA,[[0,3]],3);
  const pv=new Float32Array(m2.v),pole=vao([[buf(pv),12,0,SL]]),nP=pv.length/12;
  yield .95;
@@ -82,22 +97,27 @@ function*createScene(gl,opt){
  const draw=o=>{if(o.i){gl.bindVertexArray(o.v);gl.drawArraysInstanced(gl.TRIANGLES,0,o.n,o.i)}},strip=(o,n)=>{gl.bindVertexArray(o.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,o.n,n)};
  gl.viewport(0,0,SZ,SZ);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);
  const dset=k=>{gl.useProgram(PR[k].p);gl.uniformMatrix4fv(U(PR[k],'uVP'),false,SM);const q=U(PR[k],'uDir');if(q)gl.uniform2fv(q,WIND)};
- dset('dsolid');gl.bindVertexArray(solid);gl.drawArrays(gl.TRIANGLES,0,nS);gl.bindVertexArray(pole);gl.drawArrays(gl.TRIANGLES,0,nP);dset('dtree');for(const t of allT)draw(t);dset('dinst');draw(HO);draw(CA);
+ dset('dsolid');gl.bindVertexArray(solid);gl.drawArrays(gl.TRIANGLES,0,nS);gl.bindVertexArray(shell);gl.drawArrays(gl.TRIANGLES,0,nH);gl.bindVertexArray(pole);gl.drawArrays(gl.TRIANGLES,0,nP);dset('dtree');for(const t of allT)draw(t);dset('dinst');draw(HO);draw(CA);
  gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
- S.stats={trees:trees.length,houses:hs.length,cars:cs.length,solid:nS/3,hill:hm.I.length/3,human:HU.n/3,oni:ON.n/3};
- S.render=(W,H,cam,w)=>{const as=W/H,P=persp(cam.fov*Math.PI/180,as,.35,16500),VW=look(cam.eye,cam.tgt,cam.up||[0,1,0]),VP=mul(P,VW),fw=vnorm(vsub(cam.tgt,cam.eye));S.VP=VP;
+ S.stats={shell:nH/3,trees:trees.length,houses:hs.length,cars:cs.length,solid:nS/3,hill:hm.I.length/3,human:HU.n/3,oni:ON.n/3};
+ S.render=(W,H,cam,w)=>{const as=W/H,P=persp(cam.fov*Math.PI/180,as,cam.near||.35,16500),VW=look(cam.eye,cam.tgt,cam.up||[0,1,0]),VP=mul(P,VW),fw=vnorm(vsub(cam.tgt,cam.eye));S.VP=VP;
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.colorMask(true,true,true,true);gl.depthMask(true);gl.clearStencil(0);gl.clear(gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
   if(!S.q||S.q--<=0||cam.cut){sortTrees(cam.eye,fw,w.lod||70);S.q=4}
   const foc=w.focus,off=w.travel,fr=x=>x-Math.floor(x);
   const set=k=>{const Pn=PR[k];gl.useProgram(Pn.p);const f=(n,v)=>{const l=U(Pn,n);if(l)gl.uniform1f(l,v)},v2=(n,a,b)=>{const l=U(Pn,n);if(l)gl.uniform2f(l,a,b)},v3=(n,v)=>{const l=U(Pn,n);if(l)gl.uniform3fv(l,v)};
    gl.uniformMatrix4fv(U(Pn,'uVP'),false,VP);{const l=U(Pn,'uSM');if(l)gl.uniformMatrix4fv(l,false,SM)}v3('uCam',cam.eye);v3('uSun',SUN);v3('uFocus',foc);f('uT',w.t);f('uW',w.w);f('uTravel',off);f('uDust',w.dust);f('uFlash',w.flash||0);
    const o=off*Math.SQRT1_2;v2('uO1',fr(o/420),fr(o/420));v2('uO2',fr(o*1.25/130),fr(o*1.25/130));v2('uO3',fr(w.cloud*.7071/1900),fr(w.cloud*.7071/1900));v2('uDir',...WIND);
-   for(const[n,i]of[['uNoise',0],['uShadow',1],['uA',2],['uB',3],['uF',4],['uOc',5],['uAt',6]]){const l=U(Pn,n);if(l)gl.uniform1i(l,i)}return Pn};
+   for(const[n,i]of[['uNoise',0],['uShadow',1],['uA',2],['uB',3],['uF',4],['uOc',5],['uAt',6],['uC',7]]){const l=U(Pn,n);if(l)gl.uniform1i(l,i)}{const l=U(Pn,'uBr');if(l){gl.uniform2f(l,...BR);gl.uniform1i(U(Pn,'uLN'),lampOn?nL:0);if(lampOn)gl.uniform4fv(U(Pn,'uL'),LAMP)}}return Pn};
+  // 近い建物の中だけを描く
+  const E=cam.eye,cb=cam.b??-1,cf=E[1]>3.7?1:0,bd=B=>Math.hypot(Math.max(B[0]-E[0],0,E[0]-B[2]),Math.max(B[1]-E[2],0,E[2]-B[3])),lampOn=TG&&bd(TG.bb)<70;let nB=0,nR=0;
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
   for(const o of[HU,ON,CO,FA,PA])up(o);
-  {const q=set('char');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);draw(o)}}
-  set('solid');gl.bindVertexArray(solid);gl.drawArrays(gl.TRIANGLES,0,nS);gl.bindVertexArray(pole);gl.drawArrays(gl.TRIANGLES,0,nP);
-  {const q=set('tex');gl.uniform1f(U(q,'uGlow'),.06);for(const o of SI)draw(o);gl.uniform1f(U(q,'uGlow'),.55);draw(CO);draw(FA)}
+  {const q=set('char');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);const i=o.i;o.i-=o.hid||0;draw(o);o.i=i}}
+  {const q=set('room');gl.uniform1i(U(q,'uLN'),0);IND_.forEach((I,b)=>{const d=bd(I.bb),me=b==cb;if(!me&&d>(cb<0?45:22))return;const t=b==TI_;gl.uniform1i(U(q,'uLN'),t?nL:0);draw(I.m);nB+=I.m.i;for(const r of I.rooms){const dx=r.x-E[0],dz=r.z-E[2],l=Math.hypot(dx,dz);if(l-r.R>(me?55:24)||(me&&r.f!=cf&&l-r.R>9)||(!me&&r.f)||(l>r.R&&(dx*fw[0]+dz*fw[2])<-r.R))continue;draw(r.v);nB+=r.v.i;nR++}
+     if(t){const o=[];for(const D of LEAF){if(Math.hypot(D.x-E[0],D.z-E[2])>38||me&&D.f!=cf&&Math.hypot(D.x-E[0],D.z-E[2])>10)continue;if(!D.held){let k=0;for(const a of w.act||[])if(a.f==D.f&&Math.hypot(a.x-D.x,a.z-D.z)<1.9)k=1;D.a+=(k-D.a)*Math.min(1,(w.dt??1)*9)}leafCubes(D.l,D.a,o)}if(o.length){const f=new Float32Array(o.slice(0,900*12));gl.bindBuffer(gl.ARRAY_BUFFER,lfB);gl.bufferSubData(gl.ARRAY_BUFFER,0,f);gl.bindVertexArray(lfV.v);gl.drawArraysInstanced(gl.TRIANGLES,0,36,f.length/12)}}});S.nB=nB;S.nR=nR}
+  {const q=set('solid');gl.bindVertexArray(shell);gl.uniform1i(U(q,'uLN'),0);let u=-1;IN.B.forEach((G,b)=>{if(!G.vn)return;const k=b==cb?2:1;if(k!=u){gl.uniform1f(U(q,'uShell'),k);u=k}if(b==TI_&&lampOn)gl.uniform1i(U(q,'uLN'),nL);gl.drawArrays(gl.TRIANGLES,G.v0,G.vn);if(b==TI_)gl.uniform1i(U(q,'uLN'),0)});gl.uniform1f(U(q,'uShell'),0)}
+  gl.bindVertexArray(solid);gl.drawArrays(gl.TRIANGLES,0,nS);gl.bindVertexArray(pole);gl.drawArrays(gl.TRIANGLES,0,nP);
+  {const q=set('tex');gl.uniform1f(U(q,'uGlow'),.06);for(const o of SI)draw(o);gl.uniform1i(U(q,'uAt'),8);PL.forEach((o,b)=>{if(bd(IN.B[b].bb)<(b==cb?1:12))for(const p of o)draw(p)});gl.uniform1i(U(q,'uAt'),6);gl.uniform1f(U(q,'uGlow'),.55);draw(CO);draw(FA)}
   set('inst');draw(HO);draw(CA);set('tree');for(const r of TS)for(const t of r)draw(t);
   set('flag');draw(FL);if(w.tuft!==0){set('tuft');draw(TU)}
   set('hill');gl.bindVertexArray(hill);gl.drawElements(gl.TRIANGLES,hm.I.length,gl.UNSIGNED_INT,0);
