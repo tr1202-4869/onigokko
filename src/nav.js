@@ -8,6 +8,8 @@ const YARD=[[-193.3,-337],[-45,-337],[-24,-308],[-12,-291],[93.5,-288],[94,-166]
 const GX0=-204,GZ0=-350,GS=.5,GW=1048,GH=1312,NS=2,NW=262,NH=328;
 const IN=makeInterior(),STAIRS=IN.B.flatMap((G,b)=>G.segs.map(s=>({...s,b})));
 const GR0={x:GX0,z:GZ0,s:GS,w:GW,h:GH};
+// 家具の当たりを少し細くする。50cmのます目では、すき間が実際よりせまく出るので、そのぶんをもどす
+const slim=P=>{const l=(a,b)=>Math.hypot(P[b][0]-P[a][0],P[b][1]-P[a][1]),U=l(0,1)||1,V=l(0,3)||1,u=Math.min(.15,U*.2)/U,v=Math.min(.15,V*.2)/V,q=(s,t)=>[0,1].map(i=>P[0][i]+(P[1][i]-P[0][i])*s+(P[3][i]-P[0][i])*t);return[q(u,v),q(1-u,v),q(1-u,1-v),q(u,1-v)]};
 function polySD(arr,P,R,neg,g=GR0){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x,z]of P){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
  const i0=neg?0:Math.max(0,Math.floor((x0-R-g.x)/g.s)),i1=neg?g.w-1:Math.min(g.w-1,Math.ceil((x1+R-g.x)/g.s)),j0=neg?0:Math.max(0,Math.floor((z0-R-g.z)/g.s)),j1=neg?g.h-1:Math.min(g.h-1,Math.ceil((z1+R-g.z)/g.s));if(i1<i0||j1<j0)return;
  const E=P.map((a,i)=>{const b=P[(i+1)%P.length],dx=b[0]-a[0],dz=b[1]-a[1];return[a[0],a[1],dx,dz,1/(dx*dx+dz*dz||1)]});
@@ -19,9 +21,9 @@ function makeNav(maps,trees,carL){
   // 外階段の上は、建物の外でも2階として歩ける
   for(const e of G.ext||[])for(const q of[e.r,e.s]){const P=[[q[0],q[1]],[q[2],q[1]],[q[2],q[3]],[q[0],q[3]]].map(p=>rotA(p[0],p[1],G.a)),xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);for(let j=Math.floor((Math.min(...zs)-GZ0)/GS);j<=(Math.max(...zs)-GZ0)/GS+1;j++)for(let i=Math.floor((Math.min(...xs)-GX0)/GS);i<=(Math.max(...xs)-GX0)/GS+1;i++)if(inPoly(GX0+i*GS,GZ0+j*GS,P))U[j*GW+i]=1}
   if(!G.man)for(const[f,P]of G.wall)polySD(f?w1:w0,P,4)});
- const s0=w0.slice(),s1=w1.slice();for(const G of IN.B)if(!G.man)for(const[f,P]of G.furn)polySD(f?s1:s0,P,3);
+ const s0=w0.slice(),s1=w1.slice();for(const G of IN.B)if(!G.man)for(const[f,P]of G.furn)polySD(f?s1:s0,slim(P),3);
  // 机などに囲まれて出にくい小さなすき間をうめる [x,z,階,半径] (test/trap.js で見つけた所)
- const PLUG=[[68.7,-94.5,0,.45],[68.7,-94.5,1,.45],[12.4,-143.9,0,.5],[-143.95,-124.85,1,.4]];for(const[x,z,f,r]of PLUG)polySD(f?s1:s0,[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]],3);
+ const PLUG=[[68.7,-94.5,0,.45],[68.7,-94.5,1,.45],[12.4,-143.9,0,.5],[-143.95,-124.85,1,.3]];for(const[x,z,f,r]of PLUG)polySD(f?s1:s0,[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]],3);
  for(let k=0;k<U.length;k++)if(!U[k]){w1[k]=-clamp(Math.abs(w1[k]),.2,1);s1[k]=-clamp(Math.abs(s1[k]),.2,1)}
  for(const c of carL){const s=Math.sin(c[3]),k=Math.cos(c[3]);polySD(s0,[[-2.15,-.9],[2.15,-.9],[2.15,.9],[-2.15,.9]].map(([x,z])=>[c[0]+k*x+s*z,c[2]-s*x+k*z]),3)}
  for(const s of D.sh)if(s[0]=='g')polySD(s0,s[2],3);for(const P of E.lo)polySD(s0,P,3);
