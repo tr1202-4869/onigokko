@@ -103,9 +103,8 @@ function buildSolids(){const m=new Mesh(),foot=[];
  lev(LEVEE,0,7,4.2);lev(IJIRA.filter(p=>p[1]<2400),-46,7,4.2);
  // 高架道路
  for(let i=0;i+1<HWAY.length;i++){const a=HWAY[i],b=HWAY[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),an=Math.atan2(b[1]-a[1],b[0]-a[0]);m.box((a[0]+b[0])/2,(a[1]+b[1])/2,L+4,22,an,10,12.6,[.55,.55,.53],5);for(let k=0;k<L;k+=45){const t=k/L;m.box(mix(a[0],b[0],t),mix(a[1],b[1],t),3,9,an,0,10,[.5,.5,.48],5)}}
- // 南西の橋と門柱
- {const a=[-138,269],b=[-157,306],an=Math.atan2(b[1]-a[1],b[0]-a[0]),n=[-Math.sin(an),Math.cos(an)];for(const s of[-1,1])m.box((a[0]+b[0])/2+n[0]*s*6.4,(a[1]+b[1])/2+n[1]*s*6.4,Math.hypot(b[0]-a[0],b[1]-a[1])+3,.5,an,0,1.2,[.72,.70,.64],5);
-  for(const s of[-1,1]){const x=-133+n[0]*s*8.6,z=258+n[1]*s*8.6;m.box(x,z,3.6,1.1,an+Math.PI/2,0,2.3,[.42,.22,.15],5)}}
+ // 南西の橋のらんかん (大学の名前の石は site.js)
+ {const a=[-138,269],b=[-157,306],an=Math.atan2(b[1]-a[1],b[0]-a[0]),n=[-Math.sin(an),Math.cos(an)];for(const[s,c]of[[-1,10],[1,5]])m.box((a[0]+b[0])/2+n[0]*s*6.4+Math.cos(an)*c/2,(a[1]+b[1])/2+n[1]*s*6.4+Math.sin(an)*c/2,Math.hypot(b[0]-a[0],b[1]-a[1])+3-c,.5,an,0,1.2,[.72,.70,.64],5)}
  {const v=site().m.v;for(let i=0;i<v.length;i++)m.v.push(v[i])}
  // 岐阜城 (金華山の頂上。遠くても見えるよう大きめ)
  {const X=4080,Z=3300,y=hgt(X,Z)-6,w=[.62,.60,.56],r=[.10,.12,.13];let b=y;for(const[s,h]of[[62,20],[50,16],[36,16],[24,16]]){m.box(X,Z,s,s*.86,.4,b,b+h*.7,w,5);m.box(X,Z,s*1.25,s*1.08,.4,b+h*.7,b+h,r,5);b+=h}}

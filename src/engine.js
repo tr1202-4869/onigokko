@@ -3,18 +3,18 @@ const AREAS=[...IN.B.map(G=>({n:G.n,G,P:G.poly})),...D.b.filter(b=>b[6]).map(b=>
 function areaAt(x,z,R=16){let b=null,m=R;for(const a of AREAS)for(const P of a.P){const d=inPoly(x,z,P)?0:segD(x,z,[...P,P[0]]);if(d<m){m=d;b=a.n}}return b}
 // 看板にする名前 (入れる建物 + 総合研究棟)
 const SIGNS=[...IN.B.map((G,i)=>[G.n,i]),['総合研究棟',-1]];
-// 文字の絵: 看板16枚 + 単位コイン + うちわ
+// 文字の絵: 看板24枚まで (2列12段) + 単位コイン + うちわ
 function atlasDraw(c){const g=c.getContext('2d'),F='"Dela Gothic One","Hiragino Kaku Gothic StdN","Yu Gothic",sans-serif';g.clearRect(0,0,1024,1024);g.textAlign='center';g.textBaseline='middle';
- SIGNS.forEach(([n],i)=>{const x=(i%2)*512,y=(i>>1)*96;g.fillStyle='#17463a';g.fillRect(x+2,y+2,508,92);g.fillStyle='#f3ecd9';g.fillRect(x+12,y+10,488,3);g.fillRect(x+12,y+83,488,3);const s=Math.min(58,460/n.length);g.font=`${s|0}px ${F}`;g.fillText(n,x+256,y+50)});
+ SIGNS.forEach(([n],i)=>{const x=(i%2)*512,y=0;g.setTransform(1,0,0,2/3,0,(i>>1)*64);g.fillStyle='#17463a';g.fillRect(x+2,y+2,508,92);g.fillStyle='#f3ecd9';g.fillRect(x+12,y+10,488,3);g.fillRect(x+12,y+83,488,3);const s=Math.min(58,460/n.length);g.font=`${s|0}px ${F}`;g.fillText(n,x+256,y+50)});g.setTransform(1,0,0,1,0,0);
  // コイン
  g.fillStyle='#b8790c';g.beginPath();g.arc(128,896,126,0,7);g.fill();g.fillStyle='#f6c02c';g.beginPath();g.arc(128,896,112,0,7);g.fill();g.fillStyle='#d8961a';g.beginPath();g.arc(128,896,98,0,7);g.fill();g.fillStyle='#ffd75a';g.beginPath();g.arc(128,896,92,0,7);g.fill();g.fillStyle='#7a4308';g.font=`84px ${F}`;g.fillText('単位',128,900);
  // うちわ
  g.fillStyle='#8a5a2b';g.fillRect(374,930,20,90);g.fillStyle='#f3ecd9';g.beginPath();g.ellipse(384,868,120,98,0,0,7);g.fill();g.fillStyle='#d3211a';g.beginPath();g.ellipse(384,868,108,87,0,0,7);g.fill();g.fillStyle='#fff6e0';g.font=`112px ${F}`;g.fillText('風',384,874);
  g.fillStyle='#c98a14';g.fillRect(520,776,240,240)}
 // 部屋の札 (5列16段)
-const PNAME=[...new Set(IN.plates.map(p=>p[4]+'|'+(p[5]||0)))];
-function plateDraw(c){const g=c.getContext('2d'),F='"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';g.fillStyle='#ffffff';g.fillRect(0,0,1024,1024);g.textAlign='center';g.textBaseline='middle';
- PNAME.forEach((k,i)=>{const[n,s]=k.split('|'),x=(i%5)*204,y=(i/5|0)*64;g.fillStyle=s=='1'?'#b9834e':s=='3'?'#cf3f6b':s=='2'?'#f4f4f0':'#24504a';g.fillRect(x+1,y+1,202,62);if(s=='2'){g.fillStyle='#8a8d8f';g.fillRect(x+1,y+58,202,5)}g.fillStyle=s=='1'?'#35200f':s=='2'?'#24282b':'#ffffff';const z=Math.min(s=='0'?38:46,186/[...n].length*(/^[\x20-\x7e]+$/.test(n)?1.6:1));g.font=`bold ${z|0}px ${F}`;g.fillText(n,x+102,y+33)})}
+site();const PNAME=[...new Set(IN.plates.map(p=>p[4]+'|'+(p[5]||0)))];
+function plateDraw(c){const g=c.getContext('2d'),F='"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';g.fillStyle='#ffffff';g.fillRect(0,0,1024,2048);g.textAlign='center';g.textBaseline='middle';
+ PNAME.forEach((k,i)=>{const[n,s]=k.split('|'),x=(i%5)*204,y=(i/5|0)*64;if(s>3){/* 背景のない文字 */g.clearRect(x,y,204,64);const z=Math.min(54,190/[...n].length*(/^[\x20-\x7e]+$/.test(n)?1.45:1));g.font=`bold ${z|0}px ${F}`;if(s=='4'){g.fillStyle='#e2b41c';g.fillText(n,x+104,y+36)}g.fillStyle=s=='4'?'#1c3fa8':s=='5'?'#26282a':'#a3a6a4';g.fillText(n,x+102,y+33);return}g.fillStyle=s=='1'?'#b9834e':s=='3'?'#cf3f6b':s=='2'?'#f4f4f0':'#24504a';g.fillRect(x+1,y+1,202,62);if(s=='2'){g.fillStyle='#8a8d8f';g.fillRect(x+1,y+58,202,5)}g.fillStyle=s=='1'?'#35200f':s=='2'?'#24282b':'#ffffff';const z=Math.min(s=='0'?38:46,186/[...n].length*(/^[\x20-\x7e]+$/.test(n)?1.6:1));g.font=`bold ${z|0}px ${F}`;g.fillText(n,x+102,y+33)})}
 function shellSeat(){const K=[[-.245,.405,.17],[-.215,.432,.205],[-.10,.418,.225],[.04,.405,.232],[.15,.44,.232],[.205,.54,.228],[.232,.66,.215],[.258,.76,.175],[.268,.795,.115]],N=16,M=8,o=[],cr=(a,b,c,d,t)=>.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
  const P=(i,j,e)=>{const t=Math.min(i/N*(K.length-1),K.length-1.001),k=t|0,f=t-k,g=n=>K[Math.max(0,Math.min(K.length-1,n))],c=[0,1,2].map(q=>cr(g(k-1)[q],g(k)[q],g(k+1)[q],g(k+2)[q],f)),s=j/M*2-1,b=Math.pow(Math.abs(s),3),y=Math.min(1,Math.max(0,(c[1]-.44)/.2));return[c[0]-b*.03*y+(y>.5?1:0)*e,c[1]+b*.045*(1-y)-(1-y)*e,c[2]*s]};
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],X=(a,b)=>{const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(...n)||1;return n.map(v=>v/l)};
@@ -25,8 +25,8 @@ function extraMesh(nav){const m=new Mesh();
  const W=[1,1,1];for(let i=0;i<YARD.length;i++){const a=YARD[i],b=YARD[(i+1)%YARD.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.round(L/4),n=[(b[1]-a[1])/L,0,-(b[0]-a[0])/L];const pt=t=>[mix(a[0],b[0],t),mix(a[1],b[1],t)];
   for(let j=0;j<k;j++){const p=pt(j/k),q=pt((j+1)/k),c=pt((j+.5)/k);const wp=nav.wd(...p),wq=nav.wd(...q);if(wp>.15)m.box(p[0],p[1],.10,.10,0,0,1.12,[.92,.30,.05],5,[.95,.95,.9]);if(wp>.05&&wq>.05&&nav.wd(...c)>.05)for(const[y0,y1]of[[.93,1.06],[.50,.60]]){const s=-.05;const M=[(p[0]+q[0])/2,(p[1]+q[1])/2],u=j*4;m.quad([p[0],y0,p[1]],[M[0],y0+s,M[1]],[M[0],y1+s,M[1]],[p[0],y1,p[1]],n,[u,y0],[u+2,y1],W,8);m.quad([M[0],y0+s,M[1]],[q[0],y0,q[1]],[q[0],y1,q[1]],[M[0],y1+s,M[1]],n,[u+2,y0],[u+4,y1],W,8)}}}
  return m}
-// 看板を付ける場所: 入り口の上。総合研究棟は、歩ける所に面した壁
-function signList(nav){const o=[];IN.B.forEach((G,id)=>{const k=[];for(const d of G.doors){if(d.f||k.length>=4||G.b.k=='lib'&&d.q[0]==-3)continue;if(k.every(e=>Math.hypot(e[0]-d.p[0],e[1]-d.p[1])>22)){k.push(d.p);o.push([d.p[0]+d.n[0]*.14,d.p[1]+d.n[1]*.14,Math.atan2(d.n[0],d.n[1]),id,G.man?3.05:3.35])}}});
+// 看板を付ける場所: 入り口の上。ドアの sn:[高さ,大きさ] で変える、sn:0 なら付けない (test/sign.js で、床やひさしとぶつからないか調べる)。総合研究棟は、歩ける所に面した壁
+function signList(nav){const o=[];IN.B.forEach((G,id)=>{const k=[];for(const d of G.doors){const q=d.o.sn;if(d.f||q===0||k.length>=4)continue;if(k.every(e=>Math.hypot(e[0]-d.p[0],e[1]-d.p[1])>22)){k.push(d.p);o.push([d.p[0]+d.n[0]*.14,d.p[1]+d.n[1]*.14,Math.atan2(d.n[0],d.n[1]),id,q?q[0]:G.man?3.05:3.35,q?q[1]:1])}}});
  for(const a of AREAS)if(a.n=='総合研究棟'){const E=[];for(const P of a.P)for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<6.5)continue;for(const s of[1,-1]){const nx=(q[1]-p[1])/L*s,nz=-(q[0]-p[0])/L*s,x=(p[0]+q[0])/2,z=(p[1]+q[1])/2;if(inPoly(x+nx*.4,z+nz*.4,P)||nav.dist(x+nx*3,z+nz*3,0)<1)continue;E.push([L,x+nx*.09,z+nz*.09,Math.atan2(nx,nz)])}}E.sort((a,b)=>b[0]-a[0]);for(const e of E.slice(0,2))o.push([e[1],e[2],e[3],SIGNS.length-1,3.1])}
  return o}
 function*createScene(gl,opt){
@@ -46,7 +46,7 @@ function*createScene(gl,opt){
  const trees=plant(maps),cs=cars(maps);yield .6;
  const nav=S.nav=makeNav(maps,trees,cs);S.maps=maps;yield .75;
  // 文字の絵
- const at=S.atlas=document.createElement('canvas');at.width=at.height=1024;const pc=document.createElement('canvas');pc.width=pc.height=1024;const atT=gl.createTexture(),plT=gl.createTexture();S.redrawAtlas=()=>{atlasDraw(at);gl.activeTexture(gl.TEXTURE0+6);gl.bindTexture(gl.TEXTURE_2D,atT);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,at);gl.generateMipmap(gl.TEXTURE_2D);par(CE,LM);plateDraw(pc);gl.activeTexture(gl.TEXTURE0+8);gl.bindTexture(gl.TEXTURE_2D,plT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,pc);gl.generateMipmap(gl.TEXTURE_2D);par(CE,LM)};S.redrawAtlas();
+ const at=S.atlas=document.createElement('canvas');at.width=at.height=1024;const pc=document.createElement('canvas');pc.width=1024;pc.height=2048;const atT=gl.createTexture(),plT=gl.createTexture();S.redrawAtlas=()=>{atlasDraw(at);gl.activeTexture(gl.TEXTURE0+6);gl.bindTexture(gl.TEXTURE_2D,atT);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,at);gl.generateMipmap(gl.TEXTURE_2D);par(CE,LM);plateDraw(pc);gl.activeTexture(gl.TEXTURE0+8);gl.bindTexture(gl.TEXTURE_2D,plT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,pc);gl.generateMipmap(gl.TEXTURE_2D);par(CE,LM)};S.redrawAtlas();
  // --- 形
  const buf=(d,t=gl.ARRAY_BUFFER,u=gl.STATIC_DRAW)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,u);return b};
  const vao=(sets)=>{const v=gl.createVertexArray();gl.bindVertexArray(v);for(const[b,st,div,at]of sets){gl.bindBuffer(gl.ARRAY_BUFFER,b);let o=0;for(const[l,n]of at){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,st*4,o*4);gl.vertexAttribDivisor(l,div);o+=n}}gl.bindVertexArray(null);return v};
@@ -78,13 +78,14 @@ function*createScene(gl,opt){
  const sm=[];for(let i=0;i<=40;i++)sm.push(i/40,-1,0,i/40,1,0);const ST=inst(new Float32Array(sm),rn(90,8),8,RA,[[0,3]],3);
  const tf=[];for(let i=0;i<3;i++){const a=i*2.09,c=Math.cos(a)*.05,s=Math.sin(a)*.05,u=Math.cos(a+1.2)*.07,w=Math.sin(a+1.2)*.07;tf.push(-c+u,0,-s+w,c+u,0,s+w,u*2.4,1,w*2.4)}const TU=inst(new Float32Array(tf),rn(opt.low?2600:5200,4),4,[[5,4]],[[0,3]],3);
  // 人と鬼
- const CL=[[0,3],[1,3],[2,3],[3,1],[4,1]],CI=[[5,4],[6,4],[7,4]];const HU=dyn(humanMesh(),14,12,CI,CL,11),ON=dyn(oniMesh(),14,12,CI,CL,11);S.ph=makePeople(gl,opt.low);HU.j=[1.20,.96,.80,.43];ON.j=[1.30,1.0,.80,.43];
+ const CL=[[0,3],[1,3],[2,3],[3,1],[4,1]],CI=[[5,4],[6,4],[7,4]];const HU=dyn(humanMesh(),14,12,CI,CL,11),ON=dyn(oniMesh(),14,12,CI,CL,11);HU.j=[1.20,.96,.80,.43];ON.j=[1.30,1.0,.80,.43];
  // 看板・コイン・うちわ
  const TL=[[0,3],[1,3],[2,2]],TI=[[5,4],[6,4]],uv=(x,y,w,h)=>[x/1024,y/1024,(x+w)/1024,(y+h)/1024];
  const flat=(w,h,y0,U2,z=0)=>{const[a,b,c,d]=U2,p=[[-w,y0,a,d],[w,y0,c,d],[w,y0+h,c,b],[-w,y0,a,d],[w,y0+h,c,b],[-w,y0+h,a,b]];return p.flatMap(([x,y,u,v])=>[x,y,z,0,0,1,u,v])};
- const sg=signList(nav),SI=SIGNS.map((_,i)=>{const L=sg.filter(e=>e[3]==i);if(!L.length)return null;return inst(new Float32Array(flat(2.5,.92,0,uv((i%2)*512+2,(i>>1)*96+2,508,92))),new Float32Array(L.flatMap(e=>[e[0],e[4],e[1],e[2],1,0,0,0])),8,TI,TL,8)}).filter(Boolean);S.signs=sg;
+ const sg=signList(nav),SI=SIGNS.map((_,i)=>{const L=sg.filter(e=>e[3]==i);if(!L.length)return null;return inst(new Float32Array(flat(2.5,.92,0,uv((i%2)*512+3,(i>>1)*64+2,506,60))),new Float32Array(L.flatMap(e=>[e[0],e[4],e[1],e[2],e[5]||1,0,0,0])),8,TI,TL,8)}).filter(Boolean);S.signs=sg;
   // 部屋の札: 建物ごと
- const PLM=[.24,.13,.13,.27].map((w,k)=>new Float32Array(flat(k>2?.33:k?.145:w,k>2?.10:k?.115:w*.62,k>2?-.05:k?-.0575:0,uv(1,1,202,62)))),PL=IN.B.map(G=>{const o=[];for(let k=0;k<4;k++){const L=IN.plates.filter(p=>(p[5]||0)==k&&p[0]>G.bb[0]-2&&p[0]<G.bb[2]+2&&p[2]>G.bb[1]-2&&p[2]<G.bb[3]+2&&(p[6]??nav.bld(p[0],p[2]))==G.i);if(L.length)o.push(inst(PLM[k],new Float32Array(L.flatMap(p=>{const i=PNAME.indexOf(p[4]+'|'+k);return[p[0],p[1],p[2],p[3],p[7]||1,(i%5)*204/1024,(i/5|0)*64/1024,1]})),8,TI,TL,8))}return o});
+ const PLM=[.24,.13,.13,.27].map((w,k)=>new Float32Array(flat(k>2?.33:k?.145:w,k>2?.10:k?.115:w*.62,k>2?-.05:k?-.0575:0,uv(1,.5,202,31)))),PL=IN.B.map(G=>{const o=[];for(let k=0;k<4;k++){const L=IN.plates.filter(p=>(p[5]||0)==k&&p[0]>G.bb[0]-2&&p[0]<G.bb[2]+2&&p[2]>G.bb[1]-2&&p[2]<G.bb[3]+2&&(p[6]??nav.bld(p[0],p[2]))==G.i);if(L.length)o.push(inst(PLM[k],new Float32Array(L.flatMap(p=>{const i=PNAME.indexOf(p[4]+'|'+k);return[p[0],p[1],p[2],p[3],p[7]||1,(i%5)*204/1024,(i/5|0)*64/2048,1]})),8,TI,TL,8))}return o});
+ const OP=(L=>L.length&&inst(new Float32Array(flat(.5,.3069,0,uv(1,.5,202,31))),new Float32Array(L.flatMap(p=>{const i=PNAME.indexOf(p[4]+'|'+p[5]);return[p[0],p[1],p[2],p[3],p[7]||1,(i%5)*204/1024,(i/5|0)*64/2048,0]})),8,TI,TL,8))(IN.plates.filter(p=>p[5]>3));
  const cm=[];{const N=20,T=.055,gold=[640/1024,900/1024],V=(a,r,z,n)=>[Math.cos(a)*r,Math.sin(a)*r,z,...n,(128+(n[2]<0?-1:1)*Math.cos(a)*122*r/.42)/1024,(896-Math.sin(a)*122*r/.42)/1024];for(let i=0;i<N;i++){const a=i/N*6.2832,b=(i+1)/N*6.2832;for(const s of[1,-1])cm.push(...V(0,0,s*T,[0,0,s]),...V(a,.42,s*T,[0,0,s]),...V(b,.42,s*T,[0,0,s]));const R=(a,z)=>[Math.cos(a)*.42,Math.sin(a)*.42,z,Math.cos(a),Math.sin(a),0,...gold];cm.push(...R(a,-T),...R(b,-T),...R(b,T),...R(a,-T),...R(b,T),...R(a,T))}}
  const CO=dyn(new Float32Array(cm),80,8,TI,TL,8),FA=dyn(new Float32Array(flat(.62,1.24,-.62,uv(256,768,256,256))),12,8,TI,TL,8);
  const PA=dyn(Q4,260,8,RA,[[0,3]],3);S.parts=PA;S.hu=HU;S.on=ON;S.co=CO;S.fa=FA;
@@ -118,12 +119,11 @@ function*createScene(gl,opt){
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
   for(const o of[HU,ON,CO,FA,PA])up(o);
   {const q=set('char');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);const i=o.i;o.i-=o.hid||0;draw(o);o.i=i}}
-  if(S.ph.list.length)S.ph.draw(set('photo'),0);
   {const q=set('room');gl.uniform1i(U(q,'uLN'),0);IND_.forEach((I,b)=>{const d=bd(I.bb),me=b==cb;if(!me&&d>(cb<0?45:22))return;const t=b==TI_;gl.uniform1i(U(q,'uLN'),t?nL:0);draw(I.m);nB+=I.m.i;for(const r of I.rooms){const dx=r.x-E[0],dz=r.z-E[2],l=Math.hypot(dx,dz);if(l-r.R>(me?55:24)||(me&&r.f!=cf&&l-r.R>9)||(!me&&r.f)||(l>r.R&&(dx*fw[0]+dz*fw[2])<-r.R))continue;draw(r.v);nB+=r.v.i;nR++}
      if(t&&CH_)draw(CH_);if(t){const o=[];for(const D of LEAF){if(Math.hypot(D.x-E[0],D.z-E[2])>38||me&&D.f!=cf&&Math.hypot(D.x-E[0],D.z-E[2])>10)continue;if(!D.held){let k=0;for(const a of w.act||[])if(a.f==D.f&&Math.hypot(a.x-D.x,a.z-D.z)<1.9)k=1;D.a+=(k-D.a)*Math.min(1,(w.dt??1)*9)}leafCubes(D.l,D.a,o)}if(o.length){const f=new Float32Array(o.slice(0,900*12));gl.bindBuffer(gl.ARRAY_BUFFER,lfB);gl.bufferSubData(gl.ARRAY_BUFFER,0,f);gl.bindVertexArray(lfV.v);gl.drawArraysInstanced(gl.TRIANGLES,0,36,f.length/12)}}});S.nB=nB;S.nR=nR}
   {const q=set('solid');gl.bindVertexArray(shell);gl.uniform1i(U(q,'uLN'),0);let u=-1;IN.B.forEach((G,b)=>{if(!G.vn)return;const k=b==cb?2:1;if(k!=u){gl.uniform1f(U(q,'uShell'),k);u=k}if(b==TI_&&lampOn)gl.uniform1i(U(q,'uLN'),nL);gl.drawArrays(gl.TRIANGLES,G.v0,G.vn);if(b==TI_)gl.uniform1i(U(q,'uLN'),0)});gl.uniform1f(U(q,'uShell'),0)}
   gl.bindVertexArray(solid);gl.drawArrays(gl.TRIANGLES,0,nS);gl.bindVertexArray(pole);gl.drawArrays(gl.TRIANGLES,0,nP);
-  {const q=set('tex');gl.uniform1f(U(q,'uGlow'),.06);for(const o of SI)draw(o);gl.uniform1i(U(q,'uAt'),8);PL.forEach((o,b)=>{if(bd(IN.B[b].bb)<(b==cb?1:12))for(const p of o)draw(p)});gl.uniform1i(U(q,'uAt'),6);gl.uniform1f(U(q,'uGlow'),.55);draw(CO);draw(FA)}
+  {const q=set('tex');gl.uniform1f(U(q,'uGlow'),.06);for(const o of SI)draw(o);gl.uniform1i(U(q,'uAt'),8);if(OP)draw(OP);PL.forEach((o,b)=>{if(bd(IN.B[b].bb)<(b==cb?1:12))for(const p of o)draw(p)});gl.uniform1i(U(q,'uAt'),6);gl.uniform1f(U(q,'uGlow'),.55);draw(CO);draw(FA)}
   set('inst');draw(HO);draw(CA);set('tree');for(const r of TS)for(const t of r)draw(t);
   set('flag');draw(FL);if(w.tuft!==0){set('tuft');draw(TU)}
   set('hill');gl.bindVertexArray(hill);gl.drawElements(gl.TRIANGLES,hm.I.length,gl.UNSIGNED_INT,0);
@@ -132,7 +132,7 @@ function*createScene(gl,opt){
   if(w.leaves>1){set('leaf');strip(LE,Math.min(NL,w.leaves)|0)}
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   // 人の影は重なっても濃くならないように1回だけ塗る
-  gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);{const q=set('shad');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);draw(o)}}if(S.ph.list.length)S.ph.draw(set('photos'),1);gl.disable(gl.STENCIL_TEST);
+  gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);{const q=set('shad');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);draw(o)}}gl.disable(gl.STENCIL_TEST);
   if(w.streak!==0){set('streak');strip(ST,ST.i)}
   if(PA.i){set('part');gl.bindVertexArray(PA.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,PA.i)}
   gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null)};

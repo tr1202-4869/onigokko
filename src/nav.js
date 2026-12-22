@@ -25,8 +25,8 @@ function makeNav(maps,trees,carL){
  for(let k=0;k<U.length;k++)if(!U[k]){w1[k]=-clamp(Math.abs(w1[k]),.2,1);s1[k]=-clamp(Math.abs(s1[k]),.2,1)}
  for(const c of carL){const s=Math.sin(c[3]),k=Math.cos(c[3]);polySD(s0,[[-2.15,-.9],[2.15,-.9],[2.15,.9],[-2.15,.9]].map(([x,z])=>[c[0]+k*x+s*z,c[2]-s*x+k*z]),3)}
  for(const s of D.sh)if(s[0]=='g')polySD(s0,s[2],3);for(const P of E.lo)polySD(s0,P,3);
- // 南西の橋のらんかんと門柱 (world.js の buildSolids と同じ場所)
- {const an=Math.atan2(37,-19),n=[-Math.sin(an),Math.cos(an)],bx=(x,z,w,d,a)=>polySD(s0,[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[x+(u*Math.cos(a)-v*Math.sin(a))/2,z+(u*Math.sin(a)+v*Math.cos(a))/2]),3);for(const s of[-1,1]){bx(-147.5+n[0]*s*6.4,287.5+n[1]*s*6.4,Math.hypot(19,37)+3,.5,an);bx(-133+n[0]*s*8.6,258+n[1]*s*8.6,3.6,1.1,an+Math.PI/2)}}
+ // 南西の橋のらんかん (world.js の buildSolids と同じ場所)
+ {const an=Math.atan2(37,-19),n=[-Math.sin(an),Math.cos(an)],bx=(x,z,w,d,a)=>polySD(s0,[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[x+(u*Math.cos(a)-v*Math.sin(a))/2,z+(u*Math.sin(a)+v*Math.cos(a))/2]),3);for(const[s,c]of[[-1,10],[1,5]])bx(-147.5+n[0]*s*6.4+Math.cos(an)*c/2,287.5+n[1]*s*6.4+Math.sin(an)*c/2,Math.hypot(19,37)+3-c,.5,an)}
  const disc=(x,z,r,R)=>{const i0=Math.max(0,Math.floor((x-R-GX0)/GS)),i1=Math.min(GW-1,Math.ceil((x+R-GX0)/GS)),j0=Math.max(0,Math.floor((z-R-GZ0)/GS)),j1=Math.min(GH-1,Math.ceil((z+R-GZ0)/GS));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const d=Math.hypot(GX0+i*GS-x,GZ0+j*GS-z)-r,k=j*GW+i;if(d<s0[k])s0[k]=d}};
  for(const t of trees)disc(t[0],t[2],.024*t[3]+.12,3);
  disc(...FX,5.1,13);
