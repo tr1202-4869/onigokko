@@ -105,7 +105,7 @@ function camera(dt){if(fpOn()){fpCamera(dt);return}const m=G.me,n=S.nav;const po
  cam.shake*=Math.exp(-dt*4);const q=calm?0:cam.shake,sx=Math.sin(clock*47)*q*.12,sy=Math.sin(clock*61)*q*.10;
  const e=cam.eye=[bx-s*cp*D+sx,0,bz-c*cp*D];for(let k=0;k<12&&n.wd(e[0],e[2],f0)<gap-.05;k++){e[0]=mix(e[0],m.x,.2);e[2]=mix(e[2],m.z,.2)}
  // 高さ: 階段ではカメラの足もとの高さも見て、床と天井のあいだに入れる
- const st=n.stair(m.x,m.z),es=n.stair(e[0],e[2]);let ey=by+1.45+near*mix(.9,.55,ik)+sp*D+sy;const fl=st||es?Math.min(by,n.y(e[0],e[2],f0)):by;if(st&&es)ey=Math.max(ey,n.y(e[0],e[2],f0)+1.3);const top=st||es?FH*2-.45:f0*FH+CH-.22;e[1]=clamp(ey,Math.max(fl,0)+.45,ins||n.bld(e[0],e[2])>=0?top:99);cam.tgt=[bx+s*2.2+sx,by+1.45+sy-(port?.25:.1),bz+c*2.2];lens(f0);
+ const st=n.stair(m.x,m.z),es=n.stair(e[0],e[2]);let ey=by+1.45+near*mix(.9,.55,ik)+sp*D+sy;const fl=st||es?Math.min(by,n.y(e[0],e[2],f0)):by;if(st&&es)ey=Math.max(ey,n.y(e[0],e[2],f0)+1.3);const kb=n.bld(e[0],e[2]),kc=kb>=0?IN.cellAt(kb,e[0],e[2],f0):null,top=es?FH*2-.45:f0*FH+Math.min(CH,kc?kc.top:CH)-.2;e[1]=clamp(ey,Math.max(fl,0)+.45,ins||n.bld(e[0],e[2])>=0?top:99);cam.tgt=[bx+s*2.2+sx,by+1.45+sy-(port?.25:.1),bz+c*2.2];lens(f0);
  const f=(port?70:60)+(calm?0:(m.dash?5:0)+G.gust*7);cam.fov=cam.cut?f:mix(cam.fov,f,Math.min(1,dt*7))}
 
 // ---------- 地図・矢印・数字 ----------

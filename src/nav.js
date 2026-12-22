@@ -7,20 +7,21 @@ const START=[-8,72];
 const YARD=[[-171,-240],[-38,-266],[-14,-286],[87,-283],[85,-169],[93,-134],[111,-124],[190,-118],[200,-43],[222,-46],[241,118],[252,200],[128,214],[96,246],[24,258],[-24,264],[-112,276],[-128,246],[-171,190]];
 const GX0=-190,GZ0=-300,GS=.5,GW=904,GH=1160,NS=2,NW=226,NH=290;
 const IN=makeInterior(),STAIRS=IN.B.flatMap((G,b)=>G.segs.map(s=>({...s,b})));
-function polySD(arr,P,R,neg){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x,z]of P){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
- const i0=neg?0:Math.max(0,Math.floor((x0-R-GX0)/GS)),i1=neg?GW-1:Math.min(GW-1,Math.ceil((x1+R-GX0)/GS)),j0=neg?0:Math.max(0,Math.floor((z0-R-GZ0)/GS)),j1=neg?GH-1:Math.min(GH-1,Math.ceil((z1+R-GZ0)/GS));if(i1<i0||j1<j0)return;
+const GR0={x:GX0,z:GZ0,s:GS,w:GW,h:GH};
+function polySD(arr,P,R,neg,g=GR0){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x,z]of P){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
+ const i0=neg?0:Math.max(0,Math.floor((x0-R-g.x)/g.s)),i1=neg?g.w-1:Math.min(g.w-1,Math.ceil((x1+R-g.x)/g.s)),j0=neg?0:Math.max(0,Math.floor((z0-R-g.z)/g.s)),j1=neg?g.h-1:Math.min(g.h-1,Math.ceil((z1+R-g.z)/g.s));if(i1<i0||j1<j0)return;
  const E=P.map((a,i)=>{const b=P[(i+1)%P.length],dx=b[0]-a[0],dz=b[1]-a[1];return[a[0],a[1],dx,dz,1/(dx*dx+dz*dz||1)]});
- for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=GX0+i*GS,z=GZ0+j*GS;let m=1e9;for(const e of E){const px=x-e[0],pz=z-e[1];let t=(px*e[2]+pz*e[3])*e[4];t=t<0?0:t>1?1:t;const qx=px-e[2]*t,qz=pz-e[3]*t,d=qx*qx+qz*qz;if(d<m)m=d}m=Math.sqrt(m);if(inPoly(x,z,P)!=!!neg)m=-m;const k=j*GW+i;if(m<arr[k])arr[k]=m}}
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=g.x+i*g.s,z=g.z+j*g.s;let m=1e9;for(const e of E){const px=x-e[0],pz=z-e[1];let t=(px*e[2]+pz*e[3])*e[4];t=t<0?0:t>1?1:t;const qx=px-e[2]*t,qz=pz-e[3]*t,d=qx*qx+qz*qz;if(d<m)m=d}m=Math.sqrt(m);if(inPoly(x,z,P)!=!!neg)m=-m;const k=j*g.w+i;if(m<arr[k])arr[k]=m}}
 function makeNav(maps,trees,carL){
  const w0=new Float32Array(GW*GH).fill(5),w1=new Float32Array(GW*GH).fill(5),B=new Uint8Array(GW*GH),U=new Uint8Array(GW*GH);
  for(const b of D.b)polySD(w0,b[4],5);
  IN.B.forEach((G,bi)=>{G.R.forEach((R,ri)=>{const P=G.poly[ri],xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);for(let j=Math.max(0,Math.floor((Math.min(...zs)-GZ0)/GS));j<=Math.min(GH-1,(Math.max(...zs)-GZ0)/GS);j++)for(let i=Math.max(0,Math.floor((Math.min(...xs)-GX0)/GS));i<=Math.min(GW-1,(Math.max(...xs)-GX0)/GS);i++)if(inPoly(GX0+i*GS,GZ0+j*GS,P)){B[j*GW+i]=bi+1;if(R.fl>1)U[j*GW+i]=1}});
   // 外階段の上は、建物の外でも2階として歩ける
   for(const e of G.ext||[])for(const q of[e.r,e.s]){const P=[[q[0],q[1]],[q[2],q[1]],[q[2],q[3]],[q[0],q[3]]].map(p=>rotA(p[0],p[1],G.a)),xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);for(let j=Math.floor((Math.min(...zs)-GZ0)/GS);j<=(Math.max(...zs)-GZ0)/GS+1;j++)for(let i=Math.floor((Math.min(...xs)-GX0)/GS);i<=(Math.max(...xs)-GX0)/GS+1;i++)if(inPoly(GX0+i*GS,GZ0+j*GS,P))U[j*GW+i]=1}
-  for(const[f,P]of G.wall)polySD(f?w1:w0,P,4)});
- const s0=w0.slice(),s1=w1.slice();for(const G of IN.B)for(const[f,P]of G.furn)polySD(f?s1:s0,P,3);
+  if(!G.man)for(const[f,P]of G.wall)polySD(f?w1:w0,P,4)});
+ const s0=w0.slice(),s1=w1.slice();for(const G of IN.B)if(!G.man)for(const[f,P]of G.furn)polySD(f?s1:s0,P,3);
  // 机などに囲まれて出にくい小さなすき間をうめる [x,z,階,半径] (test/trap.js で見つけた所)
- for(const[x,z,f,r]of[[68.7,-94.5,0,.45],[68.7,-94.5,1,.45],[12.4,-143.9,0,.5],[-143.95,-124.85,1,.4]])polySD(f?s1:s0,[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]],3);
+ const PLUG=[[68.7,-94.5,0,.45],[68.7,-94.5,1,.45],[12.4,-143.9,0,.5],[-143.95,-124.85,1,.4]];for(const[x,z,f,r]of PLUG)polySD(f?s1:s0,[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]],3);
  for(let k=0;k<U.length;k++)if(!U[k]){w1[k]=-clamp(Math.abs(w1[k]),.2,1);s1[k]=-clamp(Math.abs(s1[k]),.2,1)}
  for(const c of carL){const s=Math.sin(c[3]),k=Math.cos(c[3]);polySD(s0,[[-2.15,-.9],[2.15,-.9],[2.15,.9],[-2.15,.9]].map(([x,z])=>[c[0]+k*x+s*z,c[2]-s*x+k*z]),3)}
  for(const s of D.sh)if(s[0]=='g')polySD(s0,s[2],3);
@@ -31,7 +32,14 @@ function makeNav(maps,trees,carL){
  const wat=(i,j)=>!B[j*GW+i]&&maps.A[(clamp(Math.round((GZ0+j*GS+512)*2-.5),0,NT-1)*NT+clamp(Math.round((GX0+i*GS+512)*2-.5),0,NT-1))*4+2]>127;
  for(let j=1;j<GH-1;j++)for(let i=1;i<GW-1;i++)if(wat(i,j)){const k=j*GW+i;if(wat(i-1,j)&&wat(i+1,j)&&wat(i,j-1)&&wat(i,j+1)){s0[k]=Math.min(s0[k],-.6)}else disc(GX0+i*GS,GZ0+j*GS,.45,3)}
  polySD(s0,YARD,0,true);
- const smp=(a,x,z)=>{let u=(x-GX0)/GS,v=(z-GZ0)/GS;u=u<0?0:u>GW-1.001?GW-1.001:u;v=v<0?0:v>GH-1.001?GH-1.001:v;const i=u|0,j=v|0,f=u-i,g=v-j,k=j*GW+i;return(a[k]*(1-f)+a[k+1]*f)*(1-g)+(a[k+GW]*(1-f)+a[k+GW+1]*f)*g};
+ // 技術棟のまわりだけは、せまい通路も正しく通れるように細かいます目(25cm)を重ねる
+ const TG=IN.B.find(G=>G.man),PG=TG&&(()=>{const b=TG.bb,m=4,s=.25,x=Math.floor(b[0]-m),z=Math.floor(b[1]-m);return{x,z,s,w:Math.ceil((b[2]+m-x)/s)+1,h:Math.ceil((b[3]+m-z)/s)+1}})();
+ if(PG){const{x,z,s,w,h}=PG,sm=(a,X,Z)=>{const u=(X-GX0)/GS,v=(Z-GZ0)/GS,i=u|0,j=v|0,f=u-i,g=v-j,k=j*GW+i;return(a[k]*(1-f)+a[k+1]*f)*(1-g)+(a[k+GW]*(1-f)+a[k+GW+1]*f)*g};
+  const E=(a,up)=>{const p=new Float32Array(w*h).fill(5);if(!up)for(let j=0;j<h;j++)for(let i=0;i<w;i++)p[j*w+i]=sm(a,x+i*s,z+j*s);return a.p=p};E(w0);E(w1,1);E(s0);E(s1,1);
+  for(const[f,P]of TG.wall){for(const a of f?[w1,s1]:[w0,s0]){polySD(a,P,4);polySD(a.p,P,4,0,PG)}}for(const[f,P]of TG.furn){const a=f?s1:s0;polySD(a,P,3);polySD(a.p,P,3,0,PG)}
+  for(const[X,Z,f,r]of PLUG)if(f)polySD(s1.p,[[X-r,Z-r],[X+r,Z-r],[X+r,Z+r],[X-r,Z+r]],3,0,PG);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!U[Math.round((z+j*s-GZ0)/GS)*GW+Math.round((x+i*s-GX0)/GS)])for(const a of[w1.p,s1.p])a[j*w+i]=-clamp(Math.abs(a[j*w+i]),.2,1)}
+ const smp=(a,x,z)=>{if(PG){const u=(x-PG.x)*4,v=(z-PG.z)*4;if(u>0&&v>0&&u<PG.w-1.01&&v<PG.h-1.01){const p=a.p,W=PG.w,i=u|0,j=v|0,f=u-i,g=v-j,k=j*W+i;return(p[k]*(1-f)+p[k+1]*f)*(1-g)+(p[k+W]*(1-f)+p[k+W+1]*f)*g}}let u=(x-GX0)/GS,v=(z-GZ0)/GS;u=u<0?0:u>GW-1.001?GW-1.001:u;v=v<0?0:v>GH-1.001?GH-1.001:v;const i=u|0,j=v|0,f=u-i,g=v-j,k=j*GW+i;return(a[k]*(1-f)+a[k+1]*f)*(1-g)+(a[k+GW]*(1-f)+a[k+GW+1]*f)*g};
  const dist=(x,z,f=0)=>smp(f?s1:s0,x,z),wd=(x,z,f=0)=>smp(f?w1:w0,x,z);
  const bld=(x,z)=>{const i=Math.round((x-GX0)/GS),j=Math.round((z-GZ0)/GS);return i<0||j<0||i>=GW||j>=GH?-1:B[j*GW+i]-1};
  // 階段: その上にいれば [番号, 進み(m), よこの位置]。まっすぐな階段は1本、折り返し階段は3本(下、おどり場、上)に分けてある
@@ -48,7 +56,8 @@ function makeNav(maps,trees,carL){
  IN.B.forEach((G,bi)=>{for(let f=0;f<G.nf;f++){for(const R of G.R){if(f&&R.fl<2)continue;const q=R.r,nx=Math.max(1,Math.round((q[2]-q[0])/2)),nz=Math.max(1,Math.round((q[3]-q[1])/2));for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){let b=.56,bx=0,bz=0;for(let a=0;a<6;a++)for(let c=0;c<6;c++){const p=rotA(q[0]+(q[2]-q[0])*(i+(a+.5)/6)/nx,q[1]+(q[3]-q[1])*(j+(c+.5)/6)/nz,G.a),d=Math.min(dist(p[0],p[1],f),1.4)-.04*Math.hypot(a-2.5,c-2.5);if(d>b){b=d;bx=p[0];bz=p[1]}}if(b>.56&&!stair(bx,bz))add(bx,bz,f,1)}}}
   for(const d of G.idoor)for(const s of[0,1.15,-1.15]){const x=d.p[0]+d.n[0]*s,z=d.p[1]+d.n[1]*s;if(dist(x,z,d.f)>.5)add(x,z,d.f,2)}
   for(const d of G.doors)for(const s of[0,1.2,-1.2,2.5,4]){const x=d.p[0]+d.n[0]*s,z=d.p[1]+d.n[1]*s,f=d.f||0;if(dist(x,z,f)>.5)add(x,z,f,2)}
-  for(const e of G.ext||[]){const p=rotA((e.r[0]+e.r[2])/2,(e.r[1]+e.r[3])/2,G.a);if(dist(...p,1)>.5)add(...p,1,2);for(const o of e.q||[]){const p=rotA(...o,G.a);if(dist(...p)>.46)add(...p,0,2)}}});
+  for(const e of G.ext||[]){const p=rotA((e.r[0]+e.r[2])/2,(e.r[1]+e.r[3])/2,G.a);if(dist(...p,1)>.5)add(...p,1,2);for(const o of e.q||[]){const p=rotA(...o,G.a);if(dist(...p)>.46)add(...p,0,2)}}
+  for(const q of G.pts||[]){const p=rotA(q[0],q[1],G.a);if(dist(...p,q[2])>.462)add(...p,q[2],2)}});
  for(const s of STAIRS){const pt=(q,f)=>add(s.o[0]+s.u[0]*q,s.o[1]+s.u[1]*q,f,3);if(s.fl>0&&s.fl<s.L)lnk.push(s.L>5?[pt(3,0),pt(5,1),pt(-1,0),pt(1,0),pt(7,1),pt(9,1)]:[pt(.93,0),pt(s.L-.93,1)]);else for(const q of[-.8,.6,1.9,3.1,4.4])pt(q,s.fl<0?1:0)}
  let N=X.length;const bk=[new Map(),new Map()],bkey=(x,z)=>((z-GZ0)/NS|0)*NW+((x-GX0)/NS|0);for(let i=0;i<N;i++){const m=bk[F[i]],k=bkey(X[i],Z[i]);if(!m.has(k))m.set(k,[]);m.get(k).push(i)}
  const nb=Array.from({length:N},()=>[]);

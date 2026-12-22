@@ -15,7 +15,7 @@ const EB=[
 {k:'edu',n:'教育学部',a:-10.07,h:19,c:'#c9a58c',st:1,roof:'#5a3a33',R:[[-142.6,-68,-80.6,-50.8],[-80.6,-68,-41.6,-44.6,15.2,'#8c9aa5','#d9cdbd'],[-96,-75.8,-91,-68,8.2,'#c9ccca'],[-104,-90,-81,-75.8,8.2,'#d4d7d6','#e6e1d6']],D:[[-93.6,-50.8],[-41.6,-59.4],[-142.6,-59.4],[-91,-72]],
  P:F=>{const f=F.f;F.w([-142.6,-68,-80.6,-50.8],'x',-61.1,3.4,[[14,'R',f?'office:7':'class:14',f?'office:7':'seminar:7'],[13,'S','hi',f?'seminar:6.5':'office:6.5'],['*','R',f?'class:9':'lab:9:理科実験室','class:9'],[8,'H'],[9,'R','office:9',f?'office:9':'jimu:9']]);
   F.w([-80.6,-68,-41.6,-44.6],'x',-61.1,3.4,[[13,'S','hi','seminar:6.5'],['*','R','office:6',f?'pc:18':'class:18:大講義室'],[8,'H']]);F.c([-96,-75.8,-91,-68],'cor',1);F.w([-104,-90,-81,-75.8],'x',-79.2,3.4,[['*','R',f?'art:11.5:家庭科室':'lab:11.5']])}},
-{k:'tech',n:'美術・技術棟',a:-11.36,h:8.4,c:'#e6e1d4',st:1,roof:'#dadcd9',man:1,R:[[-126.4,-174.1,-90,-157.6],[-122.4,-157.6,-109.6,-148.9],[-142.4,-148.9,-110.6,-130.4],[-142.4,-130.4,-110.6,-126.4,4.2,'#dadcd9','#e6e1d4',1]],get D(){return TDOOR},P:F=>TECH(F)},
+{k:'tech',n:'美術・技術棟',a:-11.36,h:8.4,c:'#e6e1d4',st:1,roof:'#dadcd9',man:1,R:[[-126.4,-174.1,-90,-157.6],[-122.4,-157.6,-114.1,-147.4],[-142.4,-147.4,-110.6,-130.4],[-142.4,-130.4,-110.6,-126.4,4.2,'#dadcd9','#e6e1d4',1]],get D(){return TDOOR},P:F=>TECH(F)},
 {k:'gen',n:'全学共通教育',a:-10.85,h:11.4,c:'#a98f7c',st:1,roof:'#4a4442',R:[[-23.2,-69,19.2,-52.4],[19.2,-91.6,42.8,-57.6],[42.8,-72.6,84.2,-58.6,11.4,'#54494a'],[84.2,-80.8,102.8,-60.2,8.2,'#63504a'],[69.2,-58.6,84.2,-28.4,8.2,'#5c4742'],[84.2,-40.6,99.4,-28.4,8.2,'#5c4742'],[16.2,-113.4,40.8,-91.6,11.4,'#524a4a'],[28.4,-118,36.8,-113.4,8.2],[21,-139.8,40.4,-118,8.2,'#d8d2c4','#ddd3c2']],D:[[-23.2,-60.7],[31,-57.6],[76.9,-28.4],[102.8,-63],[36.8,-115.7],[28.4,-115.7],[31,-139.8]],
  P:F=>{const f=F.f;F.w([-23.2,-69,19.2,-52.4],'x',-62.4,3.4,[[5.4,'H'],['*','R','class:12','class:8'],[13,'S','lo','office:6.5']]);F.c([19.2,-69,42.8,-57.6],'lobby',1);F.st(26,-66.8,0,1);F.w([19.2,-91.6,42.8,-69],'z',29.3,3.4,[['*','R','class:11.3','class:11.3']]);
   F.w([42.8,-72.6,84.2,-58.6],'x',-62,3.4,[['*','R',f?'pc:12':'class:12'],[6,'H']]);F.c([84.2,-80.8,102.8,-66],'class',0,'大講義室');F.c([84.2,-66,102.8,-60.2],'lobby',1);F.w([69.2,-58.6,84.2,-28.4],'z',75.2,3.4,[['*','R','seminar:8.6','office:5.8'],[13,'S','lo','seminar:13']]);F.c([84.2,-40.6,99.4,-28.4],'class');
@@ -46,7 +46,7 @@ const LC=h=>lin(h),CLR={wall:LC('#f1ece0'),cor:LC('#e6e0d0'),wood:LC('#b98a56'),
 const FLOORM={court:[3,'gym'],kendo:[2,'gym'],dojo:[4,'tat'],seats:[13,'carp'],stacks:[13,'carp'],read:[13,'carp'],music:[2,'wood'],piano:[2,'wood'],wood:[2,'wood'],art:[2,'wood'],jimu:[13,'carp'],office:[1,'vin'],shop:[1,'white'],cafe:[2,'wood']};
 function makeInterior(){const out=[],plates=[];
  EB.forEach((b,bi)=>{const a=b.a*Math.PI/180,nf=b.fl||2;let sd=1000+bi*77;const r=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  const G={b,i:bi,n:b.n,a,nf,R:b.R.map(q=>({r:q,h:q[4]||b.h,roof:q[5]||b.roof,c:q[6]||b.c,fl:q[7]||nf})),cells:[[],[]],stairs:[],doors:[],wall:[],furn:[],inst:[],rooms:[],lines:[[],[]],holes:[],md:[[],[]],mx:[[],[]],leaf:[],plate:[],lamps:[],idoor:[],segs:null,man:b.man};
+  const G={b,i:bi,n:b.n,a,nf,R:b.R.map(q=>({r:q,h:q[4]||b.h,roof:q[5]||b.roof,c:q[6]||b.c,fl:q[7]||nf})),cells:[[],[]],stairs:[],doors:[],wall:[],furn:[],inst:[],rooms:[],lines:[[],[]],holes:[],md:[[],[]],mx:[[],[]],leaf:[],plate:[],lamps:[],chairs:[],idoor:[],segs:null,man:b.man};
   // --- 間取り
   for(let f=0;f<nf;f++){const C=G.cells[f];const F={f,d:(ax,c,u,o={})=>{const vis=o.vw||(o.dbl?.88:o.wc?.98:o.open?.95:.52);G.md[f].push({ax,c,u,o,vis,w:o.w||(o.dbl?.95:.8)})},x:(ax,c,u)=>G.mx[f].push([ax,c,u]),c:(R,t,o=0,n='')=>{C.push({r:R,t,o,n:n||TN[t]||'',f})},
    st:(x,z,ax,d)=>{if(!f)G.stairs.push({x,z,ax,d})},
@@ -90,10 +90,10 @@ function makeInterior(){const out=[],plates=[];
    // 床と天井 (階段の穴をあける)
    const cutR=(q,L)=>{let P=[q];for(const h of L){const N=[];for(const p of P){const x0=Math.max(p[0],h[0]),x1=Math.min(p[2],h[2]),z0=Math.max(p[1],h[1]),z1=Math.min(p[3],h[3]);if(x1-x0<.01||z1-z0<.01){N.push(p);continue}if(z0>p[1])N.push([p[0],p[1],p[2],z0]);if(z1<p[3])N.push([p[0],z1,p[2],p[3]]);if(x0>p[0])N.push([p[0],z0,x0,z1]);if(x1<p[2])N.push([x1,z0,p[2],z1])}P=N}return P};
    const hole=G.hole;
-   for(const c of C){const[m0,cl]=FLOORM[c.t]||[1,'vin'],m=b.man?(c.t=='ttile'?21:m0==1||c.o?26:m0):m0,col=b.man&&m>20?(m==21?LC('#75483b'):c.t.startsWith('t213')?LC('#a79b8c'):LC('#c9c0ad')):c.o&&c.t!='stacks'&&c.t!='read'&&c.t!='cafe'?LC('#a9a795'):CLR[cl],Rh=G.R.find(q=>c.r[0]>=q.r[0]-.1&&c.r[2]<=q.r[2]+.1&&c.r[1]>=q.r[1]-.1&&c.r[3]<=q.r[3]+.1)||G.R[0];
-     const top=nf<2||Rh.fl<2&&nf>1?Math.min(Rh.h-.5,nf<2?9:3.6):f?CH+.0:CH;c.top=top;
+   for(const c of C){const[m0,cl]=FLOORM[c.t]||[1,'vin'],m=b.man?(c.t=='ttile'||c.t=='tves'?21:m0==1||c.o?26:m0):m0,col=b.man&&m>20?(m==21?LC('#6e4c40'):c.t.startsWith('t213')?LC('#9d8f80'):LC('#b0a99d')):c.o&&c.t!='stacks'&&c.t!='read'&&c.t!='cafe'?LC('#a9a795'):CLR[cl],Rh=G.R.find(q=>c.r[0]>=q.r[0]-.1&&c.r[2]<=q.r[2]+.1&&c.r[1]>=q.r[1]-.1&&c.r[3]<=q.r[3]+.1)||G.R[0];
+     const top=nf<2||Rh.fl<2&&nf>1?Math.min(Rh.h-.5,nf<2?9:3.6):b.man&&!f&&LOWC.includes(c.t)?LOW:CH;c.top=top;
      if(!f)cube(I,f,...c.r,.0,.04,col,m);else for(const q of cutR(c.r,hole))cube(I,f,...q,y-.12,y,col,m);
-     for(const q of(f==0&&nf>1&&Rh.fl>1?cutR(c.r,hole):[c.r]))cube(I,f,...q,y+top,y+top+.08,b.man&&c.o&&!'tent ttile tlnk0 tlnk4 tx'.split(' ').includes(c.t)?LC('#b8b3a6'):CLR.white,b.man?(c.o||c.t=='tst'||c.t=='store'||c.t=='t217'?20:5):5)}
+     for(const q of(f==0&&nf>1&&Rh.fl>1?cutR(c.r,hole):[c.r]))cube(I,f,...q,y+top,y+top+.08,b.man&&c.o&&!(LOWC+' tlnk0 tlnk4 tx').split(' ').includes(c.t)?LC('#b8b3a6'):CLR.white,b.man?(top==LOW||c.t.startsWith('t213')?24:c.o||c.t=='tst'||c.t=='store'||c.t=='t217'?20:5):5)}
    // となりが低い棟の2階の外壁
    if(f)for(const s of G.shell)if(s.y0>0&&s.up<2&&s.y0<FH+CH+1){const q=s.ax?[s.c-.1,s.u0,s.c+.1,s.u1]:[s.u0,s.c-.1,s.u1,s.c+.1];cube(I,f,...q,y,y+CH,CLR.wall,0)}
    for(const s of G.shell){if(s.y0>0){if(f&&s.R.fl>1&&s.up<2){box(G.wall,f,...(s.ax?[s.c-.15,s.u0,s.c+.15,s.u1]:[s.u0,s.c-.15,s.u1,s.c+.15]))}continue}if(f&&s.R.fl<2)continue;
@@ -108,7 +108,7 @@ function makeInterior(){const out=[],plates=[];
      sh(0,SL,v,v+.08,FH-.5,1.35,LC('#e9e4d6'),32,0);sh(0,SL,v-.02,v+.10,FH+.85,.07,CLR.wood,32,0)}sh(-.06,.04,-SW-.06,SW+.06,FH-.5,1.42,LC('#e9e4d6'),32,0);
    sh(SL-3.2,SL-.02,-SW+.02,SW-.02,0,1.9,LC('#d9d3c3'),0,0)}
    const q=(q0,q1,v0,v1)=>[P(q0,v0),P(q1,v0),P(q1,v1),P(q0,v1)];const w=s.hw;for(const f of[0,1])for(const v of[-w-.1,w-.1])G.furn.push([f,q(f?0:.1,f?SL-.1:SL,v,v+.2)]);G.furn.push([0,q(SL*.72,SL,-w,w)]);G.furn.push([1,q(-.1,SL*.28,-w,w)])}
-  if(b.man){for(const f of[0,1])box(G.furn,f,-117.9,-155.85,-114.2,-155.65);box(G.furn,0,-117.9,-157.6,-114.2,-155.75);box(G.furn,1,-117.9,-155.75,-114.2,-153.9);box(G.furn,1,-118.02,-155.8,-117.8,-153.9);techExtra(G,I,cube,box)}
+  if(b.man){for(const f of[0,1])box(G.furn,f,ST0,-155.85,ST1,-155.65);box(G.furn,0,ST0,-157.6,ST1,-155.75);box(G.furn,1,ST0,-155.75,ST1,-153.9);box(G.furn,1,ST0-.12,-155.8,ST0+.1,-153.9);techExtra(G,I,cube,box)}
   // --- 家具
   for(let f=0;f<nf;f++)for(const c of G.cells[f]){const L=[];if(b.man&&c.t[0]=='t'&&c.t!='tatami')techFurn(c,G,f,r,L,cube,box);else furnish(c,G,f,r,L,cube,box);const p=W((c.r[0]+c.r[2])/2,(c.r[1]+c.r[3])/2);if(L.length)G.rooms.push({x:p[0],z:p[1],R:Math.hypot(c.r[2]-c.r[0],c.r[3]-c.r[1])/2,f,d:new Float32Array(L)})}
   for(const p of G.plate)plates.push(p);G.d=new Float32Array(I);G.inst=null;const xs=G.R.flatMap(q=>[[q.r[0],q.r[1]],[q.r[2],q.r[1]],[q.r[2],q.r[3]],[q.r[0],q.r[3]]].map(p=>W(...p)));G.bb=[Math.min(...xs.map(p=>p[0])),Math.min(...xs.map(p=>p[1])),Math.max(...xs.map(p=>p[0])),Math.max(...xs.map(p=>p[1]))];
