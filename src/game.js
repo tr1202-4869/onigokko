@@ -42,7 +42,7 @@ function menu(){vsLeave();state='title';G=null;letGo();show('hud',false);show('p
 function best(){const b=save.best[mode+level];put('bestline',b?(mode=='run'?(b.g=='不可'?`いちばん長く逃げた時間　${b.s}秒`:`最高記録　${b.g}　${b.u}単位`):`最高記録　${b.g}　${b.c}人${b.left?`　残り${b.left}秒`:''}`):'まだ記録はありません');
  $('brun').setAttribute('aria-pressed',mode=='run');$('boni').setAttribute('aria-pressed',mode=='oni');for(let i=0;i<3;i++)$('b'+i).setAttribute('aria-pressed',i==level);walkTitle()}
 $('brun').addEventListener('click',()=>{mode='run';best()});$('boni').addEventListener('click',()=>{mode='oni';best()});for(let i=0;i<3;i++)$('b'+i).addEventListener('click',()=>{level=i;best()});
-function begin(e,g){if(!g&&vsAgain())return;snd.start();letGo();G=g||new Game(S.nav,mode,level);parts.length=0;state='count';cnt=3.2;endT=0;cam.yaw=Math.PI;cam.pitch=.24;cam.cut=true;lastLook=-9;coinK=0;lastN=null;
+function begin(e,g){if(!g&&vsAgain())return;snd.start();letGo();G=g||new Game(S.nav,mode,level);phCast();parts.length=0;state='count';cnt=3.2;endT=0;cam.yaw=Math.PI;cam.pitch=.24;cam.cut=true;lastLook=-9;coinK=0;lastN=null;
  for(const id of['title','pause','result'])show(id,false);show('hud',true);show('count',true);show('bwind',true);txt.count=null;$('say').classList.remove('on');cv.focus({preventScroll:true});if(document.activeElement&&document.activeElement!=cv)document.activeElement.blur();fpBegin();hud(0)}
 for(const id of['bstart','bagain','bagain2'])$(id).addEventListener('click',begin);for(const id of['btitle','bquit'])$(id).addEventListener('click',()=>{snd.start();menu()});
 let before='play';function pause(){if(state!='play'&&state!='count')return;if(G.vs){if(vsMenuOn&&performance.now()-FP.esc<400)return;if(!document.hidden)vsMenu(!vsMenuOn);else if(!G.spec)vsMenu(true);return}before=state;state='pause';letGo();show('pause',true);$('bresume').focus()}
@@ -71,14 +71,14 @@ const inB=(x,z)=>S&&S.nav.bld(x,z)>=0;
 const push12=(o,...a)=>{if(o.i<o.max)o.d.set(a,o.i++*12)};
 function drawActor(a,t){const run=clamp((a.v||0)/7,0,1.15);let fall=0,ch=a.reach||0;
  if(a.conv>0)fall=ss(1.7,1.45,a.conv)*(1-ss(.35,.05,a.conv));if(a.stun>0)fall=Math.max(fall,Math.min(1,a.stun*2.4)*(a.fallT=Math.min(1,(a.fallT||0)+.12)));else a.fallT=0;if(a.cheer)ch=-1;if(a.down)fall=1;
- const o=a.kind=='oni'?S.on:S.hu;const c=a.kind=='oni'?(a.me||a.pid!=null?OC[0]:OC[a.c%5]):a.slot!=null?VCL[a.slot]:(a.me?MEC:RC[a.c%8]);const s=a.kind=='oni'?(a.me?1.02:1.14)*(a.grow?1-.5*a.grow:1):.97+((a.id||0)*37%10)*.008;const r=[a.x,a.y||0,a.z,a.yaw,a.ph,run*(1-fall),ch*(1-fall),fall,...c,s+(inB(a.x,a.z)?10:0)];if(!fpBody(o,a,r))push12(o,...r)}
-function actors(dt){S.hu.i=S.on.i=S.co.i=S.fa.i=0;if(G){for(const a of G.A){if(a.grow)a.grow=Math.max(0,a.grow-dt*2.5);if(!(a.safe>0&&!calm&&clock*7%1<.35))drawActor(a)}fpBodyEnd();
+ const o=a.kind=='oni'?S.on:S.hu;const c=a.kind=='oni'?(a.me||a.pid!=null?OC[0]:OC[a.c%5]):a.slot!=null?VCL[a.slot]:(a.me?MEC:RC[a.c%8]);const s=a.kind=='oni'?(a.me?1.02:1.14)*(a.grow?1-.5*a.grow:1):.97+((a.id||0)*37%10)*.008;const r=[a.x,a.y||0,a.z,a.yaw,a.ph,run*(1-fall),ch*(1-fall),fall,...c,s+(inB(a.x,a.z)?10:0)];if(!phActor(a,r)&&!fpBody(o,a,r))push12(o,...r)}
+function actors(dt){S.ph.list.length=0;S.hu.i=S.on.i=S.co.i=S.fa.i=0;if(G){for(const a of G.A){if(a.grow)a.grow=Math.max(0,a.grow-dt*2.5);if(!(a.safe>0&&!calm&&clock*7%1<.35))drawActor(a)}fpBodyEnd();
   const near=[];for(const c of G.coins)if(c.on&&S.co.i<S.co.max)S.co.d.set([c.x,c.y+.85+Math.sin(clock*2.4+c.x)*.08,c.z,clock*2.2+c.z,1,0,0,c.in??(c.in=inB(c.x,c.z)?1:0)],S.co.i++*8);
   for(const f of G.fans)if(f.on){const h=inB(f.x,f.z);S.fa.d.set([f.x,f.y+1.15+Math.sin(clock*2+f.x)*.1,f.z,clock*1.6,1.05,0,0,h?1:0],S.fa.i++*8);if(!h&&S.parts.i<S.parts.max)S.parts.d.set([f.x,0,f.z,.75,1,.55,.30,1.55],S.parts.i++*8)}}
  else if(atk){for(const a of atk.A)drawActor(a);fpBodyEnd()}}
 
 // ---------- タイトルの後ろで走る人たち ----------
-function attract(){const y=0;atk={A:[{kind:'run',me:true,c:0,id:0,yaw:Math.PI},{kind:'oni',c:0,id:1,reach:1},{kind:'oni',c:1,id:2,reach:.6},{kind:'run',c:1,id:3}].map((a,i)=>({ph:i,yaw:Math.PI,v:0,f:0,y,x:START[0]+[0,2,4,-1][i],z:START[1]+[0,3,6,2][i],...a})),P:[],i:0,T:[]};cam.cut=true;cam.ay=null}
+function attract(){const y=0;atk={A:[{kind:'run',me:true,c:0,id:0,yaw:Math.PI},{kind:'oni',c:0,id:1,reach:1},{kind:'oni',c:1,id:2,reach:.6},{kind:'run',c:1,id:3}].map((a,i)=>({ph:i,yaw:Math.PI,v:0,f:0,y,x:START[0]+[0,2,4,-1][i],z:START[1]+[0,3,6,2][i],...a})),P:[],i:0,T:[]};cam.cut=true;cam.ay=null;phCast()}
 const TOUR=[[-60,78],[-45,112],[-20,100],[25,95],[45,70],[25,30],[60,75],[0,95],[-75,75],[-80,30],[-36,62],[20,60]];
 function attractStep(dt){const n=S.nav,a=atk,T=a.T;const me=a.A[0];if(!a.P.length){const t=TOUR[a.i++%TOUR.length];const p=n.path(me.x,me.z,me.f,...t,0);a.P=p?p.slice(1):[]}
  while(a.P.length>1&&a.P[0][2]==me.f&&(Math.hypot(a.P[0][0]-me.x,a.P[0][1]-me.z)<1.2||a.P[1][2]==me.f&&n.clear(me.x,me.z,a.P[1][0],a.P[1][1],.6,me.f)))a.P.shift();if(a.P.length&&Math.hypot(a.P[0][0]-me.x,a.P[0][1]-me.z)<1.2)a.P.shift();

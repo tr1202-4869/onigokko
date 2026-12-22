@@ -10,12 +10,12 @@ class Ref extends Game{
  // ps:[{id,n,slot}] now:秒 last:前の試合で最初に鬼だった人のid
  constructor(nav,ps,now,last=null,rand=Math.random){super(nav,'run',0,rand);this.me=null;this.A=[];this.id=0;this.e0=now+VR.lead;this.T=-VR.lead;this.now=now;this.mid=(rand()*1e9|0)+1;this.s=0;this.en=0;this.el=[];this.over=null;
   const pool=ps.length>1?ps.filter(p=>p.id!==last):ps;this.first=pool[rand()*pool.length|0].id;
-  this.P=ps.map(p=>{const oni=p.id===this.first,[x,z,f]=oni?[...START,0]:this.spot(20,46,11),o=this.mk(x,z,f,oni?'oni':'run');Object.assign(o,{pid:p.id,n:p.n,slot:p.slot,u:0,w:1,su:0,sa:0,q:0,qx:0,qz:0,g:0,ot:0,tags:0,heard:now,seq:-1,off:null,smp:null,x0:x,z0:z});return o});
+  this.P=ps.map(p=>{const oni=p.id===this.first,[x,z,f]=oni?[...START,0]:this.spot(20,46,11),o=this.mk(x,z,f,oni?'oni':'run');Object.assign(o,{pid:p.id,n:p.n,slot:p.slot,ch:p.ch|0,u:0,w:1,su:0,sa:0,q:0,qx:0,qz:0,g:0,ot:0,tags:0,heard:now,seq:-1,off:null,smp:null,x0:x,z0:z});return o});
   this.C=[];for(let i=0;i<VR.cpu[ps.length];i++)this.C.push(this.mk(...this.far(...START,62,115,30),'oni'));
   for(const f of this.fans){f.on=true}for(const c of this.coins)c.back=0}
  // 選手は外から始める
  spot(a,b,sep){let p;for(let i=0;i<60;i++){p=this.far(...START,a,b,sep);if(!p[2]&&this.n.bld(p[0],p[1])<0)break}return p}
- info(){return{k:'g',i:this.mid,p:this.P.map(o=>[o.pid,o.n,o.slot,r2(o.x0),r2(o.z0),o.pid===this.first?1:0]),c:this.C.map(o=>[r2(o.x),r2(o.z),o.f]),o:this.coins.map(c=>[r2(c.x),r2(c.z),c.f]),f:this.fans.map(f=>[r2(f.x),r2(f.z),f.f])}}
+ info(){return{k:'g',i:this.mid,p:this.P.map(o=>[o.pid,o.n,o.slot,r2(o.x0),r2(o.z0),o.pid===this.first?1:0,o.ch|0]),c:this.C.map(o=>[r2(o.x),r2(o.z),o.f]),o:this.coins.map(c=>[r2(c.x),r2(c.z),c.f]),f:this.fans.map(f=>[r2(f.x),r2(f.z),f.f])}}
  at(id){return this.P.find(o=>o.pid===id&&!o.gone)}
  note(...e){this.el.push([++this.en,...e]);if(this.el.length>10)this.el.shift()}
  runners(){return this.P.filter(o=>!o.gone&&o.kind=='run'&&!(o.sa>this.T))}
@@ -48,7 +48,7 @@ class Ref extends Game{
 class VsGame extends Game{
  // pid が試合にいなければ観戦 (spec)。me は映している人になり、自分では何も動かさない
  constructor(nav,g,pid){super(nav,'run',0);this.vs=true;this.pid=pid;this.mid=g.i;this.A=[];this.id=0;this.T=-9;this.off=null;this.now=0;this.s=0;this.os=0;this.en=0;this.gn=0;this.ga=0;this.wind=1;this.lat={};this.lost=false;this.oniAt=0;this.at=0;
-  this.P=arr(g.p).slice(0,4).map(([id,n,slot,x,z,k])=>{const o=this.mk(inX(x),inZ(z),0,k?'oni':'run',id===pid);Object.assign(o,{pid:id,n:String(n).slice(0,10),slot:num(slot)&3,u:0,su:0,sa:0,q:0,buf:[],yaw:id===pid||k?Math.PI:Math.atan2(START[0]-x,START[1]-z)});return o});this.me=this.P.find(o=>o.pid===pid);this.spec=!this.me;if(this.spec)this.me=this.P.find(o=>o.kind=='oni')||this.P[0];
+  this.P=arr(g.p).slice(0,4).map(([id,n,slot,x,z,k,ch])=>{const o=this.mk(inX(x),inZ(z),0,k?'oni':'run',id===pid);Object.assign(o,{pid:id,n:String(n).slice(0,10),slot:num(slot)&3,skin:phC(num(ch)),u:0,su:0,sa:0,q:0,buf:[],yaw:id===pid||k?Math.PI:Math.atan2(START[0]-x,START[1]-z)});return o});this.me=this.P.find(o=>o.pid===pid);this.spec=!this.me;if(this.spec)this.me=this.P.find(o=>o.kind=='oni')||this.P[0];
   this.C=arr(g.c).slice(0,4).map(([x,z,f],i)=>Object.assign(this.mk(inX(x),inZ(z),fl(f),'oni'),{buf:[],c:1+i}));const at=([x,z,f])=>{x=inX(x);z=inZ(z);f=fl(f);return{x,z,f,y:nav.y(x,z,f),on:true}};this.coins=arr(g.o).slice(0,99).map(at);this.fans=arr(g.f).slice(0,9).map(at);for(const a of this.A)a.v=0}
  runners(){return this.A.filter(a=>a.kind=='run')}
  onis(){return this.A.filter(a=>a.kind=='oni')}

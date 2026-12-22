@@ -14,10 +14,10 @@ function vsStartLink(host,code,watch=false){snd.start();const n=vsName(),v=VS={h
  v.L=new Link({ready:mine(c=>{v.code=c;v.ready=true;v.ps=watch?[]:[{id:0,n,slot:0}];vsBusy(false);vsMsg('');vsPage(true);vsRoom();vsAwake()}),
   join:mine(()=>{v.heard=vnow();if(!host)vsHi()}),leave:mine(id=>{if(host)vsGone(id);else vsLost('gone')}),msg:mine((id,m)=>{v.heard=vnow();host?vsHost(id,m):vsGuest(m)}),fail:mine(w=>vsLost(w))});
  if(host)vsTick(true);host?v.L.host():v.L.join(code)}
-const vsHi=()=>VS.L.send(0,{k:'hi',v:NETV,n:VS.name});
+const vsHi=()=>VS.L.send(0,{k:'hi',v:NETV,n:VS.name,c:phMine()});
 // まとめ役が受けとる
 function vsHost(id,m){const v=VS;if(m.k=='u'){if(v.ref)v.ref.input(id,m,vnow());if(document.hidden)vsFrame();return}
- if(m.k=='hi'){let p=v.ps.find(p=>p.id===id);if(m.v!==NETV||!p&&v.ps.length>3){v.L.send(id,{k:'no',r:m.v!==NETV?'ver':'full'});v.L.cut(id);return}if(!p){p={id,n:vname(m.n),slot:vsSlot(v)};v.ps.push(p);vsRoom();snd.fan()}p.at=vnow();v.tl=0}
+ if(m.k=='hi'){let p=v.ps.find(p=>p.id===id);if(m.v!==NETV||!p&&v.ps.length>3){v.L.send(id,{k:'no',r:m.v!==NETV?'ver':'full'});v.L.cut(id);return}if(!p){p={id,n:vname(m.n),slot:vsSlot(v)};v.ps.push(p);vsRoom();snd.fan()}p.at=vnow();p.ch=phC(num(m.c));v.tl=0}
  else if(m.k=='need'){if(v.ref&&v.ref.at(id))v.L.send(id,v.ref.info())}else if(m.k=='go'){if(id===vsBoss(v))vsGo()}else if(m.k=='bye'){v.L.cut(id);vsGone(id)}}
 // あいている色の番号
 const vsSlot=v=>{let s=0;while(v.ps.some(q=>q.slot==s))s++;return s};
@@ -36,7 +36,7 @@ function vsRoom(){const v=VS;if(!v||!v.ready)return;put('vscode',v.code);const u
  if(pc){for(const[i,w]of[['bvsplay',false],['bvswatch',true]]){$(i).setAttribute('aria-pressed',v.watch==w);$(i).disabled=!!v.ref}const u=vsUrl();if(v.qr!=u){v.qr=u;show('vsqr',qrDraw($('vsqr'),u,150))}}}
 // 部屋主が、いっしょに遊ぶか見るだけかを選ぶ
 function vsRole(watch){const v=VS;if(!v||!v.host||v.ref||v.watch==watch)return;if(!watch&&v.ps.length>3){vsMsg('もう4人いるので、観戦だけになります。');return}vsMsg('');v.watch=watch;if(watch)v.ps=v.ps.filter(p=>p.id);else v.ps.unshift({id:0,n:v.name,slot:vsSlot(v)});v.tl=0;vsRoom()}
-function vsGo(){const v=VS;if(!v)return;if(!v.host){if(v.boss===v.me)v.L.send(0,{k:'go'});return}if(v.ref||v.ps.length<2)return;v.ref=new Ref(S.nav,v.ps,vnow(),vsLast);vsLast=v.ref.first;v.endAt=0;const g=v.ref.info();for(const p of v.ps)if(p.id)v.L.send(p.id,g);v.tl=0;vsBegin(JSON.parse(JSON.stringify(g)))}
+function vsGo(){const v=VS;if(!v)return;if(!v.host){if(v.boss===v.me)v.L.send(0,{k:'go'});return}if(v.ref||v.ps.length<2)return;for(const p of v.ps)if(!p.id)p.ch=phMine();v.ref=new Ref(S.nav,v.ps,vnow(),vsLast);vsLast=v.ref.first;v.endAt=0;const g=v.ref.info();for(const p of v.ps)if(p.id)v.L.send(p.id,g);v.tl=0;vsBegin(JSON.parse(JSON.stringify(g)))}
 function vsBegin(g){const v=VS;if(!v||G&&G.vs&&G.mid===g.i||v.old===g.i||!(v.host&&v.watch)&&!arr(g.p).some(p=>p[0]===v.me))return;if(vsMode==null)vsMode=mode;v.old=g.i;vsRes=false;const n=new VsGame(S.nav,g,v.host&&v.watch?null:v.me);mode=n.me.kind;begin(null,n);cam.yaw=n.me.yaw;$('say').classList.add('v');$('hud').classList.toggle('watch',n.spec);if(n.spec)vsWatchOn();put('bvsquit',v.host?'部屋を閉じる':'試合をぬける');show('vs',false);vsMenu(false);show('rank',true);show('names',true);for(const l of VLB){l.id=null;l.e.hidden=true}
  say(!n.spec&&n.me.kind=='oni'?'あなたが最初の鬼':'鬼は '+(n.P.find(p=>p.kind=='oni')||{n:''}).n,3)}
 // 毎フレーム: 審判を進め、状態を送りあう

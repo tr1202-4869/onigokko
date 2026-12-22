@@ -78,7 +78,7 @@ function*createScene(gl,opt){
  const sm=[];for(let i=0;i<=40;i++)sm.push(i/40,-1,0,i/40,1,0);const ST=inst(new Float32Array(sm),rn(90,8),8,RA,[[0,3]],3);
  const tf=[];for(let i=0;i<3;i++){const a=i*2.09,c=Math.cos(a)*.05,s=Math.sin(a)*.05,u=Math.cos(a+1.2)*.07,w=Math.sin(a+1.2)*.07;tf.push(-c+u,0,-s+w,c+u,0,s+w,u*2.4,1,w*2.4)}const TU=inst(new Float32Array(tf),rn(opt.low?2600:5200,4),4,[[5,4]],[[0,3]],3);
  // 人と鬼
- const CL=[[0,3],[1,3],[2,3],[3,1],[4,1]],CI=[[5,4],[6,4],[7,4]];const HU=dyn(humanMesh(),14,12,CI,CL,11),ON=dyn(oniMesh(),14,12,CI,CL,11);HU.j=[1.20,.96,.80,.43];ON.j=[1.30,1.0,.80,.43];
+ const CL=[[0,3],[1,3],[2,3],[3,1],[4,1]],CI=[[5,4],[6,4],[7,4]];const HU=dyn(humanMesh(),14,12,CI,CL,11),ON=dyn(oniMesh(),14,12,CI,CL,11);S.ph=makePeople(gl,opt.low);HU.j=[1.20,.96,.80,.43];ON.j=[1.30,1.0,.80,.43];
  // 看板・コイン・うちわ
  const TL=[[0,3],[1,3],[2,2]],TI=[[5,4],[6,4]],uv=(x,y,w,h)=>[x/1024,y/1024,(x+w)/1024,(y+h)/1024];
  const flat=(w,h,y0,U2,z=0)=>{const[a,b,c,d]=U2,p=[[-w,y0,a,d],[w,y0,c,d],[w,y0+h,c,b],[-w,y0,a,d],[w,y0+h,c,b],[-w,y0+h,a,b]];return p.flatMap(([x,y,u,v])=>[x,y,z,0,0,1,u,v])};
@@ -118,6 +118,7 @@ function*createScene(gl,opt){
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
   for(const o of[HU,ON,CO,FA,PA])up(o);
   {const q=set('char');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);const i=o.i;o.i-=o.hid||0;draw(o);o.i=i}}
+  if(S.ph.list.length)S.ph.draw(set('photo'),0);
   {const q=set('room');gl.uniform1i(U(q,'uLN'),0);IND_.forEach((I,b)=>{const d=bd(I.bb),me=b==cb;if(!me&&d>(cb<0?45:22))return;const t=b==TI_;gl.uniform1i(U(q,'uLN'),t?nL:0);draw(I.m);nB+=I.m.i;for(const r of I.rooms){const dx=r.x-E[0],dz=r.z-E[2],l=Math.hypot(dx,dz);if(l-r.R>(me?55:24)||(me&&r.f!=cf&&l-r.R>9)||(!me&&r.f)||(l>r.R&&(dx*fw[0]+dz*fw[2])<-r.R))continue;draw(r.v);nB+=r.v.i;nR++}
      if(t&&CH_)draw(CH_);if(t){const o=[];for(const D of LEAF){if(Math.hypot(D.x-E[0],D.z-E[2])>38||me&&D.f!=cf&&Math.hypot(D.x-E[0],D.z-E[2])>10)continue;if(!D.held){let k=0;for(const a of w.act||[])if(a.f==D.f&&Math.hypot(a.x-D.x,a.z-D.z)<1.9)k=1;D.a+=(k-D.a)*Math.min(1,(w.dt??1)*9)}leafCubes(D.l,D.a,o)}if(o.length){const f=new Float32Array(o.slice(0,900*12));gl.bindBuffer(gl.ARRAY_BUFFER,lfB);gl.bufferSubData(gl.ARRAY_BUFFER,0,f);gl.bindVertexArray(lfV.v);gl.drawArraysInstanced(gl.TRIANGLES,0,36,f.length/12)}}});S.nB=nB;S.nR=nR}
   {const q=set('solid');gl.bindVertexArray(shell);gl.uniform1i(U(q,'uLN'),0);let u=-1;IN.B.forEach((G,b)=>{if(!G.vn)return;const k=b==cb?2:1;if(k!=u){gl.uniform1f(U(q,'uShell'),k);u=k}if(b==TI_&&lampOn)gl.uniform1i(U(q,'uLN'),nL);gl.drawArrays(gl.TRIANGLES,G.v0,G.vn);if(b==TI_)gl.uniform1i(U(q,'uLN'),0)});gl.uniform1f(U(q,'uShell'),0)}
@@ -131,7 +132,7 @@ function*createScene(gl,opt){
   if(w.leaves>1){set('leaf');strip(LE,Math.min(NL,w.leaves)|0)}
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   // 人の影は重なっても濃くならないように1回だけ塗る
-  gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);{const q=set('shad');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);draw(o)}}gl.disable(gl.STENCIL_TEST);
+  gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);{const q=set('shad');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);draw(o)}}if(S.ph.list.length)S.ph.draw(set('photos'),1);gl.disable(gl.STENCIL_TEST);
   if(w.streak!==0){set('streak');strip(ST,ST.i)}
   if(PA.i){set('part');gl.bindVertexArray(PA.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,PA.i)}
   gl.depthMask(true);gl.disable(gl.BLEND);gl.bindVertexArray(null)};
