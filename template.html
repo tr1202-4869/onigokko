@@ -237,6 +237,9 @@ body:not(.pc) #bvspc{display:none}
    <div class="pick two" role="group" aria-label="視点">
     <button id="vtp" type="button" aria-pressed="true">いつもの視点</button><button id="vfp" type="button" aria-pressed="false">一人称視点</button>
    </div>
+   <div class="pick three" role="group" aria-label="キャラ">
+    <button type="button" data-ch="0" aria-pressed="true">いつもの</button><button type="button" data-ch="1" aria-pressed="false">ポロシャツ</button><button type="button" data-ch="2" aria-pressed="false">パーカー</button>
+   </div>
    <button id="bstart" class="go" type="button">はじめる</button>
    <p id="bestline"></p>
    <button id="bvs" class="sub" type="button">友だちと対戦（2〜4人）</button>
@@ -244,6 +247,7 @@ body:not(.pc) #bvspc{display:none}
     <h2>逃げる</h2><ul><li>2分間つかまらなければ合格。つかまった学生は鬼になるので、鬼はだんだん増える。</li><li>落ちている単位は1枚2単位。集めた数で成績が決まる（60で秀、40で優、20で良）。</li></ul>
     <h2>鬼になる</h2><ul><li>2分間で8人みんなつかまえたら勝ち。つかまえた学生は鬼になって手伝う。</li></ul>
     <h2>建物の中</h2><ul><li>オレンジの点が入口。扉は近づくと開く。階段で2階へ上がれる。</li></ul>
+    <h2>キャラ</h2><ul><li>ポロシャツかパーカーをえらぶと、逃げる側でも鬼でもその人で遊べる。鬼のときは角と、とら柄の腰巻きが付く。</li><li>ひとりで遊ぶときは、もう1人が相手の役で出てくる。</li></ul>
     <h2>散歩</h2><ul><li>鬼も時間制限もない。歩きはじめる場所をえらんで、外も建物の中も自由に歩ける。終わるときは休けいからタイトルへ。</li></ul>
     <h2>視点</h2><ul><li>始める前のボタンか、遊んでいるあいだの目のマークで、一人称視点といつもの視点を切りかえられる。</li><li>一人称視点では、うしろの鬼や壁のむこうの鬼は赤い矢印で分かる。「うしろ」を押しているあいだは、ふり返って見られる。</li></ul>
     <h2>突風</h2><ul><li>近くの相手を吹き飛ばして、しばらく動けなくする。赤いうちわを拾うと1回増える。</li></ul>
@@ -257,6 +261,9 @@ body:not(.pc) #bvspc{display:none}
  <div id="vs" class="cover" hidden><div class="board"><h2>友だちと対戦</h2>
   <div id="vshome">
    <label>名前（8文字まで）<input id="vsname" type="text" maxlength="8" autocomplete="nickname" placeholder="ななし"></label>
+   <div class="pick three" role="group" aria-label="キャラ">
+    <button type="button" data-ch="0" aria-pressed="true">いつもの</button><button type="button" data-ch="1" aria-pressed="false">ポロシャツ</button><button type="button" data-ch="2" aria-pressed="false">パーカー</button>
+   </div>
    <button id="bvsmake" class="go" type="button">部屋を作る</button>
    <button id="bvspc" class="sub" type="button">このPCをサーバーにする<small>試合を動かして、大きく映す役。4人は別の端末から入る</small></button>
    <div class="join"><label>部屋番号<input id="vsin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4けた"></label><button id="bvsjoin" class="sub" type="button">入る</button></div>
