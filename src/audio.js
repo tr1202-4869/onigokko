@@ -3,10 +3,12 @@ class Sound{
  constructor(){this.c=null;this.mute=false;this.bt=0;this.beat=0;this.on=false;this.dg=0}
  start(){try{if(!this.c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.c=new A();const m=this.m=c.createGain();m.gain.value=this.mute?0:.8;const k=c.createDynamicsCompressor();m.connect(k);k.connect(c.destination);
    const n=c.sampleRate*2,b=this.nb=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;}
-  if(this.c.state!='running')this.c.resume().catch(()=>{})}catch(e){this.c=null}}
+  if(this.c.state!='running'){this.w=performance.now();this.c.resume().catch(()=>{})}}catch(e){this.c=null}}
+ // 音が止まっている間は鳴らさない (ためておくと、もどった時に一度に鳴る)。鳴らしはじめを待つ 0.5秒だけは通す
+ off(){return!this.c||this.c.state!='running'&&!(performance.now()-this.w<500)}
  setMute(v){this.mute=v;if(this.c)this.m.gain.setTargetAtTime(v?0:.8,this.c.currentTime,.02)}
- tone(f0,f1,d,v,type='sine',at=0){const c=this.c;if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.02)}
- hiss(f,q,d,v,at=0,type='bandpass',f1){const c=this.c;if(!c)return;const t=c.currentTime+at,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;b.type=type;b.frequency.setValueAtTime(f,t);if(f1)b.frequency.exponentialRampToValueAtTime(f1,t+d);b.Q.value=q;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b);b.connect(g);g.connect(this.m);s.start(t,Math.random()*1.5);s.stop(t+d+.02)}
+ tone(f0,f1,d,v,type='sine',at=0){const c=this.c;if(this.off())return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.m);o.start(t);o.stop(t+d+.02)}
+ hiss(f,q,d,v,at=0,type='bandpass',f1){const c=this.c;if(this.off())return;const t=c.currentTime+at,s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;s.loop=true;b.type=type;b.frequency.setValueAtTime(f,t);if(f1)b.frequency.exponentialRampToValueAtTime(f1,t+d);b.Q.value=q;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b);b.connect(g);g.connect(this.m);s.start(t,Math.random()*1.5);s.stop(t+d+.02)}
  don(v=.6,at=0){this.tone(150,52,.34,v,'sine',at);this.hiss(900,.6,.05,v*.35,at)}
  ka(v=.2,at=0){this.tone(820,610,.06,v,'triangle',at);this.hiss(2600,1.5,.03,v*.5,at)}
  step(dash,grass){this.hiss(grass?1500:760,grass?.6:1.1,.055,dash?.13:.075)}
@@ -16,11 +18,11 @@ class Sound{
  caught(me){this.don(me?.95:.5);this.don(me?.8:.35,.13);if(me)this.tone(310,120,.7,.25,'sawtooth',.02)}
  turn(){this.tone(95,60,.5,.4,'sawtooth');this.hiss(420,.8,.4,.3)}
  tick(){this.ka(.35)}
- go(){this.don(.9);this.hiss(1700,8,.55,.35);this.tone(1760,1680,.5,.12,'square')}
+ go(){this.dg=this.bt=this.beat=0;this.don(.9);this.hiss(1700,8,.55,.35);this.tone(1760,1680,.5,.12,'square')}
  win(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>{this.tone(f,f,.24,.16,'triangle',i*.12);this.tone(f/2,f/2,.2,.10,'sine',i*.12)});for(let i=0;i<4;i++)this.don(.5,i*.24)}
  lose(){[392,349,311,262].forEach((f,i)=>this.tone(f,f*.98,.34,.16,'triangle',.35+i*.22));this.don(.7,1.25)}
  stamp(){this.don(.9);this.hiss(500,.7,.1,.5)}
  // 毎フレーム: 太鼓のはやさが鬼の近さで変わる
  run(dt,playing,danger){if(!this.c||!playing)return;this.dg+=(danger-this.dg)*Math.min(1,dt*2);this.bt-=dt;if(this.bt>0)return;const d=this.dg,b=this.beat++%8;this.bt=60/(118+58*d)/2;const v=.12+.30*d;
-  if(b==0)this.don(v+.08);else if(b==3||b==6)this.don(v*.7);if(b==4)this.ka(.07+.10*d);if(d>.45&&(b==5||b==7))this.ka(.05+.08*d);if(d>.75&&b%2)this.don(v*.45)}
+  if(b==0)this.don(v+.08);else if(b==3||b==6)this.don(v*.7);if(b==4)this.ka(.07+.10*d);if(d>.45&&(b==5||b==7))this.ka(.05+.08*d);if(d>.75&&b%2&&b!=3)this.don(v*.45)}
 }

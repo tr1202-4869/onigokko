@@ -24,13 +24,14 @@ function cr(p,t){const a=t*t,b=a*t;return p[0].map((_,i)=>.5*(2*p[1][i]+(p[2][i]
 
 // ---------- 多角形の塗り(偶奇, アンチエイリアス) ----------
 // buf: Uint8 (st飛ばし, chチャンネル)  half: 半幅m  loops: [[x,z]...]の配列
-function fill(buf,N,st,ch,half,loops,val){const S=4,k=N/(2*half),row=new Float32Array(N+1);const ed=[];let y0=N,y1=0;
+const ROWS={};// 行の作業用。使った所だけ0にもどす
+function fill(buf,N,st,ch,half,loops,val){const S=4,k=N/(2*half),row=ROWS[N]||(ROWS[N]=new Float32Array(N+1));const ed=[];let y0=N,y1=0;
  for(const l of loops)for(let i=l.open?1:0;i<l.length;i++){const a=l[l.open?i-1:i],b=l[l.open?i:(i+1)%l.length];let ax=(a[0]+half)*k,ay=(a[1]+half)*k,bx=(b[0]+half)*k,by=(b[1]+half)*k;if(ay==by)continue;if(ay>by)[ax,ay,bx,by]=[bx,by,ax,ay];ed.push([ay,by,ax,(bx-ax)/(by-ay)]);y0=Math.min(y0,ay);y1=Math.max(y1,by)}
  y0=Math.max(0,Math.floor(y0));y1=Math.min(N-1,Math.floor(y1));ed.sort((a,b)=>a[0]-b[0]);let act=[],ei=0;const xs=[];
- for(let y=y0;y<=y1;y++){row.fill(0);let any=false,lo=N,hi=0;while(ei<ed.length&&ed[ei][0]<y+1)act.push(ed[ei++]);act=act.filter(e=>e[1]>y);
+ for(let y=y0;y<=y1;y++){let any=false,lo=N,hi=0;while(ei<ed.length&&ed[ei][0]<y+1)act.push(ed[ei++]);act=act.filter(e=>e[1]>y);
   for(let s=0;s<S;s++){const sy=y+(s+.5)/S;xs.length=0;for(const e of act)if(e[0]<=sy&&e[1]>sy)xs.push(e[2]+(sy-e[0])*e[3]);xs.sort((a,b)=>a-b);
    for(let i=0;i+1<xs.length;i+=2){const a=clamp(xs[i],0,N),b=clamp(xs[i+1],0,N);if(b<=a)continue;any=true;const ia=a|0,ib=b|0;lo=Math.min(lo,ia);hi=Math.max(hi,ib);if(ia==ib)row[ia]+=(b-a)/S;else{row[ia]+=(ia+1-a)/S;for(let x=ia+1;x<ib;x++)row[x]+=1/S;if(ib<N)row[ib]+=(b-ib)/S}}}
-  if(any)for(let x=lo;x<=Math.min(hi,N-1);x++){const c=Math.min(row[x],1);if(c>0){const i=(y*N+x)*st+ch;buf[i]=buf[i]*(1-c)+val*c}}}}
+  if(any)for(let x=lo;x<=Math.min(hi,N-1);x++){const c=Math.min(row[x],1);if(c>0){const i=(y*N+x)*st+ch;buf[i]=buf[i]*(1-c)+val*c}}if(any)row.fill(0,lo,hi+1)}}
 const un=l=>{const o=[];for(let i=0;i<l.length;i+=2)o.push([l[i]/2,l[i+1]/2]);return o};
 const M=l=>l.map(p=>MX(p[0],p[1]));
 
@@ -55,7 +56,7 @@ class Mesh{constructor(){this.v=[]}
  vert(p,n,u,c,m){this.v.push(p[0],p[1],p[2],n[0],n[1],n[2],u[0],u[1],c[0],c[1],c[2],m)}
  quad(a,b,c,d,n,ua,uc,col,m){const V=[[a,[ua[0],ua[1]]],[b,[uc[0],ua[1]]],[c,[uc[0],uc[1]]],[a,[ua[0],ua[1]]],[c,[uc[0],uc[1]]],[d,[ua[0],uc[1]]]];for(const[p,u]of V)this.vert(p,n,u,col,m)}
  prism(P,y0,y1,col,style,roof,par){let ar=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];ar+=a[0]*b[1]-b[0]*a[1]}if(ar<0)P=P.slice().reverse();let u=0;
-  for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.1)continue;const n=[(b[1]-a[1])/L,0,-(b[0]-a[0])/L];const px=style<1?3.6:style<2?3.2:style<3?1.9:9,k=Math.max(1,Math.round(L/px));
+  for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.01)continue;const n=[(b[1]-a[1])/L,0,-(b[0]-a[0])/L];const px=style<1?3.6:style<2?3.2:style<3?1.9:9,k=Math.max(1,Math.round(L/px));
    this.quad([a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y1,b[1]],[a[0],y1,a[1]],n,[0,y0],[k*px,y1],col,style);if(par)this.quad([a[0],y1,a[1]],[b[0],y1,b[1]],[b[0],y1+par,b[1]],[a[0],y1+par,a[1]],n,[0,0],[L,par],col.map(c=>c*.6),5)}
   for(const t of ear(P))for(const i of t)this.vert([P[i][0],y1,P[i][1]],[0,1,0],[0,0],roof||[.42,.42,.41],4)}
  box(cx,cz,w,d,a,y0,y1,col,style,roof){const c=Math.cos(a),s=Math.sin(a);this.prism([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([x,z])=>[cx+x*c-z*s,cz+x*s+z*c]),y0,y1,col,style,roof)}}
@@ -70,13 +71,19 @@ function buildShell(){const m=new Mesh();
  for(const G of IN.B){G.v0=m.v.length/12;const W=(x,z)=>rotA(x,z,G.a),px0=t=>t<1?3.6:t<2?3.2:t<3?1.9:9,q3=(s,u0,u1,y0,y1,a0,a1,col,sty,off=.03)=>{if(u0==s.u0)u0-=off;if(u1==s.u1)u1+=off;const c=s.c+off*s.s,p=s.ax?[c,u0]:[u0,c],q=s.ax?[c,u1]:[u1,c],P=W(...p),Q=W(...q),n=rotA(...(s.ax?[s.s,0]:[0,s.s]),G.a);m.quad([P[0],y0,P[1]],[Q[0],y0,Q[1]],[Q[0],y1,Q[1]],[P[0],y1,P[1]],[n[0],0,n[1]],[a0,y0],[a1,y1],col,sty)};
   if(G.man)techShell(G,q3);
   // 窓の表 (b.win) がある建物: 壁に窓とドアの穴をあけて、窓はガラスの板にする。上のふちは b.cap の色
-  if(G.b.win)for(const s of G.shell){const col=lin(s.R.c),h=s.R.h,V=G.b.win(s),H=V.slice();for(const d of G.doors)if(d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u>s.u0&&d.u<s.u1&&d.s==s.s&&s.y0<.1+d.f*FH)H.push([d.u0,d.u1,d.f*FH,d.f*FH+(d.o.hh||2.8)]);
-   const U=[s.u0,s.u1];for(const q of H)U.push(q[0],q[1]);U.sort((a,b)=>a-b);for(let i=0;i+1<U.length;i++){const a=U[i],b=U[i+1];if(b-a<.005)continue;const m=(a+b)/2,L=H.filter(q=>m>q[0]&&m<q[1]).sort((p,q)=>p[2]-q[2]);let y=s.y0;for(const q of L){if(q[2]>y)q3(s,a,b,y,q[2],a,b,col,G.b.st);y=Math.max(y,q[3])}if(h>y)q3(s,a,b,y,h,a,b,col,G.b.st)}
-   for(const w of V)q3(s,w[0],w[1],w[2],w[3],0,1,[.5,.5,.5],10,-.05);q3(s,s.u0,s.u1,h,h+.75,s.u0,s.u1,col,G.b.st);
-   const c=s.c-s.s*.12,p=W(...(s.ax?[c,(s.u0+s.u1)/2]:[(s.u0+s.u1)/2,c])),l=s.u1-s.u0+.1;m.box(p[0],p[1],s.ax?.4:l,s.ax?l:.4,G.a,h+.72,h+.95,lin(G.b.cap),5,lin(G.b.cap))}
-  if(!G.b.win)for(const s of G.shell){const st=G.b.sf?G.b.sf(s):G.b.st,px=px0(st),L=s.u1-s.u0,k=Math.max(1,Math.round(L/(G.b.bay||px))),A=u=>(u-s.u0)/L*k*px,col=lin(s.R.c),h=s.R.h;const ds=s.y0>0?[]:G.doors.filter(d=>d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u>s.u0&&d.u<s.u1&&d.s==s.s).sort((a,b)=>a.u-b.u);let u=s.u0;
+  if(G.b.win||G.b.wn)for(const s of G.shell){const wn=G.b.wn,wm=G.b.wm||(wn?11:G.b.st),col=lin(s.R.c),h=s.R.h;let V=wn?wn(s):G.b.win(s);if(!V)continue;if(wn)V=V.filter(w=>!G.doors.some(d=>d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.f*3.8<w[3]&&d.f*3.8+2.8>w[2]&&d.u0<w[1]+.1&&d.u1>w[0]-.1));const H=V.slice();for(const d of G.doors)if(d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u>s.u0&&d.u<s.u1&&d.s==s.s&&s.y0<.1+d.f*FH)H.push([d.u0,d.u1,d.f*FH,d.f*FH+(d.o.hh||2.8)]);
+   const U=[s.u0,s.u1];for(const q of H)U.push(q[0],q[1]);U.sort((a,b)=>a-b);for(let i=0;i+1<U.length;i++){const a=U[i],b=U[i+1];if(b-a<.005)continue;const m=(a+b)/2,L=H.filter(q=>m>q[0]&&m<q[1]).sort((p,q)=>p[2]-q[2]);let y=s.y0;for(const q of L){if(q[2]>y)q3(s,a,b,y,q[2],a,b,col,wm);y=Math.max(y,q[3])}if(h>y)q3(s,a,b,y,h,a,b,col,wm)}
+   for(const w of V)q3(s,w[0],w[1],w[2],w[3],0,1,[.5,.5,.5],10,-.05);q3(s,s.u0,s.u1,h,h+.75,s.u0,s.u1,col,wm);
+   if(wn){/* 銀色の窓わく、柱形、1階の黒いふちのひさし */const al=lin('#a9adad'),B=(u,w,d,y0,y1,cc,mt)=>{const e=s.c+s.s*(d/2+.05),p=W(...(s.ax?[e,u]:[u,e]));m.box(p[0],p[1],s.ax?d:w,s.ax?w:d,G.a,y0,y1,cc,mt)};for(const w of V){const c=(w[0]+w[1])/2;for(const u of[w[0],c,w[1]])q3(s,u-.03,u+.03,w[2],w[3],0,1,al,5,.035);for(const y of[w[2]+.02,w[2]+1.15,w[3]-.03])q3(s,w[0],w[1],y-.03,y+.03,0,1,al,5,.035)}
+    const L=s.u1-s.u0,k=Math.max(1,Math.round(L/3.7));if(L>2.4&&!G.b.wm){for(let i=0;i<=k;i++){const u=Math.min(s.u1-.2,Math.max(s.u0+.2,s.u0+L*i/k));if(!G.doors.some(d=>d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&u>d.u0-.3&&u<d.u1+.3))B(u,.44,.22,s.y0,h+.75,col,11)}for(let f=1;f<s.R.fl;f++)if(f*3.8>s.y0)q3(s,s.u0,s.u1,f*3.8-.04,f*3.8,0,1,col.map(v=>v*.45),5,.04)}}
+   const c=s.c-s.s*.12,p=W(...(s.ax?[c,(s.u0+s.u1)/2]:[(s.u0+s.u1)/2,c])),l=s.u1-s.u0+.1;m.box(p[0],p[1],s.ax?.4:l,s.ax?l:.4,G.a,h+.72,h+.95,lin(G.b.cap||s.R.c),5,lin(G.b.cap||s.R.c))}
+  if(!G.b.win)for(const s of G.shell){if(G.b.wn&&G.b.wn(s)||G.b.nw&&G.b.nw(s))continue;const st=s.st??(G.b.sf?G.b.sf(s):G.b.st),px=px0(st),L=s.u1-s.u0,k=Math.max(1,Math.round(L/(G.b.bay||px))),A=u=>(u-s.u0)/L*k*px,col=lin(s.R.c),h=s.R.h;const ds=s.y0>0?[]:G.doors.filter(d=>d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u>s.u0&&d.u<s.u1&&d.s==s.s).sort((a,b)=>a.u-b.u);let u=s.u0;
    if(!G.man){for(let i=0;i<ds.length;){const d=ds[i],g=ds.filter(e=>Math.abs(e.u-d.u)<.1).sort((a,b)=>a.f-b.f);i+=g.length;q3(s,u,d.u0,0,h,A(u),A(d.u0),col,st);let y=0;for(const e of g){if(e.f*3.8>y)q3(s,d.u0,d.u1,y,e.f*3.8,A(d.u0),A(d.u1),col,st);y=e.f*3.8+(e.o.hh||2.8)}q3(s,d.u0,d.u1,y,h,A(d.u0),A(d.u1),col,st);u=d.u1}q3(s,u,s.u1,s.y0,h,A(u),A(s.u1),col,st)}
    q3(s,s.u0-.05,s.u1+.05,h,h+.8,0,L,col.map(c=>c*.7),5);q3(s,s.u0-.05,s.u1+.05,h-.25,h,0,L,col.map(c=>c*1.1),5,.06)}
+  // 1階の外の戸: 外へ開いて、両わきの壁に重なった2枚のガラス戸 (絵だけ。当たりはない)
+  if(!G.man)for(const d of G.doors){if(d.f||d.o.np&&!d.o.lv)continue;const w=Math.min(d.w-.05,1.15),B=(u0,u1,y0,y1,e,t,c,mt)=>{const q=d.c+d.s*e,v=(u0+u1)/2,p=W(...(d.ax?[q,v]:[v,q]));m.box(p[0],p[1],d.ax?t:u1-u0,d.ax?u1-u0:t,G.a,y0,y1,c,mt)},K=lin(d.o.lv?'#1f2326':'#4a4f52'),y=(d.o.y||0)+.04;
+   for(const s of[-1,1]){const a=d.u+s*(d.w+.04),b=a+s*w,u0=Math.min(a,b),u1=Math.max(a,b);B(u0,u1,y,y+2.3,.15,.05,lin('#3b4a50'),10);for(const u of[u0+.04,u1-.04])B(u-.045,u+.045,y,y+2.34,.15,.08,K,5);for(const[p,q]of[[0,.12],[2.24,2.34]])B(u0,u1,y+p,y+q,.15,.08,K,5);const h=b-s*.16;B(h-.02,h+.02,y+.8,y+1.4,.22,.05,lin('#c9ccca'),5);const j=d.u+s*(d.w-.02);B(j-.05,j+.05,y,y+2.5,.05,.18,K,5)}
+   B(d.u-d.w,d.u+d.w,y+2.42,y+2.52,.05,.18,K,5);if(d.o.y)continue}
   if(!G.man)for(const d of G.doors){if(d.o.np)continue;// ひさし
    const c=d.c+d.s*1.3,p=W(...(d.ax?[c,d.u]:[d.u,c])),col=lin(G.b.c);m.box(p[0],p[1],d.ax?2.6:d.w*2+1.6,d.ax?d.w*2+1.6:2.6,G.a,2.95,3.2,col.map(v=>v*.8),5,[.5,.5,.48]);for(const s of[-1,1]){const e=d.c+d.s*2.4,u=d.u+s*(d.w+.55),k=W(...(d.ax?[e,u]:[u,e]));m.box(k[0],k[1],.18,.18,G.a,0,2.95,[.7,.7,.68],5)}}
   G.R.forEach((R,ri)=>{if(R.y0){const q=R.r,P=(x,z)=>{const p=W(x,z);return[p[0],R.y0,p[1]]};m.quad(P(q[0],q[1]),P(q[0],q[3]),P(q[2],q[3]),P(q[2],q[1]),[0,-1,0],[0,0],[1,1],[.36,.34,.30],5)}const q=R.r,roof=lin(R.roof).map(v=>v*1.7),X=q[2]-q[0]>q[3]-q[1],bow=G.b.barrel||(G.b.k=='gym'&&!ri?2.2:G.b.k=='gym'&&ri==3?1.6:0);const P=(x,y,z)=>{const p=W(x,z);return[p[0],y,p[1]]};
@@ -154,13 +161,15 @@ function buildMaps(foot){const A=new Uint8Array(NT*NT*4),B=new Uint8Array(NT*NT*
 // 木: 航空写真で見える樹冠の位置と大きさ
 function plant(){const T=[],near=new Map();
  const put=(x,z,h,kind,col,gap)=>{const g=6,ci=Math.floor(x/g),cj=Math.floor(z/g);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const q of near.get((ci+a)+','+(cj+b))||[])if(Math.hypot(q[0]-x,q[1]-z)<gap)return false;const k=ci+','+cj;if(!near.has(k))near.set(k,[]);near.get(k).push([x,z]);T.push([x,0,z,h,...col,kind]);return true};
- const ever=[.050,.090,.030],zelk=[.27,.105,.035],gink=[.56,.34,.035],olive=[.13,.125,.04];
- const spec=(x,z)=>{const n=vn(x/70+9,z/70),r=rnd();const j=()=>.85+.3*rnd();const c=n<.42?(r<.8?ever:olive):n<.66?(r<.45?zelk:r<.8?ever:olive):(r<.42?gink:r<.8?ever:zelk);return c.map(v=>v*j())};
- const t=b64(TREEZ);for(let i=0;i+4<t.length;i+=5){const x=(t[i]|t[i+1]<<8)/50-300,z=(t[i+2]|t[i+3]<<8)/50-760,r=t[i+4]/20;if(Math.hypot(x-START[0],z-START[1])<4||Math.hypot(x-FX[0],z-FX[1])<17)continue;
+ const ever=[.056,.070,.036],zelk=0,gink=0,olive=[.080,.088,.044];
+ const spec=(x,z)=>{const n=vn(x/70+9,z/70),r=rnd();const j=()=>.85+.3*rnd();const c=n<.42?(r<.8?ever:olive):n<.66?(r<.34?zelk:r<.8?ever:olive):(r<.42?gink:r<.82?ever:olive);/* 12月の動画に合わせた: 常緑と、葉の落ちた木 (0) */return c&&c.map(v=>v*j())};
+ const t=b64(TREEZ);for(let i=0;i+4<t.length;i+=5){const x=(t[i]|t[i+1]<<8)/50-300,z=(t[i+2]|t[i+3]<<8)/50-760,q=t[i+4],ty=q>=160?2:q>=100?3:0,r=(ty==2?q-160:ty?q-100:q)/20;if(Math.hypot(x-START[0],z-START[1])<4||Math.hypot(x-FX[0],z-FX[1])<17)continue;
   if(IN.B.some(G=>x>G.bb[0]-3&&x<G.bb[2]+3&&z>G.bb[1]-3&&z<G.bb[3]+3&&(G.poly.some(P=>inPoly(x,z,P)||segD(x,z,[...P,P[0]])<.9)||G.doors.some(d=>{const u=(x-d.p[0])*d.n[0]+(z-d.p[1])*d.n[1],v=(x-d.p[0])*-d.n[1]+(z-d.p[1])*d.n[0];return u>-1&&u<8&&Math.abs(v)<2.8}))))continue;
-  const con=inWood(x,z)&&rnd()<.16;put(x,z,(con?6:4)+2.3*r*(.9+.2*rnd()),con?1:0,con?[.05,.09,.03]:spec(x,z),1)}
+  // 航空写真の影と色から: 影のない小さいものは丸く刈った低木、緑でないものは葉の落ちた木
+  const wd=inWood(x,z);if(ty==3&&!wd){const j=.8+.4*rnd();put(x,z,.75+.33*r*(.85+.3*rnd()),3,[.085*j,.125*j,.035*j],1);continue}if(ty==2){const j=.8+.3*rnd();put(x,z,5+1.9*r,2,[.17*j,.125*j,.09*j],1);continue}
+  const con=wd&&rnd()<.16;{const eq=rotA(x,z,10.07*Math.PI/180),/* 動画の道ぞいの大きな欅と桜 */bz=eq[0]>-87&&eq[0]<-62&&eq[1]>-203&&eq[1]<-117||eq[0]>-160&&eq[0]<-142&&eq[1]>-186&&eq[1]<-122||eq[0]>-83&&eq[0]<-77&&eq[1]>3&&eq[1]<58||eq[0]>-150&&eq[0]<-80&&eq[1]>-2&&eq[1]<92,wz=bz&&eq[1]>0&&eq[0]<-83,c=bz&&(eq[0]>-100&&!wz||rnd()<(wz?.86:.78))?null:con?[.05,.09,.03]:spec(x,z),j=.8+.3*rnd();c?put(x,z,(con?6:4)+2.3*r*(.9+.2*rnd()),con?1:0,c,1):put(x,z,(wz?9.5:bz?7:5)+2.1*r,2,[.17*j,.125*j,.09*j],1)}}
  // 川沿いと外の木
- for(let i=0;i<620;i++){const a=rnd()*6.28,r=360+rnd()*rnd()*2300,x=Math.cos(a)*r,z=Math.sin(a)*r;if(inR(x,z,6)||segD(x,z,IJIRA)<60||segD(x,z,LEVEE)<30||segD(x,z,SHIN)<16||ROADS.some(l=>segD(x,z,l)<14)||hgt(x,z)>0||D.o.some(b=>inPoly(x,z,b[4])||segD(x,z,[...b[4],b[4][0]])<5))continue;put(x,z,6+rnd()*6,rnd()<.2?1:0,spec(x,z),5)}
+ for(let i=0;i<620;i++){const a=rnd()*6.28,r=360+rnd()*rnd()*2300,x=Math.cos(a)*r,z=Math.sin(a)*r;if(inR(x,z,6)||segD(x,z,IJIRA)<60||segD(x,z,LEVEE)<30||segD(x,z,SHIN)<16||ROADS.some(l=>segD(x,z,l)<14)||hgt(x,z)>0||D.o.some(b=>inPoly(x,z,b[4])||segD(x,z,[...b[4],b[4][0]])<5))continue;{const c=rnd()<.45?null:spec(x,z);put(x,z,5+rnd()*rnd()*9,c?(rnd()<.2?1:0):2,c||[.17,.125,.09],5)}}
  const E=site();return T.filter(t=>!E.nt.some(P=>inPoly(t[0],t[2],P))).concat(E.tr)}
 function houses(){const H=[],roof=[[.10,.11,.12],[.13,.09,.07],[.16,.17,.18],[.07,.09,.12],[.22,.12,.08],[.12,.13,.12]];const near=new Map();let n=0;
  for(let i=0;i<52000&&n<2600;i++){const a=rnd()*6.283,r=300+Math.pow(rnd(),1.4)*3900,x=Math.cos(a)*r,z=Math.sin(a)*r;if(TOWN(x,z)<.30&&rnd()<.985)continue;if(inR(x,z,14)||x<-255&&x>-425&&z>-470&&z<-40||x>300&&x<620&&Math.abs(z)<560)continue;

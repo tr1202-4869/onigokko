@@ -1,7 +1,7 @@
 // ---------- 友だちとつなぐ ----------
 // 相手さがしだけ PeerJS の無料サーバーに頼み、つながったあとは端末どうしが直接やりとりする (WebRTC)。
 // この部分も自分で書いていて、よそのプログラムは読みこまない。サーバーとの話し方は PeerJS に合わせてある。
-const NETV='897c8fb7',ROOM='gifu-onigokko-',SIG='wss://0.peerjs.com/peerjs?key=peerjs';
+const NETV='9b497e7a',ROOM='gifu-onigokko-',SIG='wss://0.peerjs.com/peerjs?key=peerjs';
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]};
 const rid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>(b%36).toString(36)).join('');
 class Ear{constructor(){this.h={}}on(t,f){(this.h[t]=this.h[t]||[]).push(f)}emit(t,...a){for(const f of this.h[t]||[])f(...a)}}
@@ -29,7 +29,7 @@ class Peer extends Ear{
  beat(){const t=performance.now();if(t-this.hb>4400){this.hb=t;this.put({type:'HEARTBEAT'})}}
  hear(m){const p=m.payload&&typeof m.payload=='object'?m.payload:{},k=m.type;
   if(k=='OPEN')this.emit('open',this.id);else if(k=='ID-TAKEN')this.emit('error',{type:'unavailable-id'});else if(k=='ERROR'||k=='INVALID-KEY')this.emit('error',{type:'server-error'});else if(k=='EXPIRE')this.emit('error',{type:'peer-unavailable'});
-  else if(k=='OFFER'){const c=p.connectionId;if(typeof c!='string'||!p.sdp||p.type!='data'||this.cs.has(c)||this.cs.size>11)return;let w;try{w=new Wire(this,m.src,c,p.sdp)}catch(e){return}this.cs.set(c,w);const q=this.early.get(c);this.early.delete(c);if(q)for(const[s,x]of q)if(s===m.src)w.cand(x);this.emit('connection',w)}
+  else if(k=='OFFER'){const c=p.connectionId;if(typeof c!='string'||!p.sdp||p.type!='data'||this.cs.has(c)||this.cs.size>11)return;let w;try{w=new Wire(this,m.src,c,p.sdp)}catch(e){return}this.cs.set(c,w);setTimeout(()=>{if(!w.open)w.close()},20000);const q=this.early.get(c);this.early.delete(c);if(q)for(const[s,x]of q)if(s===m.src)w.cand(x);this.emit('connection',w)}
   else{const c=p.connectionId,w=this.cs.get(c);
    if(!w&&k=='CANDIDATE'&&p.candidate&&typeof c=='string'){const q=this.early.get(c)||[];if(!q.length&&this.early.size>11)this.early.delete(this.early.keys().next().value);if(q.length<30)q.push([m.src,p.candidate]);this.early.set(c,q);return} // 呼びかけより先に候補が届いた
    if(!w||w.to!==m.src)return;if(k=='ANSWER'&&p.sdp)w.answer(p.sdp);else if(k=='CANDIDATE'&&p.candidate)w.cand(p.candidate)}}

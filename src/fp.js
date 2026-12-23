@@ -13,7 +13,7 @@ function fpCamera(dt){const m=G.me,n=S.nav,as=innerWidth/innerHeight,cut=cam.cut
  if(state=='play'&&stick&&!lookP&&!FP.dl){const x=stick.dx,a=Math.abs(x);if(a>.3)cam.yaw-=Math.sign(x)*(a-.3)*1.7*dt}
  FP.bk=state=='play'&&!!key.bk&&G.mode!='walk';
  const lose=state=='over'&&G.over&&!G.over.win&&G.over.by&&!calm;FP.fall=cut?0:mix(FP.fall,lose?1:0,Math.min(1,dt*3.5));
- cam.by=cut||cam.by==null?m.y:mix(cam.by,m.y,ease(14));FP.eh=mix(FP.eh,m.kind=='oni'?1.64:1.5,ease(6));
+ cam.by=cut||cam.by==null||m.lift?m.y:mix(cam.by,m.y,ease(14));FP.eh=mix(FP.eh,m.kind=='oni'?1.64:1.5,ease(6));
  const q=calm?0:cam.shake*=Math.exp(-dt*4),x=m.x,z=m.z,y=cam.by+FP.eh-FP.fall*.55+Math.sin(clock*61)*q*.03;
  if(state=='over'&&G.over&&G.over.by){const o=G.over.by,d=Math.hypot(o.x-x,o.z-z);if(d>.05){cam.yaw+=angd(Math.atan2(o.x-x,o.z-z),cam.yaw)*Math.min(1,dt*7);cam.pitch+=(-Math.atan2(o.y+1.75-y,Math.max(d,.8))-cam.pitch)*Math.min(1,dt*6)}}
  const a=fpYaw(),p=FP.bk?.02:cam.pitch,c=Math.cos(p);cam.eye=[x,y,z];cam.tgt=[x+Math.sin(a)*c*2,y-Math.sin(p)*2,z+Math.cos(a)*c*2];lens(m.f);cam.near=cam.b>=0?.08:n.wd(x,z,m.f)<1.8?.1:.2;
@@ -24,9 +24,9 @@ function fpCamera(dt){const m=G.me,n=S.nav,as=innerWidth/innerHeight,cut=cam.cut
 function fpBody(o,a,r){if(!fpOn())return false;if(a.me){FP.b=[o,r];return true}return Math.hypot(a.x-G.me.x,a.z-G.me.z)<.6&&Math.abs(a.y-G.me.y)<1.5}
 function fpBodyEnd(){S.hu.hid=S.on.hid=0;if(FP.b){const[o,r]=FP.b;push12(o,...r);o.hid=1;FP.b=null}}
 // 壁のむこうの相手は、画面の中にいても矢印で知らせる
-function fpSees(o){const n=S.nav,m=G.me,f=m.f;if(o.f!=f)return false;const dx=o.x-m.x,dz=o.z-m.z,L=Math.hypot(dx,dz);for(let t=.3;t<L-.3;){const d=n.wd(m.x+dx/L*t,m.z+dz/L*t,f);if(d<.02)return false;t+=Math.max(d,.12)}return true}
+function fpSees(o){const n=S.nav,m=G.me,f=m.f;if(o.f!=f)return false;const dx=o.x-m.x,dz=o.z-m.z,L=Math.hypot(dx,dz);for(let t=.3;t<L-.3;){const d=n.wd(m.x+dx/L*t,m.z+dz/L*t,f);if(d<.02)return false;t+=clamp(d,.12,2.9)}return true}
 // ---- 切りかえ
-function fpSet(v,quiet){if(G&&G.spec)return;save.fp=!!v;keep();for(const k of['tl','tr','bk'])key[k]=false;FP.tv=0;FP.bk=false;cam.cut=true;cam.pitch=v?0:.24;cam.shake=0;lastLook=clock;if(!v)fpUnlock();fpView();if(!quiet)say(v?'一人称視点':'いつもの視点',1.1)}
+function fpSet(v,quiet){if(G&&G.spec)return;save.fp=!!v;keep();for(const k of['tl','tr','bk',...(v?['l','r']:[])])key[k]=false;FP.tv=0;FP.bk=false;cam.cut=true;cam.pitch=v?0:.24;cam.shake=0;lastLook=clock;if(!v)fpUnlock();fpView();if(!quiet)say(v?'一人称視点':'いつもの視点',1.1)}
 function fpView(){const on=!!save.fp,w=mode=='walk';$('hud').classList.toggle('fp',on);$('hud').classList.toggle('walk',w);$('bview').setAttribute('aria-pressed',on);$('vtp').setAttribute('aria-pressed',!on);$('vfp').setAttribute('aria-pressed',on);
  put('keys',(w?'歩く ':'走る ')+(on?`WASD　見まわす ${FP.no?'ドラッグ':'マウス'}か ←→　`:'WASD・矢印　見まわす ドラッグ　')+(w?'急ぐ Space　':'ダッシュ Space　突風 E　')+(on&&!w?'うしろ Q　':'')+'視点 V　休けい P');put('bagain2',w?'はじめの場所にもどる':'はじめからやり直す')}
 $('vtp').addEventListener('click',()=>fpSet(false,true));$('vfp').addEventListener('click',()=>fpSet(true,true));
@@ -34,9 +34,9 @@ $('bview').addEventListener('click',()=>{fpSet(!save.fp);$('bview').blur()});
 {const b=$('bback');b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}key.bk=true});for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>{key.bk=false});b.addEventListener('contextmenu',e=>e.preventDefault())}
 function fpLook(dx,dy,k){cam.yaw-=dx*k;cam.pitch=clamp(cam.pitch+dy*k*.8,...fpPitch());lastLook=clock}
 // ダッシュを押したまま指をすべらせても見まわせる
-bd.addEventListener('pointerdown',e=>{if(fpOn())FP.dl={id:e.pointerId,x:e.clientX,y:e.clientY}});bd.addEventListener('pointermove',e=>{const d=FP.dl;if(!d||e.pointerId!=d.id||!fpOn()||state!='play')return;fpLook(e.clientX-d.x,e.clientY-d.y,.0075);d.x=e.clientX;d.y=e.clientY});for(const t of['pointerup','pointercancel','lostpointercapture'])bd.addEventListener(t,()=>{FP.dl=null});
+bd.addEventListener('pointerdown',e=>{if(fpOn())FP.dl={id:e.pointerId,x:e.clientX,y:e.clientY}});bd.addEventListener('pointermove',e=>{const d=FP.dl;if(!d||e.pointerId!=d.id||!fpOn())return;if(state=='play')fpLook(e.clientX-d.x,e.clientY-d.y,.0075);d.x=e.clientX;d.y=e.clientY});for(const t of['pointerup','pointercancel','lostpointercapture'])bd.addEventListener(t,()=>{FP.dl=null});
 // ---- パソコン: 画面をクリックするとマウスだけで見まわせる。使えない所 (うめこみのページなど) では、ドラッグのまま
-function fpLock(){if(touchy||FP.no||FP.lock||!fpOn()||!cv.requestPointerLock)return;try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(e=>{if(!FP.ever){FP.no=true;fpView()}})}catch(e){if(!FP.ever){FP.no=true;fpView()}}}
+function fpLock(){if(touchy||FP.no||FP.lock||!fpOn()||!cv.requestPointerLock||!FP.ever&&navigator.userActivation&&!navigator.userActivation.isActive)return;try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(e=>{if(!FP.ever){FP.no=true;fpView()}})}catch(e){if(!FP.ever){FP.no=true;fpView()}}}
 function fpUnlock(){if(!FP.lock)return;FP.own=true;try{document.exitPointerLock()}catch(e){}}
 document.addEventListener('pointerlockchange',()=>{const v=document.pointerLockElement==cv,was=FP.lock;FP.lock=v;if(v){FP.own=false;FP.ever=true;lookP=null;if(state!='play'&&state!='count')fpUnlock()}else{if(was&&!FP.own&&(state=='play'||state=='count')){FP.esc=performance.now();pause()}FP.own=false}});
 document.addEventListener('mousemove',e=>{if(FP.lock&&(state=='play'||state=='count')&&fpOn())fpLook(clamp(e.movementX||0,-250,250),clamp(e.movementY||0,-250,250),.0023)});
@@ -49,6 +49,6 @@ const TENT=(()=>{const B=IN.B.find(G=>G.man);return B?rotA(-122.4,-152.6,B.a):[0
 function walkTitle(){const w=mode=='walk';$('bwalk').setAttribute('aria-pressed',w);show('lvrow',!w);show('sprow',w);for(let i=0;i<3;i++)$('p'+i).setAttribute('aria-pressed',i==FP.place);if(w)put('bestline','鬼も時間制限もなし。好きなだけ歩けます。');fpView()}
 $('bwalk').addEventListener('click',()=>{mode='walk';best()});for(let i=0;i<3;i++)$('p'+i).addEventListener('click',()=>{FP.place=i;best()});
 // begin() のさいごに呼ぶ。視点をそろえ、散歩なら秒読みなしで始める
-function fpBegin(){FP.fall=0;FP.tv=0;FP.dl=null;FP.sy=9;if(fpOn())cam.pitch=0;fpView();fpLock();if(G.mode!='walk')return;if(!WALK[0].at)walkSpots();const[x,z,a]=WALK[FP.place].at,m=G.me;Object.assign(m,{x,z,f:0,vx:0,vz:0,yaw:a});S.nav.settle(m);cam.yaw=a;state='play';show('count',false);show('stick',true);say('自由に歩けます',1.8)}
+function fpBegin(){FP.fall=0;FP.bk=false;FP.tv=0;FP.dl=null;FP.sy=9;if(fpOn())cam.pitch=0;fpView();fpLock();if(G.mode!='walk')return;if(!WALK[0].at)walkSpots();const[x,z,a]=WALK[FP.place].at,m=G.me;Object.assign(m,{x,z,f:0,vx:0,vz:0,yaw:a});S.nav.settle(m);cam.yaw=a;state='play';show('count',false);show('stick',true);say('自由に歩けます',1.8)}
 // ゆっくり歩き、ダッシュで小走り。つかれない
 function walkInput(i){if(G.mode!='walk')return i;G.me.sta=1;const k=i.dash?.78:.46;i.x*=k;i.z*=k;return i}

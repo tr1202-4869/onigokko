@@ -47,7 +47,41 @@ function furnish(c,G,f,r,L,cube,box){const y=f*FH,q=c.r,w=q[2]-q[0],d=q[3]-q[1],
  const Ty=c.t;
  // 地域科学部の教室: 前の壁の下は明るい木の板、窓の横に緑のカーテン
  const regWalls=()=>{B(T(.1,.15,.14,V-.15),.1,.8,LC('#cf9a62'));const gc=LC('#44795a');for(let k=0;k<4;k++){const h=k&1,ln=h?w:d,lo=h?q[0]:q[1],cc=q[k],s=k<2?1:-1;if(cov[k]>ln*.3||c.dr.some(e=>e.ex&&Math.abs(e.c-cc)<.2&&e.ax==(h?0:1)))continue;const n=Math.max(1,Math.round(ln/3.4));for(let i=0;i<=n;i++){const u=Math.min(lo+ln-.6,Math.max(lo+.15,lo+ln*i/n-.22)),a=cc+s*.14,b=cc+s*.24,m=Math.min(a,b),M=Math.max(a,b);B(h?[u,m,u+.45,M]:[m,u,M,u+.45],.75,2.95,gc)}}};
- if(Ty=='class'){const rg=G.b.k=='reg';if(rg)regWalls();board(rg?14:7);const p=T(1.5,V/2-.6,2.1,V/2+.6);if(U>7&&free(p)){table(p,C.wood,.95,0);B(p,0,.9,C.dark);sol(p)}{const cc=pick([C.blue,C.teal,C.grey,C.orange]);rows(3.7,2.55,LC(rg?'#d3b184':'#c9a874'),rg?LC('#cf8d4e'):cc,0)};notice(1)}
+  if((G.b.k=='edu'||G.b.k=='gen')&&eduFurn(c,G,f,{q,w,d,X,U,V,T,B,C,sol,free,wallAt,chair,table,rows,board,ob,zone,open,cube,box,L,r,flip,vend:s=>vend(s)}));
+  else if(Ty=='class'){const rg=G.b.k=='reg'||G.b.tw&&G.b.tw(c);if(rg)regWalls();board(rg?14:7);const p=T(1.5,V/2-.6,2.1,V/2+.6);if(U>7&&free(p)){table(p,C.wood,.95,0);B(p,0,.9,C.dark);sol(p)}{const cc=pick([C.blue,C.teal,C.grey,C.orange]);rows(3.7,2.55,LC(rg?'#d3b184':'#c9a874'),rg?LC('#cf8d4e'):cc,0)};notice(1)}
+ else if(Ty=='libhall'){// 図書館の2階の玄関ホール (写真の形と色)。壁の作品は図がらを写さず、似た色の面をならべただけ
+  const br=LC('#744b3d'),dk=LC('#25272a'),tl=LC('#cdbfa4'),gn=LC('#7d4a42'),mt_=LC('#3b444a'),st=C.steel,cr=LC('#e8e4da'),wd=LC('#c08a4a'),wh=LC('#eeeeea');
+  // 床: 入口はクリーム色の小さいタイル、灰色のマット2枚、赤いみかげ石のふち。奥は赤いじゅうたん
+  B([-7.5,21.4,-3,28.9],0,.012,gn,1);B([-7.2,21.7,-3,28.6],.012,.02,tl,21);B([-6.7,22.5,-3.5,25.0],.02,.03,mt_,13);B([-6.7,25.3,-3.5,28.0],.02,.03,mt_,13);
+  for(const x of[-6.4,-5.4])B([x-.025,25.125,x+.025,25.175],0,.92,st,28);B([-6.4,25.125,-5.4,25.175],.88,.93,st,28);sol([-6.43,25.1,-5.37,25.2]);
+  for(const z of[21,29.4]){B([-3.9,z-.35,-3.1,z+.35],0,7.4,br,31);sol([-3.9,z-.35,-3.1,z+.35])}
+  // 南と北の壁: 下はれんが、上は黒いわくの高い窓 (むこうに書架)
+  for(const[z,s,O]of[[19.6,1,[[-14.8,-11.6],[-10.9,-7.7]]],[30.4,-1,[[-13.1,-8.9],[-7.7,-4.7]]]]){const R=(x0,x1,t0,t1)=>[x0,Math.min(z+s*t0,z+s*t1),x1,Math.max(z+s*t0,z+s*t1)];let u=-15.9;for(const[a,b]of[...O,[-3,-3]]){if(a-u>.05)B(R(u,a,0,.12),0,2.7,br,31);u=b}
+   B(R(-15.9,-3.1,0,.12),2.7,4.1,br,31);B(R(-15.9,-3.1,-.1,.14),2.62,2.72,dk);B(R(-15.9,-3.1,0,.2),4.1,4.18,br,31);B(R(-15.9,-3.1,0,.02),4.18,7.3,LC('#e6e8de'));B(R(-15.9,-3.1,.02,.04),4.18,5.35,var_(C.white,.05),6);
+   for(let i=0;i<=18;i++){const x=-15.9+i*12.8/18;B(R(x-.045,x+.045,.02,.2),4.18,7.3,dk)}B(R(-15.9,-3.1,.02,.2),7.15,7.4,dk);
+   for(const[a,b]of O)for(const x of[a,b])B(R(x-.06,x+.06,-.2,.16),0,2.7,dk);
+   if(s>0)for(const x of[-14.6,-12.3,-10,-7.6]){for(const[p,v]of[[.22,.1],[.1,.22],[.17,.17]]){B(R(x-p,x+p,.12,.34),3.42-v,3.42+v,wh);B(R(x-p*.72,x+p*.72,.33,.35),3.42-v*.72,3.42+v*.72,LC('#5a5d5e'))}}else for(let k=0;k<22;k++)B(R(-15.4+k*.56,-15.32+k*.56,.12,.125),3.0+(k*7%5)*.2,3.05+(k*7%5)*.2,dk)}
+  // 受付の窓口 (南)。むこうは明るい事務の所
+  B([-10.9,19.3,-7.7,19.72],0,1.0,LC('#3a2c28'),2);B([-10.95,19.2,-7.65,19.8],1.0,1.05,wh);B([-9.9,19.35,-9.5,19.6],1.05,1.25,wh);B([-8.7,19.35,-8.35,19.6],1.05,1.38,dk);
+  // 北の東がわ: ガラスごしの暗い部屋
+  B([-7.7,30.45,-4.7,30.55],0,2.7,LC('#2c3236'),11);for(const x of[-6.7,-5.7])B([x-.03,30.36,x+.03,30.5],0,2.7,wd);B([-7.7,30.36,-4.7,30.5],.8,.88,wd);
+  // 奥の壁の大きな焼き物の作品: 色の面だけ
+  {const P=['#5c6350','#454b4e','#8b7a4c','#cfc4ae','#3f5d86','#6d7a5e','#3b3f42','#a58a56','#55605f','#77564a'].map(LC),x=-15.88;B([-15.9,20.9,x,29.1],0,7.3,LC('#3f4446'));let z=20.95,i=0;while(z<29){const W_=.55+((i*37)%7)*.09,z1=Math.min(29.05,z+W_);let v=.05,j=0;while(v<7.2){const h=.45+((i*13+j*29)%8)*.13,v1=Math.min(7.25,v+h);B([x,z+.02,x+.03+((i+j*3)%4)*.025,z1-.02],v+.02,v1-.02,var_(P[(i*3+j*7+(i*j)%4)%10],.12),23);v=v1;j++}z=z1;i++}}
+  for(const[a,b]of[[19.75,20.85],[29.15,30.25]]){B([-15.9,a,-15.85,b],0,7.3,LC('#e2c8e0'));for(let v=0;v<7.3;v+=1.8)B([-15.86,a,-15.78,b],v,v+.07,dk)}
+  // 白いソファと低い机、木のわくのいすと小さい丸机
+  for(const z of[22.3,25.6]){const a=[-15.3,z-.9,-14.5,z+.9];sol(a);B([a[0],a[1],a[2],a[3]],.12,.42,wh);B([a[0],a[1],a[0]+.2,a[3]],.42,.82,wh);for(const e of[a[1],a[3]-.16])B([a[0],e,a[2],e+.16],.42,.6,wh)}
+  {const a=[-15.2,23.55,-14.4,24.4];sol(a);table(a,wh,.42)}
+  for(const[x,z]of[[-14.6,28.6],[-8.6,24.2]]){B([x-.03,z-.03,x+.03,z+.03],0,.6,st);B([x-.18,z-.18,x+.18,z+.18],0,.03,st);B([x-.28,z-.28,x+.28,z+.28],.6,.64,wd);for(const s of[-1,1]){const p=x+s*.8;B([p-.33,z-.33,p+.33,z+.33],.24,.42,LC('#cfc2a9'));B([p+s*.33-.06,z-.33,p+s*.33+.06,z+.33],.42,.8,LC('#d8ccb4'));for(const e of[-1,1]){B([p-.36,z+e*.36-.03,p+.36,z+e*.36+.03],.52,.58,wd);for(const g of[-.33,.33])B([p+g-.03,z+e*.36-.03,p+g+.03,z+e*.36+.03],0,.52,wd)}}sol([x-1.2,z-.4,x+1.2,z+.4])}
+  // 天井の丸い明かり
+  for(let x=-14.5;x<-3.5;x+=2.7)for(let z=21;z<30;z+=2.7)B([x-.12,z-.12,x+.12,z+.12],7.34,7.39,LC('#fff4dc'),19)}
+ else if(Ty=='libgate'){// 入館の所: 台を4つならべただけの形。東は受付の机、南は明るい閲覧の席
+  for(const x of[-14.75,-13.2,-11.65]){const a=[x-.11,17.7,x+.11,19.0];sol(a);B(a,0,.95,C.steel);B([a[0],a[1],a[2],a[3]],.95,1.0,C.black)}
+  {const a=[-10.9,16.4,-7.6,17.2];sol(a);table(a,C.white);mon(-10,16.8,0,-1);mon(-8.6,16.8,0,-1);chair(-10,17.6,0,1,C.black);chair(-8.6,17.6,0,1,C.black)}
+  bookcase(3);for(const z of[11,13.4])for(const x of[-13.4,-6.6]){const a=[x-1.5,z-.95,x+1.5,z+.95];if(free(a)){dining(a,LC('#e4d9c3'),C.teal);sol(a)}}}
+ else if(Ty=='libroom'){// 青い床の部屋。入口のすぐ中に、木のわくのガラスの仕切りと木の台
+  const wd=LC('#c08a4a'),gl=LC('#3a4448');for(const[a,b]of[[-11.3,-8.6]]){B([a,32.25,b,32.35],0,.75,wd,2);B([a,32.27,b,32.33],.75,2.6,gl,11);for(let x=a;x<b+.1;x+=(b-a)/2)B([x-.05,32.22,x+.05,32.38],0,2.7,wd);B([a,32.22,b,32.38],2.55,2.7,wd);B([a,32.26,b,32.34],1.35,1.8,LC('#bfd6d2'),11);sol([a,32.2,b,32.4])}
+  {const a=[-9.6,30.9,-8.5,31.6];sol(a);B(a,0,1.0,wd,2);B([a[0]-.04,a[1]-.04,a[2]+.04,a[3]+.04],1.0,1.05,LC('#d9b57e'))}
+  {const L=X;grid(L?2.6:1.9,L?1.9:2.6,1.6,1.7,(a,i,j)=>{dining(a,LC('#e4d9c3'),pick([C.blue,LC('#d8ccb4')]))},1.5)}board(14);bookcase(2)}
  else if(Ty=='pc'){board(14);rows(2.6,2.6,LC('#dedbd2'),C.black,1);notice(1)}
  else if(Ty=='seminar'){board(14);const tl=Math.min(U-4.6,6.4),tw=Math.min(V-3.4,3);if(tl>1.4&&tw>1.6){const a=T((U-tl)/2+.3,(V-tw)/2,(U+tl)/2+.3,(V+tw)/2);if(free(a)){dining(a,LC('#d9c7a2'),pick([C.blue,C.grey,C.teal]));sol(a)}}bookcase(1);if(r()<.5)notice(1)}
  else if(Ty=='lab'){board(14);const long=X;grid(long?1.4:3.2,long?3.2:1.4,1.7,1.7,(a,i,j)=>{B(a,.82,.88,LC('#3f4448'));const m=.12;B([a[0]+m,a[1]+m,a[2]-m,a[3]-m],0,.82,LC('#dfe0d8'));const cx=(a[0]+a[2])/2,cz=(a[1]+a[3])/2;const L=long?[0,1]:[1,0];B([cx-.08-L[0]*1.2,cz-.08-L[1]*1.2,cx+.08+L[0]*1.2,cz+.08+L[1]*1.2],.88,.94,C.steel);
@@ -104,8 +138,210 @@ function furnish(c,G,f,r,L,cube,box){const y=f*FH,q=c.r,w=q[2]-q[0],d=q[3]-q[1],
     B(Q(-.7,2.6,1.8,2.63),2.72,2.75,rl);B(Q(1.77,.1,1.8,2.63),2.72,2.75,rl);if(i%2)B(Q(1.74,.12,1.83,.62),.5,2.72,LC('#efe6cf'))}
    bookcase(2,1.9,1.6,11);wallAt(1.5,.6,10,s=>{B(s(0,1.5,0,.6),0,.8,C.white);B(s(.4,1.1,.12,.5),.8,.82,C.steel);B(s(.72,.78,.1,.16),.8,1.05,C.steel)})}
  else if(Ty=='change'){const c2=LC('#b9c3c6');for(let i=0;i<4;i++)wallAt(1.8,.5,14,s=>{B(s(0,1.8,0,.5),0,1.85,c2);for(let k=0;k<5;k++)B(s(k*.36+.03,k*.36+.33,.5,.515),.1,1.78,var_(c2,.06));for(let k=0;k<5;k++)B(s(k*.36+.27,k*.36+.3,.515,.53),.95,1.05,C.black)});grid(2,.45,2,1.8,a=>{B(a,.38,.44,C.wood);for(const x of[a[0]+.2,a[2]-.28])B([x,a[1]+.08,x+.08,a[3]-.08],0,.38,C.grey)},1.3)}
+ else if(Ty=='comm'){notice(1);const L=X;grid(L?1.9:1.1,L?1.1:1.9,1.7,1.7,a=>dining(a,LC('#ebdfc4'),LC('#cf8d4e')),1.3)}
  else if(Ty=='store'){for(let i=0;i<7;i++)wallAt(1.8,.6,12,s=>{shelf(s,1.8,2,.55,11);for(let k=0;k<3;k++)B(s(.1+k*.55,.5+k*.55,.1,.5),2,2.2+r()*.25,pick([LC('#c49a62'),C.white,C.grey]))})}
  else if(Ty=='lobby'){notice(w*d>90?3:1);const A=w*d;if(A>38){wallAt(1.1,.8,12,s=>vend(s));wallAt(1.1,.8,8,s=>vend(s))}const sofa=(a,L,c2)=>{B(a,0,.42,c2);B(L?[a[0],a[1],a[2],a[1]+.2]:[a[0],a[1],a[0]+.2,a[3]],.42,.82,c2)};for(let i=0;i<(A>200?5:A>60?2:0);i++)wallAt(2,.85,12,s=>{const c2=pick([C.teal,C.orange,C.blue]);B(s(0,2,0,.85),0,.42,c2);B(s(0,2,0,.22),.42,.84,c2)});if(A>300)grid(2.4,2.4,6,6,(a,i,j)=>{const x=(a[0]+a[2])/2,z=(a[1]+a[3])/2,c2=pick([C.teal,C.orange]);if((i+j)%2){B(a,0,.42,c2);plant(x,z);return}table([a[0]+.5,a[1]+.5,a[2]-.5,a[3]-.5],C.wood,.72);for(const s of[-1,1]){chair(x+s*.95,z,s,0,c2);chair(x,z+s*.95,0,s,c2)}},3);for(let i=0;i<3;i++)wallAt(.7,.7,8,s=>{const p=s(.35,.35,.35,.35);plant(p[0],p[1])})}
  else if(Ty=='cor'||Ty=='stair'){notice(Math.min(3,Math.ceil(U/16)));if(V>=3.3&&U>9)wallAt(1.6,.0+.12,8,s=>{B(s(0,1.6,0,.1),1.0,1.9,C.blue);B(s(.06,1.54,.1,.12),1.06,1.84,C.white,9)},0);wallAt(.3,.14,6,s=>{B(s(0,.3,0,.14),.7,1.25,C.red)},0)}
  function vend(s){const c2=pick([C.red,C.blue,C.white]);B(s(0,1.1,0,.75),0,1.9,c2);B(s(.08,1.02,.75,.78),.75,1.8,LC('#eef6fa'),12);B(s(.2,.9,.75,.77),.2,.42,C.black)}
 }
+
+// ---------- 全学共通教育の家具 (写真から。並びの細かい所は想像) ----------
+function genFurn(c,G,f,o){const{q,w,d,X,U,V,T,B,C,sol,free,wallAt,chair,table,rows,board,L,skirt,rack,wb,hyd,bins,gr,dk,wh,lamp}=o,Ty=c.t,y=f*FH,tw=G.b.tw(c),st=LC('#a9adaf'),bench=(a,col)=>{if(!free(a))return;sol(a);const h=a[2]-a[0]>a[3]-a[1];B(a,.36,.46,col);for(const t of[.08,.9])B(h?[a[0]+(a[2]-a[0])*t,a[1]+.04,a[0]+(a[2]-a[0])*t+.04,a[3]-.04]:[a[0]+.04,a[1]+(a[3]-a[1])*t,a[2]-.04,a[1]+(a[3]-a[1])*t+.04],0,.36,dk)};
+ const sign=(x,z,nx,nz,yy,t,s,k=5)=>{const p=rotA(x,z,G.a),n=rotA(nx,nz,G.a);G.plate.push([p[0],y+yy,p[1],Math.atan2(n[0],n[1]),t,k,G.i,s])};
+ // 緑のけいじ板: 白いわく、オレンジ色の札、無地の紙 (中身は写さない)。k: 0 x小 1 z小 2 x大 3 z大
+ const green=(k,u0,u1)=>{const g=k<2?1:-1,h=k&1,R=(a,b,t0,t1)=>{const p=q[k]+Math.min(t0*g,t1*g),r=q[k]+Math.max(t0*g,t1*g);return h?[a,p,b,r]:[p,a,r,b]};B(R(u0,u1,.1,.17),.95,2.15,wh);B(R(u0+.06,u1-.06,.17,.18),1.0,2.1,LC('#3f8f62'));B(R((u0+u1)/2-.5,(u0+u1)/2+.5,.1,.16),2.22,2.38,LC('#d9682f'));for(let i=0,u=u0+.2;u<u1-.4;i++,u+=.38)B(R(u,u+.26,.18,.186),1.08+(i*7%3)*.2,1.42+(i*7%3)*.2,[wh,LC('#e7d9a8'),LC('#c9dbe6'),LC('#e6c6bf'),wh][i*3%5])};
+ const pipes=(x0,x1,z0,z1)=>{for(const[t,r,yy,cl]of[[.18,.16,2.95,'#d9d8d2'],[.36,.05,3.05,'#c4c2bb'],[.62,.05,3.08,'#c4c2bb'],[.8,.11,2.98,'#d9d8d2']]){const x=x0+(x1-x0)*t;B([x-r,z0,x+r,z1],yy-r,yy+r,LC(cl))}for(let z=z0+1;z<z1-.5;z+=2.4)B([x0+.1,z,x1-.1,z+.05],3.12,3.17,gr);const x=x0+(x1-x0)*.5;for(const e of[-.17,.15])B([x+e,z0+.1,x+e+.03,z1-.1],2.72,2.8,dk);for(let z=z0+.4;z<z1-.4;z+=.9)B([x-.17,z,x+.18,z+.04],2.72,2.75,dk)};
+ if(Ty=='ps'){sol([...q]);return 1}
+ if(Ty=='ev')return 1;
+ if(Ty=='stair'){skirt();return 1}
+ if(Ty=='wc'){// 個室は西のはし。丸い鏡の手洗い
+  const pc=LC('#efeee9'),a=[q[0]+.12,q[1]+.12,q[0]+1.5,q[3]-.12];if(w<3.2){const b=[q[0]+.3,q[1]+.5,q[0]+.95,q[1]+.95];if(free(b)){sol(b);B(b,0,.42,wh);B([b[0]-.15,b[1]+.02,b[0],b[3]-.02],0,.85,wh)}return 1}
+  sol(a);B(a,0,2.1,pc);const n=Math.max(2,Math.floor((a[3]-a[1])/1.0)),l=(a[3]-a[1])/n;for(let i=0;i<n;i++){B([a[2],a[1]+i*l+.14,a[2]+.02,a[1]+i*l+l-.14],.1,2.0,LC('#e4e2da'));B([a[2],a[1]+i*l-.02,a[2]+.03,a[1]+i*l+.02],0,2.1,gr)}
+  if(/男/.test(c.n))for(let i=0;i<3;i++){const b=[a[2]+.4+i*.85,q[1]+.1,a[2]+.82+i*.85,q[1]+.4];if(free(b)){sol(b);B(b,.35,1.25,wh)}}
+  for(const x of[a[2]+.25,a[2]+1.5]){const b=[x,q[3]-.6,x+1.05,q[3]-.12];if(!free(b))continue;sol(b);B(b,.72,.8,wh);B([b[0],b[3]-.04,b[2],b[3]+.005],1.0,1.05,wh);const m=x+.52,z=b[3];for(const[p,v]of[[.3,.13],[.24,.24],[.13,.3]])B([m-p,z-.02,m+p,z+.012],1.45-v,1.45+v,LC('#bcd0da'));B([b[0]-.06,b[1]-.05,b[0]-.02,b[3]],0,2.6,st);break}return 1}
+ if(tw&&(Ty=='cor'||Ty=='evh')){skirt();rack();if(w>20){wb(2);o.cork(2);hyd()}return 1}
+ if(Ty=='cor'||Ty=='evh'){const hub=q[1]>-73&&q[2]<32,N=q[3]<-91;
+  if(!f&&hub){// 1階の入口: 灰色の細い板の天井、茶色のタイル、階段の前の黒いマット、ごみ箱、緑のけいじ板、テレビ
+   for(let x=q[0]+.1;x<q[2]-.12;x+=.36)B([x,q[1]+.02,x+.31,q[3]-.02],3.14,3.2,LC('#878d92'));for(let x=q[0]+1.3;x<q[2]-.8;x+=3.2)for(let z=q[1]+1.2;z<q[3]-.8;z+=3)B([x-.3,z-.6,x+.3,z+.6],3.08,3.13,lamp,19);
+   if(Ty=='evh'&&q[1]>-65){B([q[0]+.15,-64.2,q[0]+1.75,-62.0],0,.02,LC('#34373a'));for(const z of[-64.75,-61.45])B([q[0]-.02,z-.12,q[0]+.3,z+.12],0,1.05,LC('#c9c5bb'),23)}
+   if(q[2]>31&&q[1]<-72){green(2,-71.9,-69.0);{const a=[29.42,-70.05,29.85,-69.6];for(let i=0;i<3;i++){const b=[a[0],a[1]+i*.48,a[2],a[3]+i*.48];if(free(b)){sol(b);B(b,0,i?.7:.95,LC(i?'#d9dcda':'#f0efeb'));B([b[2]-.12,b[1]+.12,b[2]+.006,b[3]-.12],i?.5:.68,i?.62:.82,dk)}}}
+    B([29.42,-69.9,29.5,-69.0],1.9,2.45,dk);B([29.5,-69.85,29.51,-69.05],1.94,2.41,LC('#7fb4d8'),8)}
+   if(q[3]>-58)skirt();return 1}
+  skirt();
+  if(N&&!f){pipes(q[0],q[2],q[1]+.2,q[3]-.2);for(let z=q[1]+2;z<q[3]-1.5;z+=4)B([q[0]+w*.46,z,q[0]+w*.54,z+1.25],2.62,2.68,lamp,19);if(q[1]<-113)B([q[0]+1,q[1]+1,q[2]-1,q[3]-.9],0,.02,LC('#3f6a4a'));return 1}
+  if(q[0]==28.6&&q[3]>-73){// 21〜24番教室の側: 天井の板がなく、管と配線が見える。はしに防火シャッターの柱
+   if(f)pipes(q[0],q[2],q[1]+.2,q[3]-.2);for(let z=q[1]+2;z<q[3]-1.5;z+=4)B([q[0]+w*.46,z,q[0]+w*.54,z+1.25],f?2.62:3.18,f?2.68:3.25,lamp,19);
+   for(const x of[q[0]+.1,q[2]-.24])B([x,q[3]-.3,x+.14,q[3]+.12],0,3.2,st);B([q[0]+.1,q[3]-.05,q[2]-.1,q[3]+.05],0,.012,dk);
+   for(const z of[q[1]+8.1,q[1]+16.6]){bench([q[2]-.55,z,q[2]-.13,z+1.5],LC('#26282b'))}return 1}
+  if(w>30){// 25〜28番教室の側: 白い天井の板、教室の上の横長の窓、窓がわの柱と茶色いベンチ
+   for(let x=q[0]+1.2;x<q[2]-2.2;x+=2.05)if(!c.dr.some(v=>!v.ax&&Math.abs(v.u-x-.95)<1.15&&v.c>q[3]-.2)){B([x,q[3]-.13,x+1.9,q[3]-.095],2.45,3.05,LC('#4b3a2d'));B([x+.07,q[3]-.14,x+1.83,q[3]-.13],2.52,2.98,LC('#8fa3a8'))}
+   for(let x=q[0]+3.4,i=0;x<q[2]-1.5;x+=3.6,i++){const a=[x,q[1]+.12,x+.45,q[1]+.52];if(free(a)){sol(a);B(a,0,3.28,LC('#ece7da'));B([a[0]-.01,a[1],a[2]+.01,a[3]+.01],0,.1,LC('#55585c'))}if(i%2==0)bench([x+.95,q[1]+.16,x+2.65,q[1]+.56],LC(i%4?'#26282b':'#6b2f2b'))}
+   for(let x=q[0]+2;x<q[2]-1.6;x+=4)B([x,(q[1]+q[3])/2-.07,x+1.25,(q[1]+q[3])/2+.07],3.18,3.25,lamp,19);
+   for(const z of[q[1]+.1,q[3]-.24])B([q[0]+.02,z,q[0]+.4,z+.14],0,3.2,st);B([q[0]-.05,q[1]+.1,q[0]+.05,q[3]-.1],0,.012,dk);return 1}
+  // まん中のホールなど: 白い板の天井。教室の方向の札 (白い板と赤いしるし)
+  for(let x=q[0]+1.4;x<q[2]-1;x+=4)B([x,(q[1]+q[3])/2-.07,x+1.25,(q[1]+q[3])/2+.07],3.18,3.25,lamp,19);
+  if(f&&f<4&&Ty=='evh'&&q[1]<-68)hyd();
+  if(f&&f<4&&hub&&q[0]==29.3){const n=f+1,z=q[1]+.13;B([q[2]-.13,-72.5,q[2]-.1,-72.1],0,3.2,st);
+   for(const[zz,t]of[[-69.35,n+'5番教室から先']]){B([q[2]-.13,zz-.36,q[2]-.1,zz+.36],1.45,1.85,wh);B([q[2]-.14,zz-.22,q[2]-.13,zz+.22],1.5,1.56,C.red);sign(q[2]-.145,zz,-1,0,1.7,t,.7)}}
+  if(q[1]>-62&&f&&q[2]==31.8){const cr=LC('#e9e5da'),z=q[3];for(const[a,b2,y0,y1]of[[q[0],20.7,0,3.3],[29.1,q[2],0,3.3],[20.7,29.1,0,1.15],[20.7,29.1,2.65,3.3]])B([a,z-.035,b2,z],y0,y1,cr);B([q[0],z-.05,q[2],z-.035],0,.1,LC('#55585c'));hyd()}else if(q[1]>-62&&f){wb(1);hyd()}
+  return 1}
+ if(Ty=='pass'){// 外へぬける広場: うす暗いコンクリートの天井に配線の台と白い管、壁ぎわの赤いマット
+  const g=LC('#d9d8d2');for(const z of[q[1]+3.2,q[1]+8.6]){for(const e of[-.17,.15])B([q[0]+.3,z+e,q[2]-.3,z+e+.03],2.72,2.8,dk);for(let x=q[0]+.6;x<q[2]-.5;x+=1.2)B([x,z-.17,x+.04,z+.18],2.72,2.75,dk)}B([q[0]+.3,q[1]+1.1,q[2]-5,q[1]+1.32],2.86,3.08,g);for(let x=q[0]+4;x<q[2]-3;x+=6.5)B([x,q[1]+6,x+1.25,q[1]+6.14],3.12,3.2,lamp,19);
+  B([q[0]+.35,q[1]+2.3,q[0]+1.7,q[1]+7.4],0,.02,LC('#8f3328'));return 1}
+ if(Ty=='lobby'&&!f&&q[0]==31.8){skirt();for(let x=q[0]+2;x<q[2]-1;x+=3.4)for(let z=q[1]+2;z<q[3]-1;z+=3.6)B([x-.6,z-.12,x+.6,z+.12],3.18,3.25,lamp,19);green(2,-70.9,-68.1);green(2,-66.7,-63.9);
+  for(const z of[-70.4,-66.2]){const a=[q[2]-.62,z,q[2]-.25,z+1.3];if(free(a)){sol(a);for(const yy of[.1,.62])B([a[0],a[1],a[2],a[1]+.03],yy,yy+.03,dk),B([a[0],a[3]-.03,a[2],a[3]],yy,yy+.03,dk),B([a[0],a[1],a[0]+.03,a[3]],yy,yy+.03,dk),B([a[2]-.03,a[1],a[2],a[3]],yy,yy+.03,dk);for(const u of[a[1],a[3]-.03])for(const v of[a[0],a[2]-.03])B([v,u,v+.03,u+.03],0,.65,dk)}}
+  for(const[x,z]of[[35.2,-70.2],[35.2,-66.6],[38.6,-68.4]]){const a=[x-.9,z-.4,x+.9,z+.4];if(!free([a[0],a[1]-.6,a[2],a[3]+.6]))continue;sol([a[0],a[1]-.55,a[2],a[3]+.55]);table(a,LC('#e9e6de'));for(const e of[-.45,.45])for(const s of[-1,1])chair(x+e,z+s*.62,0,s,LC('#4a4f55'))}
+  bins(32.1,-72.45,3);wallAt(1.1,.8,12,s=>o.vend(s));return 1}
+ if(Ty=='class'&&!tw){const big=/10[367]番/.test(c.n);if(big||U>14){// 103番教室など: 白い長机、黒いいす、つり下げの画面
+   board(14);rows(3.3,2.2,LC('#ecebe6'),LC('#2c2e31'),0);for(const v of[V*.28,V*.72]){const u=U*.5;B(T(u-.05,v-.5,u+.03,v+.5),2.35,2.95,C.black);B(T(u+(o.flip?-.055:.03),v-.46,u+(o.flip?-.05:.035),v+.46),2.39,2.91,LC('#9fb6c4'));B(T(u-.03,v-.03,u+.01,v+.03),2.95,3.25,gr)}return 1}
+  // 木目の1人用の机。2つずつならべて、間は人が通れる広さ
+  board(7);const p=T(1.35,V/2-.55,1.9,V/2+.55);if(free(p)){sol(p);B(p,0,.92,LC('#c49a66'));B(T(1.3,V/2-.6,1.95,V/2+.6),.92,.96,LC('#d9b679'))}
+  const top=LC('#d9b679'),ch=LC('#c9793a'),nb=Math.max(1,Math.floor((V-1.2)/2.54)),pw=1.34,ga=(V-nb*pw)/(nb+1),dir=o.flip?-1:1;
+  for(let u=3.2;u+.98<U-1.3;u+=2.15)for(let b=0;b<nb;b++){const v0=ga+b*(pw+ga),a=T(u,v0,u+.98,v0+pw);if(!free(a))continue;sol(a);for(const v of[v0,v0+.69]){B(T(u,v,u+.45,v+.65),.68,.72,top);B(T(u+.04,v+.05,u+.41,v+.6),.54,.57,st);for(const e of[.03,.59])B(T(u+.05,v+e,u+.4,v+e+.03),0,.68,st);const m=T(u+.74,v+.325,u+.74,v+.325);chair(m[0],m[1],X?dir:0,X?0:dir,ch)}}
+  return 1}
+ return 0}
+
+// ---------- 教育学部の家具 (写真から。並びの細かい所は想像) ----------
+function eduFurn(c,G,f,o){const{q,w,d,X,B,C,sol,free,wallAt,chair,table,rows,board,ob,cube,L,r}=o,Ty=c.t,y=f*FH,B0=q[3]<-68,br=LC(G.b.k=='gen'?'#55585c':'#4a332b'),wh=LC('#eceeec'),gr=LC('#8b9094'),dk=LC('#2a2c2f'),lamp=LC('#fff8ea');
+ // 茶色の巾木: 戸と開いた所はあける
+ const skirt=()=>{for(const e of G.pairs[f]){if(e.i!=c.i&&e.j!=c.i||e.open)continue;const k=e.ax?(Math.abs(e.c-q[0])<.05?1:-1):(Math.abs(e.c-q[1])<.05?1:-1),g=c.dr.filter(v=>v.ax==e.ax&&Math.abs(v.c-e.c)<.2&&v.u>e.lo&&v.u<e.hi).map(v=>{const h=v.ex?1.7:G.md[f].some(m=>m.o.ev&&m.ax==v.ax&&Math.abs(v.c-m.c)<.1&&Math.abs(v.u-m.u)<.2)?1:.68;return[v.u-h,v.u+h]}).sort((a,b)=>a[0]-b[0]);let u=e.lo+.1;const S=(a,b)=>{if(b-a<.15)return;const c0=e.c+k*.09,c1=e.c+k*.125;B(e.ax?[Math.min(c0,c1),a,Math.max(c0,c1),b]:[a,Math.min(c0,c1),b,Math.max(c0,c1)],0,.1,br)};for(const v of g){S(u,v[0]);u=Math.max(u,v[1])}S(u,e.hi-.1)}};
+ // 天井の下の配線のたなと、細長い明かり
+ const rack=()=>{if(w>d*1.2||w>8){for(const z of[q[1]+w*0+d*.22,q[1]+d*.68]){for(const e of[0,.34])B([q[0]+.3,z+e,q[2]-.3,z+e+.03],2.86,2.93,gr);for(let x=q[0]+.6;x<q[2]-.4;x+=1.9)B([x,z,x+.05,z+.36],2.85,2.88,gr);B([q[0]+.3,z+.06,q[2]-.3,z+.15],2.885,2.93,dk);B([q[0]+.3,z+.19,q[2]-.3,z+.23],2.885,2.92,LC('#3a5672'))}B([q[0]+.2,q[3]-.42,q[2]-.2,q[3]-.34],3.05,3.13,LC('#cfcdc6'));for(let x=q[0]+1.5;x<q[2]-1.6;x+=4.6)B([x,(q[1]+q[3])/2-.06,x+1.25,(q[1]+q[3])/2+.06],2.72,2.78,lamp,19)}
+  else{for(const x of[q[0]+w*.25,q[0]+w*.68]){for(const e of[0,.34])B([x+e,q[1]+.3,x+e+.03,q[3]-.3],2.86,2.93,gr);for(let z=q[1]+.6;z<q[3]-.4;z+=1.9)B([x,z,x+.36,z+.05],2.85,2.88,gr);B([x+.06,q[1]+.3,x+.15,q[3]-.3],2.885,2.93,dk);B([x+.19,q[1]+.3,x+.23,q[3]-.3],2.885,2.92,LC('#3a5672'))}for(let z=q[1]+1.2;z<q[3]-1.5;z+=4.6)B([(q[0]+q[2])/2-.06,z,(q[0]+q[2])/2+.06,z+1.25],2.72,2.78,lamp,19)}};
+ const down=(k=2.6)=>{for(let x=q[0]+1.1;x<q[2]-.6;x+=k)for(let z=q[1]+1.1;z<q[3]-.6;z+=k)B([x-.09,z-.09,x+.09,z+.09],3.24,3.27,lamp,19)};
+ const wb=(n,W=1.7)=>{for(let i=0;i<n;i++)wallAt(W,.07,12,s=>{B(s(0,W,0,.04),.95,1.95,gr);B(s(.03,W-.03,.04,.055),.98,1.92,LC('#eef2f1'))},0)};
+ const cork=n=>{for(let i=0;i<n;i++)wallAt(1.7,.07,12,s=>{B(s(0,1.7,0,.04),.95,1.95,gr);B(s(.04,1.66,.04,.05),.99,1.91,LC('#7d8f86'));for(let k=0;k<7;k++){const u=.12+(k%4)*.4,v=1.05+(k>>2)*.42;B(s(u,u+.26,.05,.056),v,v+.34,[wh,LC('#e7d9a8'),LC('#c9dbe6'),LC('#e6c6bf')][k*5%4])}},0)};
+ const hyd=()=>wallAt(.7,.2,16,s=>{B(s(0,.7,0,.16),.2,1.55,wh);B(s(.26,.44,.16,.18),1.28,1.46,C.red)},0);
+ // 白い分別のごみ箱
+ const bins=(x,z,n=3)=>{for(let i=0;i<n;i++){const a=[x+i*.44,z,x+i*.44+.4,z+.42];if(!free(a))continue;sol(a);B(a,0,.72,wh);B([a[0]+.02,a[1]+.02,a[2]-.02,a[3]-.02],.72,.84,LC('#dfe3e2'));B([a[0]+.1,a[3]-.2,a[2]-.1,a[3]+.005],.62,.7,dk)}};
+ // 動かせる案内の白い板 (水色)。文字はなし
+ const stand=(x,z)=>{const a=[x-.36,z-.2,x+.36,z+.2];if(!free(a))return;sol(a);B([x-.33,z-.02,x+.33,z+.02],.55,1.75,LC('#cfe4ea'));for(const s of[-1,1]){B([x+s*.33-.015,z-.015,x+s*.33+.015,z+.015],.05,1.78,gr);B([x+s*.33-.02,z-.2,x+s*.33+.02,z+.2],.04,.08,dk)}};
+ // 階の案内板: 左が明るい灰色で階の色、右が黒い板に白い線の間取り (名前は入れない)
+ const guide=()=>{const x=-94.02,z0=-61.28,zm=-60.86,z1=-60.44;box_([-94.5,z0,x-.01,z1]);const P=(a,b,y0,y1,col,m=0,t=.004)=>cube(L,f,x-.012,Math.min(a,b),x+t,Math.max(a,b),y+y0,y+y1,col,m);
+  B([-94.5,z0,x-.012,z1],0,3.2,LC('#d2d4d8'));P(z0,zm,0,3.1,LC('#17181a'));P(zm,z1,0,3.1,LC('#c8cad1'));B([-94.52,z0-.01,x+.008,z1+.01],0,.08,br);P(zm+.0,z1,1.45,1.95,LC(FCOL[f]),0,.008);P(zm+.03,z1-.03,.85,1.42,LC('#dfe3d8'),0,.007);for(let i=0;i<9;i++)P(zm+.05,z1-.05-(i*7%4)*.05,.9+i*.055,.908+i*.055,LC('#9aa09a'),0,.009);
+  const ln=(a,b,y0,y1)=>P(a,b,y0,y1,LC('#e8e8e4'),0,.009),a=z0+.12,m0=a+.075,m1=a+.105,b=a+.18,H=f==5?1.2:f==6?1.1:1.7,h0=.75;for(const v of[a,m0,m1,b])ln(v,v+.004,h0,h0+H);const n=Math.round(H/.085);for(let i=0;i<=n;i++){const v=h0+H*i/n;ln(a,m0,v,v+.004);if(i%2==0||i%5==1)ln(m1,b,v,v+.004)}P(m0+.0,m1,h0+H*.42,h0+H*.42+.03,C.red,0,.01);
+  const pl=(z,yy,t,k,s)=>{const p=rotA(x+.02,z,G.a),n=rotA(1,0,G.a);G.plate.push([p[0],y+yy,p[1],Math.atan2(n[0],n[1]),t,k,G.i,s])};pl((zm+z1)/2,1.70,(f+1)+'F',7,.36);pl((zm+z1)/2,2.1,'教育学部 A棟',5,.38)};
+ const box_=a=>{sol(a)};
+ if(Ty=='epass'){// A棟の下を通りぬける外の道 (動画): こい茶のわくのガラス、黒い天井に丸い灯り、黒いマット。貼り紙は色の面だけ
+  const br=LC('#3b2c25'),bw=LC('#786a69'),cr=LC('#b9b1a0'),bl=LC('#1b1b1c'),x0=q[0],x1=q[2],zs=q[3];
+  // こい茶のわくの列。z0..z1、戸は [中心,はば]
+  const wall_=(x,z0,z1,dc)=>{const seg=(a,b)=>{const n=Math.max(1,Math.round((b-a)/1.05));for(let i=0;i<=n;i++){const z=a+(b-a)*i/n;B([x-.05,z-.035,x+.05,z+.035],0,2.84,br)}B([x-.05,a,x+.05,b],0,.1,br);B([x-.03,a,x+.03,b],2.2,2.27,br);sol([x-.06,a,x+.06,b])};seg(z0,dc-.95);seg(dc+.95,z1);B([x-.06,z0,x+.06,z1],2.72,2.84,br);B([x-.05,dc-.95,x+.05,dc+.95],2.14,2.27,br);B([x-.02,dc-.01,x+.02,dc+.01],2.27,2.72,br);
+   /* 開けてある戸 */for(const s of[-1,1]){const z=dc+s*.95,o=x<-83?-1:1;B([Math.min(x,x+o*.9),z-.02,Math.max(x,x+o*.9),z+.02],0,.1,br);B([Math.min(x,x+o*.9),z-.02,Math.max(x,x+o*.9),z+.02],2.08,2.16,br);B([x+o*.86-.03,z-.025,x+o*.86+.03,z+.025],0,2.16,br);B([x+o*.8-.012,z-s*.07-.012,x+o*.8+.012,z-s*.07+.012],.7,1.5,LC('#c9ccca'))}
+   const m=x<-83?1:-1;B([Math.min(x+m*.15,x+m*1.25),dc-1,Math.max(x+m*.15,x+m*1.25),dc+1],.04,.062,bl)};
+  wall_(x1,-61.1,-53.3,-57.6);wall_(x0,-61.1,-50.8,-56.2);
+  B([x1-.15,-53.3,x1+.09,zs+.1],0,2.84,bw);sol([x1-.09,-53.3,x1+.09,zs]);B([x1-.09,q[1],x1,-61.1],0,2.84,bw);B([x0,q[1],x0+.1,-61.1],0,2.84,cr);
+  // 奥のかべ: 左はガラスの戸、右は白いかべに横長のガラスの掲示
+  B([-84.2,q[1],x1,q[1]+.12],0,2.84,LC('#bcbbb5'));B([-83.9,q[1]+.12,-81.7,q[1]+.17],.85,2.05,LC('#9fa3a4'));B([-83.84,q[1]+.17,-81.76,q[1]+.175],.91,1.99,LC('#dfe3e0'));for(let i=0;i<7;i++)for(const v of[0,1])if((i*5+v*3)%7)B([-83.74+i*.28,q[1]+.175,-83.52+i*.28,q[1]+.18],1.0+v*.5,1.36+v*.5,LC(['#f4f3ee','#cfdde2','#f0e8cf','#e3cfc8'][(i+v)%4]));B([-82.8,q[1]+.17,-82.78,q[1]+.19],.91,1.99,LC('#9fa3a4'));
+  B([-81.35,q[1]+.12,-80.75,q[1]+.6],0,2.84,LC('#2a2827'));sol([-81.35,q[1]+.1,-80.7,q[1]+.6]);B([-81.5,q[1]+.75,-81.0,q[1]+1.15],0,1.05,bl);B([-81.46,q[1]+.8,-81.04,q[1]+1.1],1.05,1.3,LC('#55585a'));sol([-81.55,q[1]+.6,-80.7,q[1]+1.2]);
+  // 点字ブロック: 広場から入り、東西の戸へ分かれる
+  const tb=LC('#5f5c5e');B([-82.45,-56.6,-81.85,zs+.12],.04,.056,tb,1);B([x0+1.3,-57.2,x1-1.3,-56.6],.04,.056,tb,1);
+  // 白い立て看板 (足に車)
+  {const a=[-81.5,-54.9,-81.38,-54.1];B(a,.45,1.62,LC('#eceeec'));B([a[0]-.012,a[1]+.08,a[0],a[3]-.08],.95,1.52,LC('#b9d3da'));for(const z of[a[1],a[3]-.04]){B([a[0]-.18,z,a[2]+.18,z+.04],.08,.12,LC('#b8bcbd'));B([a[0]+.03,z,a[2]-.03,z+.04],.1,.46,LC('#b8bcbd'))}sol([a[0]-.16,a[1],a[2]+.16,a[3]])}
+  // 天井の丸い灯り
+  for(const x of[-85.6,-83.73,-81.9])for(let z=q[1]+1.6;z<zs-.4;z+=2.6)B([x-.09,z-.09,x+.09,z+.09],2.815,2.842,lamp,19);
+  return 1}
+ if(G.b.k=='gen')return genFurn(c,G,f,{...o,skirt,rack,down,wb,cork,hyd,bins,stand,gr,dk,wh,lamp});
+ if(Ty=='ps'){sol([q[0],q[1],q[2],q[3]]);return 1}
+ if(Ty=='ev'||Ty=='stair'){if(Ty=='stair')skirt();return 1}
+ if(Ty=='evh'){skirt();if(d>5)rack();if(f==2||f==1){// B棟へ出る所: 白い板、ロッカー、木のベンチと丸い机
+   if(f==2){const a=[q[2]-.62,-66.9,q[2]-.14,-65.2];if(free(a)){sol(a);B(a,.38,.46,LC('#a8794a'));B([a[2]-.06,a[1],a[2],a[3]],.46,.9,LC('#a8794a'));for(const z of[a[1]+.1,a[3]-.16])B([a[0]+.05,z,a[2]-.02,z+.06],0,.38,dk)}}
+   else{const a=[q[2]-.5,-67.4,q[2]-.1,-65.0];if(free(a)){sol(a);B(a,0,1.85,LC('#dfe3e3'));for(let i=0;i<6;i++)for(let k=0;k<5;k++)B([a[0]-.012,a[1]+.03+i*.4,a[0],a[1]+.36+i*.4],.08+k*.35,.39+k*.35,LC('#cdd3d3'))}
+    B([q[2]-.15,-64.75,q[2]-.1,-63.55],0,2.2,gr);B([q[2]-.17,-64.68,q[2]-.12,-63.62],.02,2.13,wh);B([q[2]-.2,-63.85,q[2]-.17,-63.72],.98,1.1,gr);B([q[2]-.2,-64.35,q[2]-.12,-63.95],2.35,2.6,LC('#2f8a57'),19)}
+   B([q[0]+.1,-67.2,q[0]+.13,-65.6],1,2,gr);B([q[0]+.13,-67.17,q[0]+.14,-65.63],1.03,1.97,LC('#dfe6e5'))}return 1}
+ if(Ty=='wc'){// 個室と手洗い
+  const wo=/女/.test(c.n),e=wo?0:1,sd=c.r[2]-c.r[0]>c.r[3]-c.r[1],pc=LC(wo?'#e6d5cf':'#cfd8de');if(sd||d<5){const a=[q[0]+.12,q[1]+.12,q[2]-.12,q[1]+1.5];if(free(a)){sol(a);B(a,0,2.05,pc);const n=Math.max(1,Math.floor((a[2]-a[0])/1));for(let i=0;i<n;i++)B([a[0]+.15+i,a[3],a[0]+.8+i,a[3]+.02],.1,1.95,wh)}const b=[q[0]+.12,q[3]-1.4,q[0]+.6,q[3]-.5];if(free(b)){sol(b);B(b,.7,.86,wh);B([q[0]+.11,b[1],q[0]+.13,b[3]],1.1,1.9,LC('#b9cfda'))}return 1}
+  const x0=wo?q[0]+.12:q[2]-1.42,a=[x0,q[1]+.12,x0+1.3,q[1]+3.9];if(free(a)){sol(a);B(a,0,2.05,pc);for(let i=0;i<4;i++){const z=a[1]+.12+i*.94;B(wo?[a[2],z,a[2]+.02,z+.66]:[a[0]-.02,z,a[0],z+.66],.1,1.95,wh)}}
+  if(!wo)for(let i=0;i<3;i++){const b=[q[0]+.1,q[1]+.6+i*.95,q[0]+.42,q[1]+1.05+i*.95];if(free(b)){sol(b);B(b,.35,1.25,wh)}}
+  const b=wo?[q[0]+.12,-63.6,q[0]+.6,-62.2]:[q[2]-.6,-63.6,q[2]-.12,-62.2];if(free(b)){sol(b);B(b,.68,.84,wh);const xm=wo?q[0]+.11:q[2]-.13;B([xm,b[1],xm+.02,b[3]],1.05,1.95,LC('#b9cfda'))}return 1}
+ if(Ty=='elob'){skirt();
+  // 暗い色の細い板を並べた天井
+  for(let z=q[1]+.4;z<q[3]-.2;z+=.42)B([q[0]+.1,z,q[2]-.1,z+.32],3.1,3.2,LC('#80746b'));for(let x=q[0]+1.6;x<q[2]-1;x+=3.4)for(let z=q[1]+1.7;z<q[3]-.8;z+=3)B([x-.1,z-.1,x+.1,z+.1],3.0,3.05,lamp,19);
+  if(q[1]<-65){const a=[q[2]-2.3,-63.6,q[2]-.1,-61.25];if(free(a)){sol(a);B(a,0,3.2,LC('#e4e2dc'));B([a[0]-.02,-62.9,a[0],-61.95],.05,2.05,LC('#d2d6d6'))}wb(1);return 1}
+  // 茶色のたて板の仕切りと、その前のベンチ。電光の一覧の代わりに無地の板
+  const p=[-104.2,-59.15,-98,-58.9];sol([p[0],p[1],p[2],-58.35]);B(p,0,2.5,LC('#7a4e33'));for(let x=p[0]+.06;x<p[2];x+=.2)B([x,p[1]-.02,x+.1,p[3]+.02],.05,2.5,LC('#8e5d3d'));B([p[0]+.3,p[3],p[2]-.3,-58.37],.38,.46,LC('#a8794a'));for(const x of[p[0]+.5,-101.1,p[2]-.6])B([x,p[3]+.05,x+.08,-58.45],0,.38,dk);
+  guideL();for(const[x,z]of[[-106.2,-53],[-99.6,-52.6]]){const a=[x-.55,z-.55,x+.55,z+.55];if(!free(a,.3))continue;sol(a);B(a,.66,.7,LC('#d9d2c4'));B([x-.05,z-.05,x+.05,z+.05],0,.66,gr);for(const[i,j]of[[-1,0],[1,0]])chair(x+i*.85,z,i,0,LC('#b98e5c'))}return 1}
+ function guideL(){guide()}
+ if(Ty=='comm'){skirt();down();const sid=X;
+  if(f==1){// 2階: 茶色い板の壁、木の机といす。西がわは渡りろうかへの通り
+   {const gl=LC('#8f999c'),g2=LC('#aab3b5'),W=(ax,c,a,b,g=1)=>{const R=(u0,u1,t0,t1)=>{const p=c+Math.min(t0*g,t1*g),r=c+Math.max(t0*g,t1*g);return ax?[p,u0,r,u1]:[u0,p,u1,r]},n=Math.max(1,Math.round((b-a)/1.7));B(R(a,b,.1,.13),.1,3.2,gl);for(let i=0;i<n;i++)B(R(a+(b-a)*(i+.52)/n,a+(b-a)*(i+.97)/n,.13,.135),.12,3.18,g2);for(let i=0;i<=n;i++){const u=a+(b-a)*i/n;B(R(u-.05,u+.05,.1,.19),0,3.25,wh)}for(const v of[.06,.95,1.75,2.5,3.2])B(R(a,b,.1,.18),v-.035,v+.035,wh)};
+    W(1,q[0],q[1]+.12,q[3]-.12);{const k=G.cells[1].find(k=>k.n.startsWith('A210')),us=k.dr.filter(v=>!v.ax&&Math.abs(v.c-q[1])<.2).map(v=>v.u);let u=k.r[0]+.1;const e=q[0]-.02;for(const v of us){if(v-1-u>.6)W(0,q[1],u,v-1,-1);u=v+1}if(e-u>.6)W(0,q[1],u,e,-1)}}
+   const bx=q[2]-.13;for(let z=q[1]+.15;z<q[3]-.2;z+=.92)B([bx,z,q[2]-.09,z+.9],.1,3.1,LC('#8b6f5c'),2);
+   for(const[x,z]of[[-91.6,-55.4],[-88.6,-55.4],[-91.6,-52.7],[-88.6,-52.7]]){const a=[x-.4,z-.4,x+.4,z+.4];if(!free([a[0]-.5,a[1],a[2]+.5,a[3]]))continue;sol(a);table(a,LC('#e2d2b0'),.72,0);B([x-.04,z-.04,x+.04,z+.04],0,.68,gr);B([x-.26,z-.26,x+.26,z+.26],0,.03,gr);for(const s of[-1,1])chair(x+s*.68,z,s,0,LC('#cf9a5e'))}
+   const b=[-93.0,-54.9,-92.65,-53.3];if(free(b)){sol(b);B(b,.36,.43,LC('#cf9a5e'));for(const z of[-54.8,-53.5])B([-92.98,z,-92.68,z+.08],0,.36,dk)}
+   stand(-92.3,-57.15);for(let x=-91.6;x<-87.4;x+=1.5)B([x,q[3]-.16,x+1.4,q[3]-.12],1.4,2.6,LC('#9b9a96'),0);return 1}
+  // 3階より上: 自動販売機、白いいすの丸い机、濃い灰色のソファと緑のついたて、窓の横の高い机
+  if(w<4.5){wallAt(1.1,.8,14,s=>o.vend(s));}else{const a=[q[2]-.95,q[1]+.5,q[2]-.14,q[1]+1.7];if(f==2&&free(a)){sol(a);B(a,0,1.9,wh);B([a[0]-.02,a[1]+.06,a[0],a[3]-.06],.85,1.8,LC('#dfe9ee'),12);for(let k=0;k<4;k++)for(let i=0;i<6;i++)B([a[0]-.03,a[1]+.12+i*.165,a[0]-.02,a[1]+.24+i*.165],.92+k*.22,1.06+k*.22,[C.red,C.blue,C.white,C.leaf,C.orange][(k*3+i)%5]);for(let i=0;i<3;i++){const b=[q[2]-.55,q[1]+1.85+i*.45,q[2]-.14,q[1]+2.25+i*.45];if(free(b)){sol(b);B(b,0,.8,dk);B([b[0]+.05,b[1]+.05,b[2]-.05,b[3]-.05],.8,.88,wh)}}}}
+  {const a=[q[0]+.14,q[1]+1.9,q[0]+.64,Math.min(q[3]-.9,q[1]+5.6)];if(free(a)){sol([a[0],a[1],a[2]+.45,a[3]]);B(a,1,1.05,LC('#3a302b'));for(const z of[a[1]+.05,a[3]-.12])B([a[2]-.09,z,a[2]-.03,z+.06],0,1,dk);for(let z=a[1]+.45;z<a[3]-.2;z+=.85){B([a[2]+.08,z-.17,a[2]+.4,z+.17],.68,.73,LC('#6b3f2c'));for(const[i,j]of[[0,-1],[0,1],[1,-1],[1,1]])B([a[2]+.1+i*.25,z+j*.13-.015,a[2]+.13+i*.25,z+j*.13+.015],0,.68,dk)}}}
+  const n=Math.max(1,Math.floor((w-3.6)/2.9));for(let i=0;i<n;i++)for(let j=0;j<2;j++){const x=q[0]+2.75+i*2.9,z=q[1]+2.35+j*2.6,a=[x-.55,z-.55,x+.55,z+.55];if(x>q[2]-1.75||!free(a))continue;sol(a);if(j&&i%2==0||n==1&&j){B([x-.55,z-.5,x+.55,z+.45],0,.4,LC('#4b4f54'));B([x-.55,z+.2,x+.55,z+.45],.4,.75,LC('#4b4f54'));for(const[u,h]of[[-.27,1.75],[.27,1.45]]){for(const[k,e]of[[.21,0],[.17,.09],[.1,.15]])B([x+u-k,z+.5-.03,x+u+k,z+.5+.03],.1,h+e,LC('#3f6a4a'))}continue}
+   const g=LC('#a9adb0');B([x-.5,z-.3,x+.5,z+.3],.68,.72,g);B([x-.3,z-.5,x+.3,z+.5],.68,.721,g);B([x-.42,z-.42,x+.42,z+.42],.68,.719,g);B([x-.05,z-.05,x+.05,z+.05],0,.68,dk);B([x-.25,z-.25,x+.25,z+.25],0,.03,dk);for(const[i2,j2]of[[-1,0],[1,0]])chair(x+i2*.8,z+j2*.8,i2,j2,wh)}
+  stand((q[0]+q[2])/2+.4,q[1]+.75);return 1}
+ if(Ty=='b107')return ((q0,B0_,sol0,free0)=>{// B107: ひし形の格子の梁と灯り、前(西)に白板とスクリーン、白い長机の列、右(北)に高い窓 (写真から。広さは棟の大きさ)
+  const w=q0[3]-q0[1],d=q0[2]-q0[0],q=[0,0,w,d],M=a=>[q0[0]+a[1],q0[3]-a[2],q0[0]+a[3],q0[3]-a[0]],B=(a,...e)=>B0_(M(a),...e),sol=a=>sol0(M(a)),free=(a,m)=>free0(M(a),m),H=c.top||4.6;
+  const cr=LC('#ece9e0'),wd2=LC('#7c4a2b'),cl=LC('#17171a'),pp=LC('#d9cfb4'),ch=LC('#ddd6bd'),zf=.72,cx=w/2,xa=cx-3.85,xb=cx+3.85,al=1.9,wl=LC('#efece4');
+  const bar=(x,z,l,wd3,a,y0,y1,col)=>{const p=rotA(q0[0]+z,q0[3]-x,G.a);L.push(p[0],y+y0,p[1],-G.a-a,l,y1-y0,wd3,32*f,col[0],col[1],col[2],0)};
+  // ひし形の格子
+  const W2=w-.2,D2=d-.2,s=3.6;for(const g of[1,-1])for(let k=-8;k<14;k++){const c0=k*s+(g>0?.75:-.15);const P=[];for(const u of[0,W2]){const v=g>0?c0-u:c0-W2+u;if(v>=0&&v<=D2)P.push([u,v])}for(const v of[0,D2]){const u=g>0?c0-v:v-c0+W2;if(u>0&&u<W2)P.push([u,v])}if(P.length<2)continue;const[a,b]=P,l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.4)continue;bar(.1+(a[0]+b[0])/2,.1+(a[1]+b[1])/2,l,.2,g>0?Math.PI/4:-Math.PI/4,H-.3,H,cr)}
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=cx+(i-1.5)*3.9+(j%2?.0:.0),z=2.3+j*3.7;B([x-.5,z-.5,x+.5,z+.5],H-.12,H-.07,lamp,19);B([x-.56,z-.56,x+.56,z+.56],H-.07,H-.04,cr)}
+  // 前の壁: まん中が出て、両わきに低い戸口のくぼみ、はしは手前に出た壁
+  sol([xa,.1,xb,zf]);B([xa,.1,xb,zf],0,H,wl);for(const[a,b]of[[xa-al,xa],[xb,xb+al]])B([a,.1,b,zf],2.45,H,wl);
+  for(const[a,b]of[[.1,xa-al],[xb+al,w-.1]]){sol([a,.1,b,zf+.35]);B([a,.1,b,zf+.35],0,H,wl);B([a,.1,b,zf+.38],0,.1,br)}
+  B([cx-3.55,zf,cx+3.55,zf+.05],.88,2.2,gr);for(const[a,b]of[[cx-3.51,cx-.02],[cx+.02,cx+3.51]])B([a,zf+.05,b,zf+.06],.92,2.16,LC('#eef1f0'));B([cx-3.4,zf+.05,cx+3.4,zf+.13],.86,.89,gr);
+  B([cx-2.4,zf,cx+2.4,zf+.26],H-.62,H-.3,wd2);B([cx-1.75,zf+.18,cx+1.75,zf+.2],1.3,H-.62,LC('#f2f3f1'));B([cx-1.79,zf+.17,cx+1.79,zf+.21],1.26,1.3,dk);for(const g of[-1,1]){B([cx+g*1.98-.12,zf,cx+g*1.98+.12,zf+.2],2.35,3.3,LC('#8a6a48'));B([cx+g*2.35-.07,zf+.05,cx+g*2.35+.07,zf+.18],2.3,2.55,cl)}
+  {const a=[cx-1.2,zf+1.0,cx+1.0,zf+1.6];if(free(a)){sol(a);B(a,0,.8,wd2);B([a[0],a[1],a[0]+1.3,a[3]],.8,1.02,wd2);B([a[0]-.05,a[1]-.05,a[0]+1.35,a[3]+.05],1.02,1.06,LC('#7d6853'));B([a[0]+1.3,a[1]-.05,a[2]+.05,a[3]+.05],.8,.84,LC('#8a5636'));B([a[0]+.05,a[3],a[2]-.05,a[3]+.015],.1,.75,LC('#6e4026'))}}
+  // 右に黒いテレビ台と機材の棚、左に黒い布をかけた長い物
+  for(const[x,z,l,h]of[[xb+al+.1,zf+.5,.8,1.45],[xb+al+1.0,zf+.55,.65,1.05]]){const a=[x,z,x+l,z+.6];sol(a);B(a,0,h,cl);B([a[0]+.06,a[3],a[2]-.06,a[3]+.015],h*.55,h-.06,LC('#33383c'))}
+  {const a=[xa-al-1.9,zf+.5,xa-al+.1,zf+1.1];sol(a);B(a,.02,.92,LC('#1e1f22'));B([a[0]-.04,a[1]-.04,a[2]+.04,a[3]+.04],.83,.95,LC('#26272b'))}
+  // 右の高い窓: 茶色い上のふち、灰色のブラインド、灰色のハンドル。太い管とつり下げの空調
+  const X=q0[0],wx=[[-105.3-X,-103.6-X],[-102.4-X,-99.6-X],[-98.7-X,-95.9-X]];B([w-.3,wx[0][0]-.3,w-.1,d-.1],H-.62,H-.42,LC('#5a3a28'));
+  for(const[a,b]of wx){B([w-.18,a+.03,w-.15,b-.03],2.55,H-.62,LC('#dfe5e6'));for(let i=0;i<12;i++)B([w-.185,a+.03,w-.18,b-.03],2.6+i*.115,2.61+i*.115,gr);B([w-.16,b+.2,w-.12,b+.24],1.0,H-.6,LC('#c9c3ae'));B([w-.2,b+.14,w-.1,b+.3],.95,1.25,LC('#d6d1bd'))}
+  B([w-.62,1.4,w-.4,d-.3],H-.68,H-.46,pp);B([w-1.6,1.4,w-.4,1.62],H-.68,H-.46,pp);B([w-1.62,1.38,w-1.4,1.64],H-1.15,H-.46,pp);for(let z=2.6;z<d-1;z+=3.2)B([w-.65,z,w-.37,z+.08],H-.71,H-.3,gr);
+  for(const[x,z]of[[1.0,2.2],[1.0,9.2],[w-1.75,2.2],[w-1.75,9.2]]){B([x,z,x+.75,z+1.6],H-.98,H-.7,LC('#e9e4d2'));B([x+.1,z+.08,x+.65,z+1.52],H-1,H-.98,LC('#c9c3ae'))}
+  // 左前(南の戸と窓)に黒い幕、赤いうら
+  B([.12,1.15,.22,4.3],.25,3.4,cl);B([.11,1.1,.2,1.16],.25,3.4,LC('#7d2230'));B([.1,1.05,.26,4.4],3.4,3.5,LC('#5a3a28'));
+  B([cx-.3,5.1,cx+.3,5.6],H-.72,H-.46,cl);B([cx-.03,5.3,cx+.03,5.4],H-.46,H-.1,dk);
+  // 長机の列: 通路は左右とまん中寄り。白い天板2枚で1列、クリーム色のいす
+  const top=LC('#eeece6'),lg=LC('#2b2b2e');for(let z=zf+3.3;z+1<d-1.05;z+=1.5)for(const[a,b]of[[1.7,7.5],[9.1,w-1.7]]){const t=[a,z,b,z+.45];sol(t);B(t,.7,.735,top);B([a+.04,z+.02,b-.04,z+.05],.42,.68,lg);for(let i=0;i<3;i++){const u=a+(b-a)*(i+.5)/3;B([u-.05,z+.16,u+.05,z+.26],.04,.7,lg);B([u-.35,z+.08,u+.35,z+.14],.02,.06,lg);B([u-.35,z+.5,u+.35,z+.55],.3,.34,lg)}
+   for(let i=1;i<3;i++){const u=a+(b-a)*i/3;B([u-.004,z,u+.004,z+.45],.735,.737,gr)}const m=Math.round((b-a)/.8);for(let i=0;i<m;i++){const u=a+(b-a)*(i+.5)/m;B([u-.2,z+.5,u+.2,z+.88],.4,.45,ch);B([u-.2,z+.84,u+.2,z+.89],.5,.82,ch);B([u-.02,z+.45,u+.02,z+.7],.32,.4,lg)}}
+  return 1})(q,B,sol,free);
+ if(Ty=='b102'){// B102: 前(北)に白板、右(東)に窓、茶色の長机、うしろの壁ぞいに折りたたみいす (動画)
+  const tp=LC('#5d4d42'),pn=LC('#655448'),lg=LC('#3a3a3c'),bl=LC('#3f5a78'),cl=LC('#1d1d20'),x0=q[0],z0=q[1],cx=x0+w*.47;
+  B([cx-3.4,z0+.1,cx+3.4,z0+.15],.95,2.25,gr);B([cx-3.35,z0+.15,cx+3.35,z0+.16],1,2.2,LC('#eef1f0'));B([cx-3.4,z0+.1,cx+3.4,z0+.24],.9,.95,gr);
+  {const a=[cx+1.6,z0+.9,cx+3.1,z0+1.45];sol(a);B(a,0,.95,pn);B([a[0]-.04,a[1]-.04,a[2]+.04,a[3]+.04],.95,.99,tp)}{const a=[q[2]-1.75,z0+.5,q[2]-.75,z0+1.0];sol(a);B(a,0,.8,lg);B([a[0],a[1]+.2,a[2],a[1]+.28],1.05,1.75,cl)}
+  for(let z=z0+2.35;z<q[3]-2.2;z+=1.32)for(const[a,b]of[[x0+1.35,x0+5.75],[x0+7.0,q[2]-1.3]]){const t=[a,z,b,z+.4];sol(t);B(t,.68,.72,tp);B([a,z+.01,b,z+.035],.2,.66,pn);const n=3;for(let i=0;i<n;i++){const u=a+.3+(b-a-.6)*i/(n-1);B([u-.03,z+.05,u+.03,z+.36],0,.68,lg);B([u-.03,z+.36,u+.03,z+.66],0,.42,lg)}B([a+.1,z+.5,b-.1,z+.78],.4,.44,pn);B([a+.1,z+.76,b-.1,z+.79],.44,.8,pn)}
+  // 折りたたみいす、柱、カーテン、天井の灯り
+  for(let x=x0+3.2;x<q[2]-1.6;x+=.62){const a=[x,q[3]-.42,x+.46,q[3]-.12];if(!free(a))continue;sol(a);for(let k=0;k<3;k++){const v=q[3]-.4+k*.09;B([x,v,x+.03,v+.03],0,.92,gr);B([x+.43,v,x+.46,v+.03],0,.92,gr);B([x+.03,v,x+.43,v+.03],.55,.88,bl);B([x+.03,v,x+.43,v+.02],.2,.45,bl)}}
+  B([q[2]-.3,q[1]+.1,q[2]-.1,q[3]-.1],2.85,2.95,gr);for(let z=z0+.3;z<q[3]-.3;z+=2.95)B([q[2]-.24,z,q[2]-.12,z+.4],.7,2.85,cl);
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){const x=x0+2.3+i*4,z=z0+1.8+j*2.9;B([x-.6,z-.12,x+.6,z+.12],3.22,3.27,lamp,19)}
+  return 1}
+ if(Ty=='lobby'&&B0&&!f){// つき当たりの広間: 緑のけいじ板、赤い座の高いいす、灰色のロッカー、パンフレットの棚、天井の黒い板
+  const S=q[3],N=q[1],gb=LC('#2f7a55');B([-100.4,S-.16,-98.2,S-.1],1.0,2.4,wh);B([-100.35,S-.17,-98.25,S-.16],1.05,2.35,gb);B([-99.2,S-.18,-98.85,S-.17],1.5,1.95,wh);
+  {const a=[-99.0,S-.72,-98.5,S-.25];sol(a);B(a,.74,.8,LC('#9a3f33'));for(const[x,z]of[[a[0],a[1]],[a[2]-.03,a[1]],[a[0],a[3]-.03],[a[2]-.03,a[3]-.03]])B([x,z,x+.03,z+.03],0,.74,gr);B([a[0],a[1],a[2],a[1]+.02],.3,.33,gr);B([a[0],a[3]-.02,a[2],a[3]],.3,.33,gr)}
+  {const a=[-101.0,S-.62,-100.5,S-.12];sol(a);B(a,0,1.85,LC('#7f8f98'))}{const a=[-101.05,N+.15,-100.65,N+.62];if(free(a)){sol(a);B(a,0,1.25,LC('#c9b9a8'))}}
+  {const a=[-97.6,N+.12,-96.7,N+.5];sol(a);B(a,.08,.14,dk);for(const x of[a[0],a[2]-.03])B([x,N+.14,x+.03,N+.44],0,1.75,dk);for(let j=0;j<6;j++)for(let i=0;i<5;i++){B([a[0]+.05+i*.165,N+.2+(5-j)*.03,a[0]+.19+i*.165,N+.22+(5-j)*.03],.22+j*.25,.42+j*.25,[wh,LC('#d8c6a8'),LC('#b9cfe0'),LC('#d98a7a'),LC('#9fb79a')][(i*3+j*7)%5])}B([a[0],N+.16,a[2],N+.18],.14,1.75,LC('#33363a'))}
+  for(const x of[-99.9,-97.2])B([x-.6,-94.4,x+.6,-93.2],3.26,3.29,LC('#33383d'));skirt();B([-93.7,-93.0,-93.56,-91.75],3.18,3.25,lamp,19);B([-93.7,-97.0,-93.56,-95.75],3.18,3.25,lamp,19);
+  // 右のかべの、奥までつづくガラス戸のけいじ板
+  {const x=q[2],kb=(a,b)=>{B([x-.24,a,x-.1,b],.95,2.2,LC('#b9bcbb'));B([x-.25,a+.07,x-.24,b-.07],1.02,2.13,gb);const n=Math.round((b-a)/1.1);for(let i=1;i<n;i++)B([x-.265,a+(b-a)*i/n-.02,x-.24,a+(b-a)*i/n+.02],.95,2.2,LC('#b9bcbb'));for(let i=0,u=a+.2;u<b-.4;i++,u+=.42)B([x-.256,u,x-.25,u+.27],1.13+(i*7%3)*.2,1.47+(i*7%3)*.2,[wh,LC('#e7d9a8'),LC('#c9dbe6'),LC('#e6c6bf')][i*5%4])};kb(-93.2,-90.5);kb(-96.4,-93.9)}
+  {const a=[-92.25,-97.55,-91.6,-96.95];sol(a);B(a,0,3.3,wh)}return 1}
+ if(Ty=='bclass'){board(7);rows(3.4,1.5,LC('#b98a58'),LC('#a97b4c'),0);return 1}
+ if(Ty=='cor'){
+  if(B0&&!f&&d>12&&w>3.6){// B棟1階のろうか (動画): ガラス戸のけいじ板、分別のごみ箱、消火器、クリーム色のごみ箱、トイレの札
+   const E=q[2],Wx=q[0],gb=LC('#2f7a55'),fr=LC('#b9bcbb');const kase=(k,a,b,col=gb,y0=.95,y1=2.1)=>{const R=(t0,t1,u0,u1)=>k?[E-t1,u0,E-t0,u1]:[Wx+t0,u0,Wx+t1,u1];B(R(.1,.2,a,b),y0,y1,fr);B(R(.2,.21,a+.06,b-.06),y0+.06,y1-.06,col);const n=Math.max(1,Math.round((b-a)/1.1));for(let i=1;i<n;i++){const u=a+(b-a)*i/n;B(R(.2,.225,u-.02,u+.02),y0,y1,fr)}if(col==gb)for(let i=0,u=a+.2;u<b-.4;i++,u+=.42)B(R(.21,.215,u,u+.27),y0+.18+(i*7%3)*.2,y0+.52+(i*7%3)*.2,[wh,LC('#e7d9a8'),LC('#c9dbe6'),LC('#e6c6bf')][i*5%4])};
+   kase(1,-78.6,-74.6);kase(1,-89.1,-87.3);kase(1,-89.85,-89.2,LC('#2b3f86'));kase(0,-80.9,-78);kase(1,-72.55,-72.05);
+   for(let i=0;i<3;i++){const a=[Wx+.12,-75.6+i*.5,Wx+.58,-75.16+i*.5];sol(a);B(a,0,.78,LC('#c3c6c8'));B([a[0],a[1],a[2],a[3]],.78,.98,LC('#d6d8d9'));B([a[2],a[1]+.08,a[2]+.01,a[3]-.08],.78,.94,i==1?LC('#c22f35'):dk)}
+   for(let i=0;i<2;i++){const a=[Wx+.12,-83.5+i*.66,Wx+.62,-82.92+i*.66];sol(a);B(a,0,.66,LC('#e4dcc2'));B([a[0]-.01,a[1]-.01,a[2]+.01,a[3]+.01],.66,.72,dk);B([a[0],a[1],a[2],a[3]],0,.06,dk)}
+   {const a=[E-.36,-81.4,E-.12,-80.9];sol(a);B(a,0,2.6,LC('#d9d4c6'))}{const a=[E-.34,-82.3,E-.12,-81.85];sol(a);B(a,0,1.0,LC('#8f979b'));B([a[0]-.01,a[1]+.1,a[0],a[3]-.1],.12,.9,dk);B([a[0]-.03,a[1]+.16,a[0]-.01,a[3]-.16],.15,.62,C.red)}
+   for(const[z,h]of[[-85.1,C.blue],[-87.4,C.red]])B([Wx+.1,z-.02,Wx+.4,z+.02],2.3,2.55,h);
+   for(const[x,z]of[[-93.0,-81.9]]){for(const[a,b]of[[[x,z,x+1,z+.03]],[[x,z+.97,x+1,z+1]],[[x,z,x+.03,z+1]],[[x+.97,z,x+1,z+1]]].map(v=>[v[0],0]))B(a,0,.012,LC('#6f6d66'))}
+   skirt();for(let z=q[1]+1.2;z<q[3]-1;z+=4.1)B([(q[0]+q[2])/2-.07,z,(q[0]+q[2])/2+.07,z+1.25],3.18,3.25,lamp,19);return 1}
+  if(B0&&!f&&w<3.6){skirt();/* 奥のこい色の両開きの戸 (開けてある)。上に細い窓 */{const dd=LC('#4d453e'),z=q[1]+.12,gl=LC('#aeb9bb');for(const[x,s]of[[-94.36,-1],[-92.34,1]]){B([x-.025,z,x+.025,z+.92],.02,1.0,dd);B([x-.025,z,x+.025,z+.92],1.75,2.2,dd);for(const u of[0,.42,.84])B([x-.025,z+u,x+.025,z+u+.08],1,1.75,dd);sol([x-.04,z,x+.04,z+.92])}for(const[a,b]of[[q[0]+.1,-94.3],[-92.4,q[2]-.1]])if(b-a>.05)B([a,z-.02,b,z+.03],0,3.28,dd);B([-94.3,z-.02,-92.4,z+.03],2.22,2.32,dd);for(const x of[-94.3,-93.38,-92.46])B([x,z-.02,x+.06,z+.03],2.3,2.86,dd);B([-94.3,z-.02,-92.4,z+.03],2.8,3.28,dd)}B([(q[0]+q[2])/2-.6,q[1]+1.94,(q[0]+q[2])/2+.6,q[1]+1.976],3.14,3.176,lamp,19);return 1}
+  if(B0){// B棟: すのこ、くつ箱、けいじ板
+   const e=q[2]-.12,gn=LC('#1f7a68');if(d>12&&w>4){for(let z=q[1]+.1;z<q[3]-1.2;z+=.62){const near=c.dr.some(v=>v.ax&&Math.abs(v.c-q[2])<.2&&Math.abs(v.u-z-.3)<1.35),a=[e-.36,z,e,z+.6];if(!near&&!ob.some(b=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1])){sol(a);B(a,0,1.32,LC('#d9d2c2'));for(let k=0;k<4;k++)for(let i=0;i<2;i++)B([a[0]-.012,z+.03+i*.29,a[0],z+.27+i*.29],.1+k*.3,.34+k*.3,LC((i*3+k*5)%7<2?'#4d4a47':'#aaa294'))}
+     B([e-1.02,z,e-.42,z+.62],.0,.045,gn);for(let i=0;i<2;i++)B([e-1.02,z+.03+i*.31,e-.42,z+.28+i*.31],.045,.055,LC('#2b8f7b'))}
+    B([q[0]+1.3,q[1]+.3,q[0]+2.5,q[1]+1.1],0,.02,LC('#6e7142'))}
+   cork(d>w?2:1);wb(1);for(let z=q[1]+1;z<q[3]-1;z+=3.4){const x=(q[0]+q[2])/2;B([x-.045,z,x+.045,z+1.25],3.2,3.29,wh);B([x-.018,z+.03,x+.018,z+1.22],3.14,3.176,lamp,19)}return 1}
+  if(c.n=='わたりろうか'){/* C棟との境: 白い壁 */const z=q[3]-.26;B([q[0]+.1,z,-95.2,z+.1],0,3.3,wh);B([-93,z,q[2]-.1,z+.1],0,3.3,wh);B([-95.2,z,-93,z+.1],2.78,3.3,wh)}
+  skirt();if(f||w>10||d>10)rack();
+  // エレベーターの横に、案内板と白いごみ箱
+  if(q[0]<-95&&q[2]>-94&&w>20){guide();bins(-96.6,q[1]+.12);}
+  const n=Math.ceil(Math.max(w,d)/18);if(Math.min(w,d)>=2.4){wb(n);cork(Math.min(2,n));hyd()}return 1}
+ return 0}

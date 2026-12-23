@@ -8,7 +8,7 @@ LIT+IND+`in vec3 vP,vN;in vec2 vU;uniform sampler2D uPh;uniform float uIn,uOni;v
  float sh=shadowAt(vec3(vP.x,max(vP.y,.4),vP.z),n),wr=max(dot(n,uSun)*.55+.40,0.);vec3 c=a*(SUNC*wr*sh*mix(cloudSh(vP.xz),1.,.4)*.92+amb(n)*1.25);c+=(a*.6+.05)*rm*(SUNC*.4*sh*max(dot(-V,uSun)*.6+.5,0.)+.25)+red;o=fin(fog(c,vP),1.);}`];
 SH.photos=[`layout(location=0)in vec3 aP;layout(location=3)in vec4 aJ;layout(location=4)in vec4 aW;uniform vec4 uBn[42];uniform vec3 uLo,uHi;uniform float uIn,uY;out vec3 vP;
 void main(){vec4 q=vec4(mix(uLo,uHi,aP),1.);vec4 a=vec4(0),b=a,c=a;for(int i=0;i<4;i++){int k=int(aJ[i]+.5)*3;a+=uBn[k]*aW[i];b+=uBn[k+1]*aW[i];c+=uBn[k+2]*aW[i];}vec3 p=vec3(dot(a,q),dot(b,q),dot(c,q));if(uIn>.5)p.y=uY+.045;else{p-=uSun*(max(p.y-uY,0.)/uSun.y);p.y=uY+.035;}vP=p;gl_Position=uVP*vec4(p,1.);}`,
-LIT+`in vec3 vP;uniform float uIn;void main(){o=uIn>.5?vec4(.05,.04,.03,.34):vec4(.03,.04,.09,.52*shadowAt(vP,vec3(0,1,0))+.06);}`];
+LIT+`in vec3 vP;uniform float uIn;void main(){o=uIn>.5?vec4(.05,.04,.03,.34):vec4(.05,.05,.06,.26*shadowAt(vP,vec3(0,1,0))+.06);}`];
 // 骨: 0腰 1胸 2首 3頭 4右腕 5右ひじ 6左腕 7左ひじ 8右脚 9右ひざ 10右足 11左脚 12左ひざ 13左足
 const PHP=[-1,0,1,2,1,4,1,6,0,8,9,0,11,12],PHN=PDATA.length;
 function phPose(q,J,out){const{ph,r,re,ch,fall}=q,s=Math.sin(ph),c=Math.cos(ph),R=[],k=Math.min(r,1),b=(1-k)*Math.sin(ph*.55+q.id),lean=.20*r;

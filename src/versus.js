@@ -2,15 +2,27 @@
 // Ref=まとめ役の審判 (部屋を作った端末だけで動く。その端末の人は、遊ばずに見るだけでもよい)、VsGame=それぞれの端末の画面。
 // 自分の動きは自分の端末で決め、鬼・単位・時間は審判が決める。送るのはいつも「今の状態」なので、途中がぬけても直る。
 const VR={tag:10,hit:6,coin:2,stun:2.5,safe:3,hStun:2,hSafe:7,gStun:2.2,gStunO:1.7,back:25,delay:.1,slack:4,quiet:10,lead:3.4,warm:10,cpu:[0,0,2,1,0]};
-const r2=v=>Math.round(v*100)/100,num=(v,d=0)=>typeof v=='number'&&isFinite(v)?v:d,arr=v=>Array.isArray(v)?v:[],fl=v=>v?1:0; // 階: 0=1階と外 1=2階。高さは階と階段の位置から決まるので送らない
+const r2=v=>Math.round(v*100)/100,num=(v,d=0)=>typeof v=='number'&&isFinite(v)?v:d,arr=v=>Array.isArray(v)?v:[],fl=v=>clamp(Math.round(num(v)),0,6),inY=v=>clamp(num(v),-2,30),liN=v=>Number.isInteger(v)&&!!IN.EV[v]?v:-1; // fl=階 (0=1階と外 〜 6=7階)。階段が上下に重なる建物があるので、高さも送る。liN=乗っているエレベーターの番号 (-1=乗っていない)
 const bitsOut=a=>{let s='';for(let i=0;i<a.length;i+=4)s+=((a[i]?1:0)|(a[i+1]?2:0)|(a[i+2]?4:0)|(a[i+3]?8:0)).toString(16);return s},bitAt=(s,i)=>(parseInt(s[i>>2]||'0',16)>>(i&3)&1)==1;
 const inX=v=>clamp(num(v),GX0,GX0+GW*GS),inZ=v=>clamp(num(v),GZ0,GZ0+GH*GS),inV=v=>clamp(num(v),-40,40);
+
+// それぞれの端末のエレベーター。動かすのは審判で、ここでは届いた状態を今の時刻まで進めて映し、乗っている人を運ぶ
+class NetLift extends Lift{
+ constructor(E,g,i){super(E);this.g=g;this.i=i;this.net=null;this.bell=false}
+ take(q,T){const f=Math.min(fl(q[1]),this.E.nf-1),to=num(q[2],-1)<0?null:Math.min(fl(q[2]),this.E.nf-1);if(this.net&&this.net.to!=null&&to==null)this.bell=true;this.net={y:inY(q[0]),f,to,door:clamp(num(q[3]),0,1),T}}
+ sync(dt,T){const s=this.net;if(!s)return;const age=clamp(T-s.T,0,.6),shut=s.door/1.9;let y=s.y,d=s.door;if(s.to!=null){d=Math.max(0,d-1.9*age);const e=s.to*FH-y;y+=Math.sign(e)*Math.min(Math.abs(e),EV1*Math.max(0,age-shut))}
+  const e=y-this.y,m=EV1*1.6*dt;this.y=Math.abs(e)>1.5?y:this.y+clamp(e,-m,m);this.door+=clamp(d-this.door,-2.6*dt,2.6*dt);this.to=s.to;this.f=clamp(Math.round(this.y/FH),0,this.E.nf-1);if(this.bell&&this.to==null&&Math.abs(this.y-this.f*FH)<.02){this.bell=false;this.g.ev.push(['lift',this.f,this])}}
+ get riding(){return this.to!=null||this.door<1||Math.abs(this.y-this.f*FH)>.02}
+ carry(o){o.li=this.i;o.lift=this.riding?this:false;o.y=this.y;o.f=this.f}
+ // 自分が中にいるか。箱が行ってしまった後の穴に残っていたら、戸の前へもどす
+ mine(o){const p=this.near(o),E=this.E;if(!p)return false;if(this.inside(o,p)){this.carry(o);return true}if(p[0]<E.X-.05&&p[0]>E.r[0]&&Math.abs(p[1]-E.Z)<E.hz){p[0]=E.X+.6;this.put(o,p)}return false}
+ go(f){const g=this.g;if(g.spec||g.over||!super.go(f))return false;this.to=this.net?this.net.to:null;g.ln++;g.lq=[g.ln,this.i,f];g.rush=true;return true}}
 
 class Ref extends Game{
  // ps:[{id,n,slot}] now:秒 last:前の試合で最初に鬼だった人のid
  constructor(nav,ps,now,last=null,rand=Math.random){super(nav,'run',0,rand);this.me=null;this.A=[];this.id=0;this.e0=now+VR.lead;this.T=-VR.lead;this.now=now;this.mid=(rand()*1e9|0)+1;this.s=0;this.en=0;this.el=[];this.over=null;
   const pool=ps.length>1?ps.filter(p=>p.id!==last):ps;this.first=pool[rand()*pool.length|0].id;
-  this.P=ps.map(p=>{const oni=p.id===this.first,[x,z,f]=oni?[...START,0]:this.spot(20,46,11),o=this.mk(x,z,f,oni?'oni':'run');Object.assign(o,{pid:p.id,n:p.n,slot:p.slot,ch:p.ch|0,u:0,w:1,su:0,sa:0,q:0,qx:0,qz:0,g:0,ot:0,tags:0,heard:now,seq:-1,off:null,smp:null,x0:x,z0:z});return o});
+  this.P=ps.map(p=>{const oni=p.id===this.first,[x,z,f]=oni?[...START,0]:this.spot(20,46,11),o=this.mk(x,z,f,oni?'oni':'run');Object.assign(o,{pid:p.id,hu:true,li:-1,ln:0,n:p.n,slot:p.slot,ch:p.ch|0,u:0,w:1,su:0,sa:0,q:0,qx:0,qz:0,g:0,ot:0,tags:0,heard:now,seq:-1,off:null,smp:null,x0:x,z0:z});return o});
   this.C=[];for(let i=0;i<VR.cpu[ps.length];i++)this.C.push(this.mk(...this.far(...START,62,115,30),'oni'));
   for(const f of this.fans){f.on=true}for(const c of this.coins)c.back=0}
  // 選手は外から始める
@@ -22,8 +34,9 @@ class Ref extends Game{
  onis(){return[...this.P.filter(o=>!o.gone&&o.kind=='oni'),...this.C]}
  // 端末から届いた状態と申し出
  input(id,m,now){const o=this.at(id);if(!o||!m||m.i!==this.mid)return;o.heard=now;if(!(num(m.s,-1)>o.seq))return;o.seq=m.s;const p=arr(m.a),t=num(m.t),lag=now-t;o.off=o.off==null?lag:Math.min(o.off+.002,lag);
-  o.x=inX(p[0]);o.z=inZ(p[1]);o.vx=inV(p[2]);o.vz=inV(p[3]);o.yaw=num(p[4]);o.dash=p[5]?1:0;o.f=fl(p[6]);this.n.settle(o);o.smp=[r2(t+o.off-this.e0),r2(o.x),r2(o.z),r2(o.vx),r2(o.vz),r2(o.yaw),o.dash,o.f];
+  o.x=inX(p[0]);o.z=inZ(p[1]);o.vx=inV(p[2]);o.vz=inV(p[3]);o.yaw=num(p[4]);o.dash=p[5]?1:0;o.f=fl(p[6]);o.li=liN(p[7]);const E=this.lifts[o.li];if(E){if(o.lift!=E)o.lift=false;o.y=E.y;o.f=E.f}else{o.lift=false;o.y=inY(p[8]);this.n.settle(o)}o.smp=[r2(t+o.off-this.e0),r2(o.x),r2(o.z),r2(o.vx),r2(o.vz),r2(o.yaw),o.dash,o.f,o.li,r2(o.y)];
   const T=now-this.e0;if(this.over||T<0)return;
+  const q=arr(m.l);if(num(q[0])>o.ln){o.ln=q[0];const l=this.lifts[liN(q[1])];if(l&&l.inside(o))l.go(fl(q[2]))}
   if(num(m.g)>o.g){o.g=m.g;if(o.w>0&&!(o.su>T))this.gustBy(o,T)}
   if(o.su>T)return;const S=VR.slack;
   if(o.kind=='run'){for(const i of arr(m.o).slice(0,12)){const c=this.coins[i];if(c&&c.on&&this.touch(c,o,1.7,S)){c.on=false;c.back=T+VR.back;o.u+=VR.coin;this.note('coin',o.pid,i)}}
@@ -38,16 +51,17 @@ class Ref extends Game{
   for(const o of this.P)if(!o.gone&&now-o.heard>VR.quiet)this.drop(o.pid)}
  tick(T,dt){this.T=T;if(T<0||this.over)return;this.t=T;this.left=Math.max(0,TIME-T);this.budget=2;const R=this.runners();
   for(const o of this.P)if(!o.gone&&o.kind=='oni')o.ot+=dt;
-  for(const o of this.C){if(o.stun>0){o.stun-=dt;this.acc(o,0,0,9,dt)}else this.oniAI(o,R,dt);this.phys(o,dt)}
+  {const A=[...this.P.filter(o=>!o.gone),...this.C];for(const l of this.lifts)l.step(dt,A,[])}
+  for(const o of this.C){if(o.stun>0){o.stun=Math.max(0,o.stun-dt);this.acc(o,0,0,9,dt)}else this.oniAI(o,R,dt);this.phys(o,dt)}
   for(const c of this.coins)if(!c.on&&T>c.back)c.on=true;
   for(const f of this.fans)if(!f.on&&(f.t-=dt)<=0){const p=this.far(...START,10,150);f.x=p[0];f.z=p[1];f.f=p[2];f.y=this.n.y(...p);f.on=true}
   if(T>=TIME)this.end('time')}
  snap(){return{k:'w',i:this.mid,s:++this.s,T:r2(this.now-this.e0),p:this.P.map(o=>[o.pid,o.kind=='oni'?1:0,o.u,o.w,r2(o.su),r2(o.sa),o.q,o.qx,o.qz,o.g,o.gone?1:0]),m:this.P.filter(o=>!o.gone&&o.smp).map(o=>[o.pid,...o.smp]),
-  c:this.C.map(o=>[r2(o.x),r2(o.z),r2(o.vx),r2(o.vz),r2(o.yaw),r2(Math.max(0,o.stun)),r2(o.reach),o.f]),b:bitsOut(this.coins.map(c=>c.on)),f:this.fans.map(f=>[r2(f.x),r2(f.z),f.on?1:0,f.f]),e:this.el,o:this.over}}}
+  c:this.C.map(o=>[r2(o.x),r2(o.z),r2(o.vx),r2(o.vz),r2(o.yaw),r2(Math.max(0,o.stun)),r2(o.reach),o.f,o.lift?this.lifts.indexOf(o.lift):-1,r2(o.y)]),l:this.lifts.map(l=>[r2(l.y),l.f,l.to==null?-1:l.to,r2(l.door)]),b:bitsOut(this.coins.map(c=>c.on)),f:this.fans.map(f=>[r2(f.x),r2(f.z),f.on?1:0,f.f]),e:this.el,o:this.over}}}
 
 class VsGame extends Game{
  // pid が試合にいなければ観戦 (spec)。me は映している人になり、自分では何も動かさない
- constructor(nav,g,pid){super(nav,'run',0);this.vs=true;this.pid=pid;this.mid=g.i;this.A=[];this.id=0;this.T=-9;this.off=null;this.now=0;this.s=0;this.os=0;this.en=0;this.gn=0;this.ga=0;this.wind=1;this.lat={};this.lost=false;this.oniAt=0;this.at=0;
+ constructor(nav,g,pid){super(nav,'run',0);this.vs=true;this.pid=pid;this.lifts=IN.EV.map((E,i)=>new NetLift(E,this,i));this.ln=0;this.lq=null;this.mid=g.i;this.A=[];this.id=0;this.T=-9;this.off=null;this.now=0;this.s=0;this.os=0;this.en=0;this.gn=0;this.ga=0;this.wind=1;this.lat={};this.lost=false;this.oniAt=0;this.at=0;
   this.P=arr(g.p).slice(0,4).map(([id,n,slot,x,z,k,ch])=>{const o=this.mk(inX(x),inZ(z),0,k?'oni':'run',id===pid);Object.assign(o,{pid:id,n:String(n).slice(0,10),slot:num(slot)&3,skin:phC(num(ch)),u:0,su:0,sa:0,q:0,buf:[],yaw:id===pid||k?Math.PI:Math.atan2(START[0]-x,START[1]-z)});return o});this.me=this.P.find(o=>o.pid===pid);this.spec=!this.me;if(this.spec)this.me=this.P.find(o=>o.kind=='oni')||this.P[0];
   this.C=arr(g.c).slice(0,4).map(([x,z,f],i)=>Object.assign(this.mk(inX(x),inZ(z),fl(f),'oni'),{buf:[],c:1+i}));const at=([x,z,f])=>{x=inX(x);z=inZ(z);f=fl(f);return{x,z,f,y:nav.y(x,z,f),on:true}};this.coins=arr(g.o).slice(0,99).map(at);this.fans=arr(g.f).slice(0,9).map(at);for(const a of this.A)a.v=0}
  runners(){return this.A.filter(a=>a.kind=='run')}
@@ -59,35 +73,38 @@ class VsGame extends Game{
    const k=p[1]?'oni':'run';if(k!=o.kind){o.kind=k;if(k=='oni'){o.grow=1;if(o==me)this.oniAt=T}o.path=null;if(o==me){me.sta=1;me.tired=false;this.lat={}}}o.u=num(p[2]);o.su=num(p[4]);o.sa=num(p[5]);
    if(num(p[6])>o.q){o.q=p[6];if(o==me){me.vx=inV(p[7]);me.vz=inV(p[8]);this.ev.push(['vs','blown'])}}if(o==me){this.units=o.u;this.wind=clamp(num(p[3])-(this.gn-num(p[9])),0,3)}}
   for(const q of arr(m.m)){const o=this.P.find(a=>a.pid===q[0]);if(o&&o!=me&&!o.gone)this.keep(o,num(q[1]),q.slice(2))}
+  arr(m.l).forEach((q,i)=>{const l=this.lifts[i];if(l)l.take(arr(q),num(m.T))});
   arr(m.c).forEach((q,i)=>{const o=this.C[i];if(o){this.keep(o,num(m.T),[q[0],q[1],q[2],q[3],q[4],0,...q.slice(7)]);o.stun=num(q[5]);o.reach=clamp(num(q[6]),0,1)}});
   const b=String(m.b||'');this.coins.forEach((c,i)=>{const on=bitAt(b,i);if(on){if(!c.on&&!(now-c.pre<1.2)){c.on=true;c.pre=0}}else if(c.on){c.on=false;if(Math.hypot(c.x-this.me.x,c.z-this.me.z)<60)this.ev.push(['vs','spark',c])}});
   arr(m.f).forEach((q,i)=>{const f=this.fans[i];if(!f)return;const x=inX(q[0]),z=inZ(q[1]),k=fl(q[3]);if(x!=f.x||z!=f.z||k!=f.f){f.x=x;f.z=z;f.f=k;f.y=this.n.y(x,z,k)}f.on=!!q[2]&&!(now-f.pre<1.2)});
   for(const e of arr(m.e)){if(!(e[0]>this.en))continue;this.en=e[0];this.ev.push(['vs',...e.slice(1)])}
   if(m.o&&!this.over){this.over={y:m.o.y,r:arr(m.o.r)};const w=this.over.r.find(r=>r[0]===this.pid);this.over.win=!!w&&w[4]==1;this.ev.push(['vs','over'])}}
- keep(o,t,a){const b=o.buf,l=b[b.length-1];if(l&&t<=l.t)return;b.push({t,x:inX(a[0]),z:inZ(a[1]),vx:inV(a[2]),vz:inV(a[3]),yaw:num(a[4]),dash:!!a[5],f:fl(a[6])});if(b.length>40)b.shift()}
+ keep(o,t,a){const b=o.buf,l=b[b.length-1];if(l&&t<=l.t)return;b.push({t,x:inX(a[0]),z:inZ(a[1]),vx:inV(a[2]),vz:inV(a[3]),yaw:num(a[4]),dash:!!a[5],f:fl(a[6]),li:liN(a[7]),y:inY(a[8])});if(b.length>40)b.shift()}
  // ほかの人は少し前の時刻で、なめらかに動かす
  ghost(o,dt){const b=o.buf;if(!b.length)return;const t=this.T-VR.delay;while(b.length>2&&b[1].t<=t)b.shift();const p=b[0],q=b[1]||p;let k=q.t>p.t?(t-p.t)/(q.t-p.t):1;const far=Math.hypot(q.x-p.x,q.z-p.z)>14;
-  if(k>=1||far){const e=clamp(t-q.t,0,.25);o.x=q.x+q.vx*e;o.z=q.z+q.vz*e;o.vx=q.vx;o.vz=q.vz;o.yaw=q.yaw;o.f=q.f;if(e>0)this.n.push(o,R0);if(t-q.t>.6)o.vx=o.vz=0}
-  else{k=clamp(k,0,1);o.x=mix(p.x,q.x,k);o.z=mix(p.z,q.z,k);o.vx=mix(p.vx,q.vx,k);o.vz=mix(p.vz,q.vz,k);let a=q.yaw-p.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));o.yaw=p.yaw+a*k;o.f=k<.5?p.f:q.f}
-  this.n.settle(o);
+  if(k>=1||far){const e=clamp(t-q.t,0,.25);o.x=q.x+q.vx*e;o.z=q.z+q.vz*e;o.vx=q.vx;o.vz=q.vz;o.yaw=q.yaw;o.f=q.f;o.li=q.li;o.y=q.y;if(e>0)this.n.push(o,R0);if(t-q.t>.6)o.vx=o.vz=0}
+  else{k=clamp(k,0,1);o.x=mix(p.x,q.x,k);o.z=mix(p.z,q.z,k);o.vx=mix(p.vx,q.vx,k);o.vz=mix(p.vz,q.vz,k);let a=q.yaw-p.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));o.yaw=p.yaw+a*k;const s=k<.5?p:q;o.f=s.f;o.li=s.li;o.y=p.li<0&&q.li<0?mix(p.y,q.y,k):s.y}
+  // エレベーターの中の人は、いつも箱といっしょに映す
+  const E=this.lifts[o.li];if(E){E.carry(o);if(o==this.me)E.me=true}else{o.lift=false;this.n.settle(o)}
   o.dash=q.dash;o.quiet=t-b[b.length-1].t;o.v=Math.hypot(o.vx,o.vz);o.ph+=dt*(o.v*(o.kind=='oni'?1.15:1.42)+(o.v<.3?1.6:0))}
  blow(){if(this.spec)return true;if(this.wind<=0||this.over||this.T<0||this.me.stun>0)return false;this.wind--;this.gn++;this.gust=1;const m=this.me;let k=0;for(const o of this.A)if(o!=m&&o.kind!=m.kind&&!(o.sa>this.T)&&Math.abs(o.y-m.y)<2.5&&Math.hypot(o.x-m.x,o.z-m.z)<26)k++;this.ev.push(['wind',k]);return true}
  step(dt,inp){if(this.over||this.lost)return;const T=this.T,m=this.me,L=this.lat,now=this.now;this.gust*=Math.exp(-dt*1.1);for(const o of this.P){o.stun=Math.max(0,o.su-T);o.safe=o.kind=='run'?Math.max(0,o.sa-T):0}
+  for(const l of this.lifts){l.me=false;l.sync(dt,T)}
   if(this.spec){for(const o of this.A)this.ghost(o,dt);this.reachOut(dt);return}
-  if(m.stun>0){this.acc(m,0,0,9,dt);m.dash=false;m.out=null}else {this.boost=m.kind=='oni'?1+clamp((T-this.oniAt-VR.warm)*.01,0,.2):1;this.drive(m,inp,dt);this.free(m,inp,dt)}this.phys(m,dt);for(const o of this.A)if(o!=m)this.ghost(o,dt);
+  if(m.stun>0){this.acc(m,0,0,9,dt);m.dash=false;m.out=null}else {this.boost=m.kind=='oni'?1+clamp((T-this.oniAt-VR.warm)*.01,0,.2):1;this.drive(m,inp,dt);this.free(m,inp,dt)}this.phys(m,dt);m.li=-1;const was=m.lift;m.lift=false;for(const l of this.lifts){if(was==l)m.lift=l;if(l.mine(m)){l.me=true;break}m.lift=false}if(!m.lift&&m.li<0)this.n.settle(m);for(const o of this.A)if(o!=m)this.ghost(o,dt);
   this.reachOut(dt);
   if(m.stun>0)return;
   if(m.kind=='oni'){for(const q of this.P)if(q.kind=='run'&&!q.gone&&!(q.sa>T)&&this.reachable(q,m,1.75)){if(!L.c||now-L.c[1]>.5)this.rush=true;L.c=[q.pid,now];break}}
-  else{if(!(m.sa>T))for(let i=0;i<this.C.length;i++){const c=this.C[i];if(!(c.stun>0)&&this.reachable(c,m,1.3)){L.h=[i,now];this.rush=true;break}}
+  else{if(!(m.sa>T))for(let i=0;i<this.C.length;i++){const c=this.C[i];if(!(c.stun>0)&&this.reachable(c,m,1.3)){if(!L.h||now-L.h[1]>.5)this.rush=true;L.h=[i,now];break}}
    this.coins.forEach((c,i)=>{if(c.on&&this.touch(c,m,1.7)){c.on=false;c.pre=now;(L.o=L.o||[]).push([i,now]);this.ev.push(['coin',c])}})}
   if(this.wind<3)this.fans.forEach((f,i)=>{if(f.on&&this.touch(f,m,1.8)){f.on=false;f.pre=now;(L.f=L.f||[]).push([i,now]);this.ev.push(['fan',f])}})}
  // はさまったときの助け (Game.free) は、どの向きにも本当に動けないときだけ。広い所で小きざみに動いて、ずるに使えないようにする
  free(m,inp,dt){const was=m.out;super.free(m,inp,dt);if(!was&&m.out&&!this.wedged(m)){m.out=null;this.ev=this.ev.filter(e=>e[0]!='free')}}
  wedged(m){for(let i=0;i<16;i++){const o={x:m.x,z:m.z,f:m.f,y:m.y},a=i*Math.PI/8;for(let k=0;k<12;k++){o.x+=Math.cos(a)*.13;o.z+=Math.sin(a)*.13;this.n.push(o,R0);this.n.settle(o);if(Math.hypot(o.x-m.x,o.z-m.z)>.9)return false}}return true}
  // 壁ごしにはつかまえられない
- reachable(a,b,r){return this.touch(a,b,r)&&(a.f!=b.f||this.n.clear(a.x,a.z,b.x,b.z,.1,a.f))}
+ reachable(a,b,r){const E=this.lifts[a.li]||this.lifts[b.li];if(E&&a.li!=b.li&&E.door<.5)return false;/* 閉まったエレベーターの内と外 */return this.touch(a,b,r)&&(a.f!=b.f||this.n.clear(a.x,a.z,b.x,b.z,.1,a.f))}
  // 鬼は近くに人がいると手をのばす
  reachOut(dt){for(const o of this.A)if(o.kind=='oni'&&o.pid!=null){let d=99;for(const q of this.P)if(!q.gone&&q.kind=='run')d=Math.min(d,Math.hypot(q.x-o.x,q.z-o.z)+Math.abs(q.y-o.y)*3);o.reach+=((d<7?1:0)-o.reach)*Math.min(1,dt*8)}else if(o.kind=='run')o.reach=0}
  // 審判へ送る自分の状態。申し出は少しの間くり返す
- out(now){const m=this.me,L=this.lat,ok=e=>e&&now-e[1]<.7,o={k:'u',i:this.mid,s:++this.os,t:Math.round(now*1000)/1000,a:[r2(m.x),r2(m.z),r2(m.vx),r2(m.vz),r2(angd(m.yaw,0)),m.dash?1:0,m.f],g:this.gn};
+ out(now){const m=this.me,L=this.lat,ok=e=>e&&now-e[1]<.7,o={k:'u',i:this.mid,s:++this.os,t:Math.round(now*1000)/1000,a:[r2(m.x),r2(m.z),r2(m.vx),r2(m.vz),r2(angd(m.yaw,0)),m.dash?1:0,m.f,m.li??-1,r2(m.y)],g:this.gn};if(this.lq)o.l=this.lq;
   if(ok(L.c))o.c=L.c[0];if(ok(L.h))o.h=L.h[0];if(L.o){L.o=L.o.filter(ok);if(L.o.length)o.o=L.o.map(e=>e[0])}if(L.f){L.f=L.f.filter(ok);if(L.f.length)o.f=L.f.map(e=>e[0])}return o}}
