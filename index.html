@@ -2525,7 +2525,7 @@ function*createScene(gl,opt){
   {const q=set('char');for(const o of[HU,ON])if(o.i){gl.uniform4f(U(q,'uJ'),...o.j);const i=o.i;o.i-=o.hid||0;draw(o);o.i=i}}
   if(S.ph.list.length)S.ph.draw(set('photo'),0);
   {const q=set('room');gl.uniform1i(U(q,'uLN'),0);if(S.bx.i){gl.bindBuffer(gl.ARRAY_BUFFER,S.bx.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,S.bx.d.subarray(0,S.bx.i*12));gl.bindVertexArray(S.bx.v.v);gl.drawArraysInstanced(gl.TRIANGLES,0,36,S.bx.i)}IND_.forEach((I,b)=>{const d=bd(I.bb),me=b==cb;if(!me&&d>(cb<0?45:22))return;const t=b==TI_;gl.uniform1i(U(q,'uLN'),t?nL:0);draw(I.m);nB+=I.m.i;for(const r of I.rooms){const dx=r.x-E[0],dz=r.z-E[2],l=Math.hypot(dx,dz);if(l-r.R>(me?55:24)||(me&&r.f!=cf&&l-r.R>9)||(!me&&r.f)||(l>r.R&&(dx*fw[0]+dz*fw[2])<-r.R))continue;draw(r.v);nB+=r.v.i;nR++}
-     if(t&&CH_)draw(CH_);if(t){const o=[];for(const D of LEAF){if(Math.hypot(D.x-E[0],D.z-E[2])>38||me&&D.f!=cf&&Math.hypot(D.x-E[0],D.z-E[2])>10)continue;if(!D.held){let k=0;for(const a of w.act||[])if(a.f==D.f&&Math.hypot(a.x-D.x,a.z-D.z)<1.9)k=1;D.a+=(k-D.a)*Math.min(1,(w.dt??1)*9)}leafCubes(D.l,D.a,o)}if(o.length){const f=new Float32Array(o.slice(0,900*12));gl.bindBuffer(gl.ARRAY_BUFFER,lfB);gl.bufferSubData(gl.ARRAY_BUFFER,0,f);gl.bindVertexArray(lfV.v);gl.drawArraysInstanced(gl.TRIANGLES,0,36,f.length/12)}}});S.nB=nB;S.nR=nR}
+     if(t&&CH_)draw(CH_);if(t){const o=[];for(const D of LEAF){if(Math.hypot(D.x-E[0],D.z-E[2])>38||me&&D.f!=cf&&Math.hypot(D.x-E[0],D.z-E[2])>10)continue;if(!D.held){let k=0;for(const a of w.act||[])if(a.f==D.f&&Math.hypot(a.x-D.x,a.z-D.z)<1.9)k=1;if(!k&&w.focus&&D.f==(me?cf:0)){const x=w.focus[0]-E[0],z=w.focus[2]-E[2],l=x*x+z*z,q=l>.04?((D.x-E[0])*x+(D.z-E[2])*z)/l:0;if(q>.03&&q<1&&l<64&&Math.hypot(E[0]+x*q-D.x,E[2]+z*q-D.z)<.75)k=1}D.a+=(k-D.a)*Math.min(1,(w.dt??1)*9)}leafCubes(D.l,D.a,o)}if(o.length){const f=new Float32Array(o.slice(0,900*12));gl.bindBuffer(gl.ARRAY_BUFFER,lfB);gl.bufferSubData(gl.ARRAY_BUFFER,0,f);gl.bindVertexArray(lfV.v);gl.drawArraysInstanced(gl.TRIANGLES,0,36,f.length/12)}}});S.nB=nB;S.nR=nR}
   {const q=set('solid');gl.bindVertexArray(shell);gl.uniform1i(U(q,'uLN'),0);let u=-1;IN.B.forEach((G,b)=>{if(!G.vn)return;const k=b==cb?2:1;if(k!=u){gl.uniform1f(U(q,'uShell'),k);u=k}if(b==TI_&&lampOn)gl.uniform1i(U(q,'uLN'),nL);gl.drawArrays(gl.TRIANGLES,G.v0,G.vn);if(b==TI_)gl.uniform1i(U(q,'uLN'),0)});gl.uniform1f(U(q,'uShell'),0)}
   gl.bindVertexArray(solid);gl.drawArrays(gl.TRIANGLES,0,nS);gl.bindVertexArray(pole);gl.drawArrays(gl.TRIANGLES,0,nP);
   {const q=set('tex');gl.uniform1f(U(q,'uGlow'),.06);for(const o of SI)draw(o);gl.uniform1i(U(q,'uAt'),8);if(OP)draw(OP);PL.forEach((o,b)=>{if(bd(IN.B[b].bb)<(b==cb?1:12))for(const p of o)draw(p)});gl.uniform1i(U(q,'uAt'),6);gl.uniform1f(U(q,'uGlow'),.55);draw(CO);draw(FA)}
@@ -2617,7 +2617,7 @@ class Game{
 // ---------- 友だちとつなぐ ----------
 // 相手さがしだけ PeerJS の無料サーバーに頼み、つながったあとは端末どうしが直接やりとりする (WebRTC)。
 // この部分も自分で書いていて、よそのプログラムは読みこまない。サーバーとの話し方は PeerJS に合わせてある。
-const NETV='bf9ff274',ROOM='gifu-onigokko-',SIG='wss://0.peerjs.com/peerjs?key=peerjs';
+const NETV='897c8fb7',ROOM='gifu-onigokko-',SIG='wss://0.peerjs.com/peerjs?key=peerjs';
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]};
 const rid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>(b%36).toString(36)).join('');
 class Ear{constructor(){this.h={}}on(t,f){(this.h[t]=this.h[t]||[]).push(f)}emit(t,...a){for(const f of this.h[t]||[])f(...a)}}
@@ -2905,7 +2905,10 @@ function camera(dt){if(fpOn()){fpCamera(dt);return}const m=G.me,n=S.nav;const po
  cam.shake*=Math.exp(-dt*4);const q=calm?0:cam.shake,sx=Math.sin(clock*47)*q*.12,sy=Math.sin(clock*61)*q*.10;
  const e=cam.eye=[bx-s*cp*D+sx,0,bz-c*cp*D];for(let k=0;k<12&&n.wd(e[0],e[2],f0)<gap-.05;k++){e[0]=mix(e[0],m.x,.2);e[2]=mix(e[2],m.z,.2)}
  // 高さ: 階段ではカメラの足もとの高さも見て、床と天井のあいだに入れる
- const st=n.stair(m.x,m.z),es=n.stair(e[0],e[2]);let ey=by+1.45+near*mix(.9,.55,ik)+sp*D+sy;const fl=st||es?Math.min(by,n.y(e[0],e[2],f0)):by;if(st&&es)ey=Math.max(ey,n.y(e[0],e[2],f0)+1.3);const kb=n.bld(e[0],e[2],f0),oh=f0?0:n.ov(m.x,m.z)||n.ov(e[0],e[2]),kc=kb>=0?IN.cellAt(kb,e[0],e[2],f0):null,top=es?FH*2-.45:f0*FH+Math.min(CH,kc?kc.top:CH)-.2;e[1]=clamp(ey,Math.max(fl,0)+.45,ins||kb>=0?top:oh?oh-.3:99);cam.tgt=[bx+s*2.2+sx,by+1.45+sy-(port?.25:.1),bz+c*2.2];lens(f0);
+ const st=n.stair(m.x,m.z),es=n.stair(e[0],e[2]);let ey=by+1.45+near*mix(.9,.55,ik)+sp*D+sy;const fl=st||es?Math.min(by,n.y(e[0],e[2],f0)):by;if(st&&es)ey=Math.max(ey,n.y(e[0],e[2],f0)+1.3);const kb=n.bld(e[0],e[2],f0),oh=f0?0:n.ov(m.x,m.z)||n.ov(e[0],e[2]),kc=kb>=0?IN.cellAt(kb,e[0],e[2],f0):null,top=es?FH*2-.45:f0*FH+Math.min(CH,kc?kc.top:CH)-.2;e[1]=clamp(ey,Math.max(fl,0)+.45,ins||kb>=0?top:oh?oh-.3:99);
+ // 戸ごしに写すときは、戸の上の壁にかくれないようにカメラを下げる
+ {const h=e[1]-by;let cp=h;const x=e[0]-m.x,z=e[2]-m.z,l=x*x+z*z;if(l>.04)for(const d of S.leaves)if(d.f==f0){const q=((d.x-m.x)*x+(d.z-m.z)*z)/l;if(q>.12&&q<1&&Math.hypot(m.x+x*q-d.x,m.z+z*q-d.z)<.75)cp=Math.min(cp,1.2+.6/q)}cam.dr=cam.cut||cam.dr==null?h-cp:mix(cam.dr,h-cp,Math.min(1,dt*9));e[1]-=cam.dr}
+ cam.tgt=[bx+s*2.2+sx,by+1.45+sy-(port?.25:.1),bz+c*2.2];lens(f0);
  const f=(port?70:60)+(calm?0:(m.dash?5:0)+G.gust*7);cam.fov=cam.cut?f:mix(cam.fov,f,Math.min(1,dt*7))}
 
 // ---------- 地図・矢印・数字 ----------
