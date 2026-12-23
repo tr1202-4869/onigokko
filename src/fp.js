@@ -28,7 +28,7 @@ function fpSees(o){const n=S.nav,m=G.me,f=m.f;if(o.f!=f)return false;const dx=o.
 // ---- 切りかえ
 function fpSet(v,quiet){if(G&&G.spec)return;save.fp=!!v;keep();for(const k of['tl','tr','bk',...(v?['l','r']:[])])key[k]=false;FP.tv=0;FP.bk=false;cam.cut=true;cam.pitch=v?0:.24;cam.shake=0;lastLook=clock;if(!v)fpUnlock();fpView();if(!quiet)say(v?'一人称視点':'いつもの視点',1.1)}
 function fpView(){const on=!!save.fp,w=mode=='walk';$('hud').classList.toggle('fp',on);$('hud').classList.toggle('walk',w);$('bview').setAttribute('aria-pressed',on);$('vtp').setAttribute('aria-pressed',!on);$('vfp').setAttribute('aria-pressed',on);
- put('keys',(w?'歩く ':'走る ')+(on?`WASD　見まわす ${FP.no?'ドラッグ':'マウス'}か ←→　`:'WASD・矢印　見まわす ドラッグ　')+(w?'急ぐ Space　':'ダッシュ Space　突風 E　')+(on&&!w?'うしろ Q　':'')+'視点 V　休けい P');put('bagain2',w?'はじめの場所にもどる':'はじめからやり直す')}
+ put('keys',(w?'歩く ':'走る ')+(on?`WASD　見まわす ${FP.no?'ドラッグ':'マウス'}か ←→　`:'WASD・矢印　見まわす ドラッグ　')+(w?'急ぐ Space　':'ダッシュ Space　突風 E　')+(on&&!w?'うしろ Q　':'')+'視点 V　地図 T　休けい P');put('bagain2',w?'はじめの場所にもどる':'はじめからやり直す')}
 $('vtp').addEventListener('click',()=>fpSet(false,true));$('vfp').addEventListener('click',()=>fpSet(true,true));
 $('bview').addEventListener('click',()=>{fpSet(!save.fp);$('bview').blur()});
 {const b=$('bback');b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}key.bk=true});for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>{key.bk=false});b.addEventListener('contextmenu',e=>e.preventDefault())}

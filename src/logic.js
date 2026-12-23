@@ -15,7 +15,7 @@ class Lift{
  // 戸が閉まっている階では、壁と同じに通れない
  gate(o){const p=this.near(o),E=this.E;if(!p||Math.abs(p[0]-E.X)>=.52)return;const at=Math.abs(this.y-o.f*FH)<.05;if(at&&this.door>.6)return;if(Math.abs(p[1]-E.Z)>E.hz)return;const s=o.lift==this||at&&p[0]<E.X&&Math.abs((o.y??0)-this.y)<1.2?-1:1;p[0]=E.X+s*.52;this.put(o,p)}
  step(dt,A,ev,who){const at=[],E=this.E;let door=false,call=null;this.me=false;for(const o of A){const p=this.near(o);if(!p){if(o.lift==this)o.lift=false;continue}const inn=this.inside(o,p);if(inn){at.push(o);if(o.me)this.me=true}
-   if(Math.abs((o.y??0)-this.y)<1&&Math.abs(p[0]-E.X)<.6&&Math.abs(p[1]-E.Z)<Math.min(1.1,E.hz))door=true;
+   if(inn&&this.to!=null){/* 階をえらんだあとは、戸ぎわの人を中へ寄せて戸を閉める */if(p[0]>E.X-.56){p[0]=Math.max(E.X-.56,p[0]-dt*1.6);this.put(o,p)}}else if(Math.abs((o.y??0)-this.y)<1&&Math.abs(p[0]-E.X)<.6&&Math.abs(p[1]-E.Z)<Math.min(1.1,E.hz))door=true;
    // 遊んでいる人が前に立てば、よんだことになる
    if((o.me||o.hu)&&!inn&&p[0]>E.X&&p[0]<E.X+1.9&&Math.abs(p[1]-E.Z)<1.3&&Math.abs(o.y-o.f*FH)<.3)call=o.f}
   if(this.to!=null&&this.to==this.f&&Math.abs(this.y-this.f*FH)<.01){this.to=null;this.hold=Math.max(this.hold,2)}
