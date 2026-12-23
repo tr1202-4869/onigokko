@@ -9,7 +9,7 @@ const MIS={r:20,from:8,rest:7,go:null,next:0,n:0,done:0,g:null};
 const MLIST=[['gate','tech'],['lib','din2'],['union','gym'],['mini','eng'],['din2','lib'],['agr','hq'],['tech','union'],['gym','gate']];
 let MPL=null;
 const MNAME={gate:'正門',tech:'技術棟',lib:'図書館',din2:'第二食堂',union:'大学会館',gym:'体育館',mini:'ミニストップ',eng:'工学部',agr:'応用生物科学部',hq:'本部棟'};
-function misPlaces(){if(MPL)return MPL;const n=S.nav;MPL={};const snap=(x,z)=>{let b=null,bd=1e9;for(let i=0;i<n.N;i++){if(n.F[i]||n.bld(n.X[i],n.Z[i])>=0||n.dist(n.X[i],n.Z[i],0)<1)continue;const d=Math.hypot(n.X[i]-x,n.Z[i]-z);if(d<bd){bd=d;b=[n.X[i],n.Z[i]]}}return b};
+function misPlaces(){if(MPL)return MPL;const n=S.nav;MPL={};const snap=(x,z)=>{let b=null,bd=1e9;for(let i=0;i<n.N;i++){if(n.F[i]||n.bld(n.X[i],n.Z[i],0)>=0||n.dist(n.X[i],n.Z[i],0)<1)continue;const d=Math.hypot(n.X[i]-x,n.Z[i]-z);if(d<bd){bd=d;b=[n.X[i],n.Z[i]]}}return b};
  MPL.gate=snap(-127,250);for(const G of IN.B)if(MNAME[G.b.k]){const L=G.doors.filter(d=>!d.f).map(d=>snap(d.p[0]+d.n[0]*4,d.p[1]+d.n[1]*4)).filter(p=>p&&n.path(...START,0,p[0],p[1],0));L.sort((a,b)=>Math.hypot(a[0]-START[0],a[1]-START[1])-Math.hypot(b[0]-START[0],b[1]-START[1]));if(L.length)MPL[G.b.k]=L[0]}
  if(WALK[1].at||(walkSpots(),WALK[1].at))MPL.tech=snap(WALK[1].at[0],WALK[1].at[1]);return MPL}
 const misOn=()=>!!G&&!G.vs&&G.mode=='run'&&save.mis!==false;

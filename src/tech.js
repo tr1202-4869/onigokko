@@ -32,19 +32,17 @@ function TECH(F){const f=F.f,c=F.c,d=F.d;
   d(1,-120.2,-158.35,{s:-1,tr:1})
  }else{
   // 玄関の茶色の両開き扉の奥は、少し広い教室ひとつ。まわりの部屋は作りもの
-  c([-127.6,-147.4,-115.2,-136.9],'class',0,'教室');
+  c([-127.6,-147.4,-114.6,-136.9],'class',0,'教室');
   c([-142.4,-147.4,-127.6,-136.9],'wood',0,'木工室');d(1,-127.6,-138.4,{s:-1,win:'half',tr:1});
-  c([-115.2,-147.4,XE,-136.9],'store',0,'準備室');d(1,-115.2,-138.3,{s:1,win:'half',tr:1});
-  c([-142.4,-136.9,-128.6,-126.4],'metal',0,'金工室');d(0,-136.9,-140.6,{s:1,dbl:1,win:'small'});
-  c([-128.6,-136.9,-118.6,-126.4],'lab',0,'電気実習室');d(1,-128.6,-128.2,{s:-1,win:'half',tr:1});d(1,-118.6,-129.4,{s:1,dbl:1,win:'small'});
-  c([-118.6,-136.9,-115.4,-126.4],'tx',1,'うら口');d(0,-136.9,-117,{s:1,dbl:1,win:'small'});
-  c([-115.4,-136.9,XE,-126.4],'store',0,'倉庫');d(1,-115.4,-133.5,{s:-1});
+  c([-142.4,-136.9,-128.6,-130.4],'metal',0,'金工室');d(0,-136.9,-140.6,{s:1,dbl:1,win:'small'});
+  c([-128.6,-136.9,-118.6,-130.4],'lab',0,'電気実習室');d(1,-128.6,-132,{s:-1,win:'half',tr:1});d(1,-118.6,-132.4,{s:1,dbl:1,win:'small'});
+  c([-118.6,-136.9,-114.6,-130.4],'tx',1,'うら口');d(0,-136.9,-117,{s:1,dbl:1,win:'small'});
   // 玄関ホール: 動画の床のタイル(1枚10cmとして)から測った大きさ。ホールは幅2.97、奥行き2.44、天井2.51
   c([-122.4,-157.6,-120.2,-147.4],'tent',1,'1階 玄関前のろうか');d(0,-147.4,-121.3,{s:-1,dbl:1,win:'small',lv:1,vw:.92,w:.9,lt:1});
-  c([-120.2,-153.9,-117.76,-150.73],'ttile',1,'1階 玄関ホール');c([-117.76,-153.9,ST2,-150.73],'tves',1,'1階 玄関');d(1,-117.76,-152.315,{s:1,glass:1,hall:1,w:.85,vw:.825});
+  c([-120.2,-153.9,-117.76,-150.73],'ttile',1,'1階 玄関ホール');c([-117.76,-153.9,-116,-150.73],'tves',1,'1階 玄関');d(1,-117.76,-152.315,{s:1,glass:1,hall:1,w:.85,vw:.825});
   c([-120.2,-149.3,-118,-147.9],'twcl',1,'お手洗いの前');c([-119.4,-150.73,ST2,-149.3],'twc',0,'お手洗い');d(0,-149.3,-118.7,{s:1,wc:1,w:.58,vw:.46});
   c([-120.2,-150.73,-119.4,-149.3],'x');c([-118,-149.3,ST2,-147.4],'x');c([-120.2,-147.9,-118,-147.4],'x');
-  c([-120.2,-157.6,ST2,-153.9],'tst0',1,'階段');F.x(0,-153.9,-119);F.x(0,-153.9,-116);
+  c([-120.2,-157.6,ST2,-153.9],'tst0',1,'階段');F.x(0,-153.9,-119);F.x(0,-153.9,-117);
   c([-122.4,-165.3,-120.2,-157.6],'tlnk4',1,'1階 ろうか');
   c([-122.4,-167.4,-90,-165.3],'tart1',1,'1階 美術のろうか');d(0,-165.3,-121.3,{s:1,dbl:1,steel:1,vw:.92,w:.9});
   c([-126.4,-167.4,-122.4,-157.6],'store',0,'倉庫');d(1,-122.4,-159.2,{s:1});d(0,-167.4,-124.4,{s:-1});
@@ -53,10 +51,10 @@ function TECH(F){const f=F.f,c=F.c,d=F.d;
   d(1,-120.2,-159.3,{s:-1,win:'half'})
  }}
 // 外に出る口。f=1 は外階段の踊り場へ
-const TDOOR=[[-122.4,-152.5,{w:1.15,vw:.95,glass:1,side:1,s:1}],[ST2,-152.3,{w:1.0,vw:.95,glass:1,s:-1}],[-142.4,-137.95,{w:.85,vw:.5,win:'small',s:1}],[-117,-126.4,{w:1.0,vw:.92,dbl:1,s:-1}],[-90,-166.35,{w:.85,vw:.5,win:'small',s:-1}],[-142.4,-138.12,{f:1,w:.8,vw:.5,win:'small',s:1,grey:1}],[-90,-166.02,{f:1,w:.68,vw:.5,win:'small',s:-1,grey:1}]];
+const TDOOR=[[-122.4,-152.5,{w:1.15,vw:.95,glass:1,side:1,s:1}],[-116,-152.3,{w:1.0,vw:.95,glass:1,s:-1}],[-114.6,-146.55,{w:.75,vw:.46,win:'small',s:-1}],[-142.4,-137.95,{w:.85,vw:.5,win:'small',s:1}],[-117,-130.4,{w:1.0,vw:.92,dbl:1,s:-1}],[-90,-166.35,{w:.85,vw:.5,win:'small',s:-1}],[-142.4,-138.12,{f:1,w:.8,vw:.5,win:'small',s:1,grey:1}],[-90,-166.02,{f:1,w:.68,vw:.5,win:'small',s:-1,grey:1}]];
 // 窓 [階,向き,位置,u0,u1,y0,y1,縦の仕切り,横の仕切り]
-const TWIN=[[1,1,-122.4,-157.1,-153.45,1,2.75,4],[1,1,-122.4,-152.75,-147.8,1,2.75,6],[1,1,-142.4,-137.42,-137.02,.12,2.1,1,2],[1,1,-90,-167.28,-166.68,.12,2.1,1,3],[1,1,XE,-138.75,-137.15,.95,2.55,2,2],
- [0,1,-122.4,-157.1,-154.7,1,2.4,3],[0,1,-122.4,-151.25,-148.3,.12,2.42,4,2],[0,1,XE,-138.75,-137.15,.95,2.55,2,2]];
+const TWIN=[[1,1,-122.4,-157.1,-153.45,1,2.75,4],[1,1,-122.4,-152.75,-147.8,1,2.75,6],[1,1,-142.4,-137.42,-137.02,.12,2.1,1,2],[1,1,-90,-167.28,-166.68,.12,2.1,1,3],[1,1,XE,-138.75,-137.15,.95,2.6,2,2,1.05],[1,1,ST2,-150.45,-149.5,1.35,2.4,2],[1,1,ST2,-148.75,-147.85,1.2,2.25,2],
+ [0,1,-122.4,-157.1,-154.7,1,2.4,3],[0,1,-122.4,-151.25,-148.3,.12,2.42,4,2],[0,1,ST2,-150.45,-149.5,.95,2.1,2],[0,1,ST2,-148.75,-147.85,.9,2.0,2]];
 const TEXT=[{r:[-145.4,-139.2,-142.4,-136.7],st:{x:-143.68,z:-139.2-SL,ax:1,d:1,w:1},q:[[-143.55,-149.2],[-143.1,-150.4],[-143.5,-132],[-143.4,-130],[-143.4,-128]]},{r:[-90,-167.6,-86.6,-164.9],st:{x:-88.3,z:-164.9,ax:1,d:-1}}];
 function techStairs(G){// 折り返し階段と、両はしの外階段
  G.hole=[[ST0,-157.6,ST2,-153.9]];
@@ -67,15 +65,16 @@ function techStairs(G){// 折り返し階段と、両はしの外階段
  const a=G.a,sg=(x,z,dx,dz,L,y0,y1,hw,fl)=>{const p=rotA(x,z,a);return{o:p,u:rotA(dx,dz,a),L,y0,y1,hw,fl}};
  const L=ST1-ST0;G.segs=[sg(ST0,-154.83,1,0,L,0,1.9,.93,99),sg((ST1+ST2)/2,-153.9,0,-1,3.7,1.9,1.9,(ST2-ST1)/2,1.85),sg(ST1,-156.68,-1,0,L,1.9,FH,.93,-1)]}
 function techWins(G){for(const s of G.shell)s.wins=[];const hitD=(s,f,a,b)=>G.doors.some(d=>d.f==f&&d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.u1>a-.15&&d.u0<b+.15);
- for(const s of G.shell)for(let f=0;f<2;f++){if(f&&s.R.fl<2||f*FH<s.y0-.6)continue;const add=(a,b,y0,y1,n,m=1)=>s.wins.push({f,u0:a,u1:b,y0:f*FH+y0,y1:f*FH+y1,n,m});
+ for(const s of G.shell)for(let f=0;f<2;f++){if(f&&(s.R.fl<2||s.y1)||f*FH<s.y0-.6)continue;const add=(a,b,y0,y1,n,m=1,t=0)=>s.wins.push({f,u0:a,u1:b,y0:f*FH+y0,y1:f*FH+y1,n,m,t});/* t: らんまの高さ */
+  if(Math.abs(s.c-XE)<.05&&s.ax&&f){for(const w of TWIN)if(w[0]&&w[2]==XE)add(...w.slice(3));add(-146.75,-139.55,.95,2.75,10,2,1.12);continue}
   for(const w of TWIN)if(w[0]==f&&w[1]==s.ax&&Math.abs(w[2]-s.c)<.05&&w[3]>s.u0-.01&&w[4]<s.u1+.01)add(...w.slice(3));
-  for(const c of G.cells[f]){if(c.o||c.t=='tst'||c.t=='x')continue;const q=c.r,e=s.ax?(s.s>0?q[2]:q[0]):(s.s>0?q[3]:q[1]);if(Math.abs(e-s.c)>.05)continue;let a=Math.max(s.u0,s.ax?q[1]:q[0])+.45,b=Math.min(s.u1,s.ax?q[3]:q[2])-.45;if(c.t=='t213'){a-=.3;b+=.3}if(b-a<.7||hitD(s,f,a,b))continue;const hi=c.t=='twc'||c.t=='store',L=b-a;if(hi&&L>4){a+=.8;b-=.8}add(a,b,hi?1.75:.95,hi?2.55:2.8,Math.max(1,Math.round((b-a)/1.0)),c.t=='t217'||c.t=='t213'?2:1)}}}
+  for(const c of G.cells[f]){if(c.o||c.t=='tst'||c.t=='x')continue;const q=c.r,e=s.ax?(s.s>0?q[2]:q[0]):(s.s>0?q[3]:q[1]);if(Math.abs(e-s.c)>.05)continue;if(c.t=='class'&&s.ax){add(-145.75,-137.5,.95,2.62,10,2,1.0);continue}let a=Math.max(s.u0,s.ax?q[1]:q[0])+.45,b=Math.min(s.u1,s.ax?q[3]:q[2])-.45;if(c.t=='t213'){a-=.3;b+=.3}if(b-a<.7||hitD(s,f,a,b))continue;const hi=c.t=='twc'||c.t=='store',L=b-a;if(hi&&L>4){a+=.8;b-=.8}add(a,b,hi?1.75:.95,hi?2.55:2.8,Math.max(1,Math.round((b-a)/1.0)),c.t=='t217'||c.t=='t213'?2:1)}}}
 // 外がわの壁: 窓と戸の穴をあけて張る
-function techShell(G,q3){for(const s of G.shell){const col=lin(s.R.c),h=s.R.h,H=[];for(const w of s.wins)H.push([w.u0,w.u1,w.y0,w.y1,1]);for(const d of G.doors)if(d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.s==s.s&&d.u>s.u0&&d.u<s.u1&&s.y0<.1+d.f*FH)H.push([d.u-d.vis,d.u+d.vis,d.f*FH,d.f*FH+(d.o.glass?d.f?2.75:2.45:2.1),0]);
+function techShell(G,q3){for(const s of G.shell){const col=lin(s.R.c),h=s.y1||s.R.h,H=[];for(const w of s.wins)H.push([w.u0,w.u1,w.y0,w.y1,1]);for(const d of G.doors)if(d.ax==s.ax&&Math.abs(d.c-s.c)<.1&&d.s==s.s&&d.u>s.u0&&d.u<s.u1&&s.y0<.1+d.f*FH)H.push([d.u-d.vis,d.u+d.vis,d.f*FH,d.f*FH+(d.o.glass?d.f?2.75:2.45:2.1),0]);
   const U=[s.u0,s.u1];for(const q of H)U.push(q[0],q[1]);U.sort((a,b)=>a-b);
   for(let i=0;i+1<U.length;i++){const a=U[i],b=U[i+1];if(b-a<.005)continue;const m=(a+b)/2,V=H.filter(q=>m>q[0]&&m<q[1]).sort((p,q)=>p[2]-q[2]);let y=s.y0;for(const q of V){if(q[2]>y)q3(s,a,b,y,q[2],a,b,col,11);y=Math.max(y,q[3])}if(h>y)q3(s,a,b,y,h,a,b,col,11)}
   for(const w of s.wins)q3(s,w.u0,w.u1,w.y0,w.y1,0,1,[.5,.5,.5],10);
-  q3(s,s.u0-.05,s.u1+.05,h,h+.6,0,1,col.map(c=>c*.8),5);if(h>5)q3(s,s.u0-.02,s.u1+.02,FH-.3,FH-.05,0,1,col.map(c=>c*.86),5,.05)}}
+  if(s.y1)continue;q3(s,s.u0-.05,s.u1+.05,h,h+.6,0,1,col.map(c=>c*.8),5);if(h>5)q3(s,s.u0-.02,s.u1+.02,FH-.3,FH-.05,0,1,col.map(c=>c*.86),5,.05)}}
 // 壁と戸
 function techWalls(G,f,e,A,B,I,cube,box){const y=f*FH,T=.1,ax=e.ax,c=e.c,R=(u0,u1,t)=>ax?[c-t,u0,c+t,u1]:[u0,c-t,u1,c+t],k=(u0,u1,t,y0,y1,col,m)=>cube(I,f,...R(u0,u1,t),y+y0,y+y1,col,m);
  const D=e.dm.slice().sort((a,b)=>a.u-b.u);let u=e.lo,v=e.lo;const gl=D.find(d=>d.o.hall);if(gl)gl.o.hall=[e.lo,e.hi];const W=(p,q)=>{if(q-p>.03&&!gl)k(p,q,T,0,CH,TC.cream,22)},K=(p,q)=>{if(q-p<.05)return;box(G.wall,f,...R(p-(p>e.lo+.01?0:.05),q+(q<e.hi-.01?0:.05),.1));G.lines[f].push([ax?[c,p]:[p,c],ax?[c,q]:[q,c]].map(p=>rotA(...p,G.a)))};
@@ -233,7 +232,7 @@ function techFurn(c,G,f,r,L,cube,box){const y=f*FH,q=c.r,k=(x0,z0,x1,z1,y0,y1,co
   for(let j=0;j<6;j++){const e0=.05,e1=.62-j*.05,y0=.22+j*.17;B(U(.36),U(.02),y0,y0+.008,e0,e1,SHL);B(U(.36),U(.02),y0+.055,y0+.062,e1-.006,e1,SHL);B(U(.365),U(.355),y0,y0+.06,e0,e1,SHL);B(U(.025),U(.015),y0,y0+.06,e0,e1,SHL);for(let i=0;i<4;i++)B(U(.34),U(.04),y0+.01,y0+.03+((i*3+j)%3)*.02,e0+.03+i*(e1-e0-.05)/4,e0+.01+(i+.9)*(e1-e0-.05)/4,LC(['#ecebe4','#dfe3e2','#e6dcc2','#c7d5dc','#e9e6dc','#dcb9a8','#ecebe4'][(i*2+j)%7]))}B(U(.37),U(.01),.03,.16,.05,.63,SHL);for(const v of[.36,.02])for(const e of[.05,.62])B(U(v)-.008,U(v)+.008,0,e>.1?.42:1.28,e-.008,e+.008,SHL);
   sol(-120.0,-151.2,-117.76,-150.73);sol(-119.7,-153.9,-117.76,-153.55)}
  else if(t=='tves'){// 二重の戸のあいだ。奥は暗い
-  G.lamps.push({f,ax:1,c:-116,u0:500,p:1,n:1,hw:.2,lo:-153.9,hi:-150.73,y:y+2.4,x0:-117.76,x1:ST2});k(-117.5,-153.05,-116.7,-151.55,.0,.016,TC.dark);k(-117.46,-153.01,-116.74,-151.59,.016,.024,TC.mat,13);k(-115.9,-152.98,-115.0,-151.63,LOW-.09,LOW-.01,TC.white)}
+  G.lamps.push({f,ax:1,c:-116,u0:500,p:1,n:1,hw:.2,lo:-153.9,hi:-150.73,y:y+2.4,x0:-117.76,x1:-116});k(-117.5,-153.05,-116.7,-151.55,.0,.016,TC.dark);k(-117.46,-153.01,-116.74,-151.59,.016,.024,TC.mat,13);k(-117.35,-152.98,-116.45,-151.63,LOW-.09,LOW-.01,TC.white)}
  else if(t=='twcl'){// お手洗いの前のくぼみ。左が男子、右が女子の入口。女子の側は絵だけ
   const E=on(1,-118.1,-1),S=on(0,q[3]-.1,-1),H=f?CH:LOW,cz=(q[1]+q[3])/2;
   for(const[d,cl]of[[-.33,[.06,.12,.45]],[.33,[.6,.05,.05]]]){E(cz+d-.09,cz+d+.09,1.42,1.62,0,.012,LC('#bfe0d2'));E(cz+d-.022,cz+d+.022,1.46,1.55,.012,.016,cl);E(cz+d-.016,cz+d+.016,1.56,1.59,.012,.016,cl);sw(E,cz+d,1.12)}
@@ -247,7 +246,7 @@ function techFurn(c,G,f,r,L,cube,box){const y=f*FH,q=c.r,k=(x0,z0,x1,z1,y0,y1,co
  else if(t=='tlnk0'||t=='tlnk4'){if(t=='tlnk4'){lampRow(1,-121.3,-162.6,-3.6,1,1.2,-165.3,-157.6,3.2,1);const W=on(1,-122.3,1),E=on(1,-120.3,-1);W(-162.6,-161.6,0,1.7,.0,.36,LC('#8b4538'));for(let j=0;j<4;j++)W(-162.55,-161.65,.12+j*.4,.42+j*.4,.36,.365,LC('#d8c7a4'));sol(-122.4,-162.65,-121.9,-161.55);
    for(const[u,w,h,d]of[[-164.6,.55,.45,.4],[-164.0,.5,.35,.38],[-164.5,.42,.8,.34]])W(u-w/2,u+w/2,h-.4>0?h-.4:0,h,.02,d,LC('#b0855a'));sol(-122.4,-164.95,-121.85,-163.7);ext(E,-161);E(-163.8,-162.6,1.1,1.9,0,.04,TC.wood);for(let i=0;i<3;i++)art((a,b,c2,d,e,g,h,m)=>E(a,b,c2,d,.04,.05,h,m),-163.7+i*.36,-163.4+i*.36,1.25,1.7,6)}else{lampRow(1,-121.3,-141.5,-4,2,1.2,-147.4,-139,3.2,1)}}
  else if(t=='tart1'){lampRow(0,-166.35,-119,5.3,6,1.15,-122.4,-90);pipes(0,-122.3,-90.1,-166.3,5,.13);tray(0,-122.3,-90.1,-167.0);const N=on(0,-167.3,1),S=on(0,-165.4,-1);ext(N,-112.6);ext(S,-99.2);alarm(N,-103);for(let i=0;i<8;i++)art(S,-118.4+i*.8,-117.8+i*.8,.95,1.75,(i*3)%4==1?3:(i%2?0:2));for(let i=0;i<4;i++)art(N,-98.9+i*.6,-98.45+i*.6,1.05,1.65,5)}
- else if(t=='tx'){{lampRow(1,-117,-133.7,3,1,1.6,-136.9,-126.4,3.2,1)}const W=on(1,q[0]+.1,1);W(-134.8,-133.2,1,1.9,0,.05,TC.wood);W(-134.72,-133.28,1.06,1.84,.05,.06,LC('#8fae8c'),13)}
+ else if(t=='tx'){{lampRow(1,-117,-133.7,3,1,1.6,-136.9,-130.4,3.2,1)}const W=on(1,q[0]+.1,1);W(-134.8,-133.2,1,1.9,0,.05,TC.wood);W(-134.72,-133.28,1.06,1.84,.05,.06,LC('#8fae8c'),13)}
  else if(t=='twc'){// 細長い部屋: 奥に洗面台と個室
   const m=(q[1]+q[3])/2,H=f?CH:LOW;k(q[2]-1.3,q[1]+.1,q[2]-1.26,q[3]-.1,.1,2,LC('#cfe0d8'));k(q[2]-1.24,m-.3,q[2]-1.22,m+.3,.12,1.95,LC('#b8d2c8'));sol(q[2]-1.4,q[1],q[2],q[3]);k(-117.7,q[1]+.1,-116.4,q[1]+.42,.74,.82,TC.white);k(-117.7,q[1]+.1,-116.4,q[1]+.12,1.2,1.9,TC.alu,11);k(-118.6,m-.08,-116.6,m+.08,H-.05,H-.01,[1,1,.8],19)}
  else if(t=='twc0'){const w=q[2]-q[0],e=w>5?1.2:0;k(q[0]+1.3+e,q[1]+.1,q[2]-.1,q[1]+.12,0,2,LC('#b8d2c8'));const n=Math.floor((w-1.6)/1.1);for(let i=0;i<=n;i++)k(q[2]-.12-i*1.1,q[3]-1.15,q[2]-.08-i*1.1,q[3]-.1,.1,2,LC('#cfe0d8'));k(q[2]-.12-n*1.1,q[3]-1.17,q[2]-.1,q[3]-1.13,.1,2,LC('#cfe0d8'));sol(q[2]-.1-n*1.1,q[3]-1.2,q[2],q[3]);k(q[0]+1.5+e,q[1]+.12,q[0]+2.9+e,q[1]+.5,.72,.82,TC.white);k(q[0]+1.5+e,q[1]+.12,q[0]+2.9+e,q[1]+.14,1.2,1.9,TC.alu,11);sol(q[0]+1.45+e,q[1],q[0]+2.95+e,q[1]+.3);k(q[0]+1,q[1]+1,q[2]-1,q[3]-1.2,CH-.05,CH-.01,[.75,1,.85],19)}
@@ -291,7 +290,7 @@ function techFurn(c,G,f,r,L,cube,box){const y=f*FH,q=c.r,k=(x0,z0,x1,z1,y0,y1,co
 }
 // 窓わく、外階段、ひさし
 function techExtra(G,I,cube,box){const W=(s,u0,u1,y0,y1,t,col,m=11)=>{const q=s.ax?[s.c-t,u0,s.c+t,u1]:[u0,s.c-t,u1,s.c+t];cube(I,y0>FH-.3?1:0,...q,y0,y1,col,m)};
- for(const s of G.shell)for(const w of s.wins){const n=w.n,L=(w.u1-w.u0)/n;W(s,w.u0-.04,w.u1+.04,w.y0-.05,w.y0+.03,.09,TC.alu);W(s,w.u0-.04,w.u1+.04,w.y1-.03,w.y1+.04,.07,TC.alu);for(let i=0;i<=n;i++){const e=i%n?.028:.035;W(s,w.u0+i*L-e,w.u0+i*L+e,w.y0,w.y1,.055,TC.alu)}for(let j=1;j<w.m;j++){const y=mix(w.y0,w.y1,j/w.m);W(s,w.u0,w.u1,y-.025,y+.025,.05,TC.alu)}}
+ for(const s of G.shell)for(const w of s.wins){const n=w.n,L=(w.u1-w.u0)/n;W(s,w.u0-.04,w.u1+.04,w.y0-.05,w.y0+.03,.09,TC.alu);W(s,w.u0-.04,w.u1+.04,w.y1-.03,w.y1+.04,.07,TC.alu);for(let i=0;i<=n;i++){const e=i%n?.028:.035;W(s,w.u0+i*L-e,w.u0+i*L+e,w.y0,w.y1,.055,TC.alu)}for(let j=1;j<w.m;j++){const y=w.t?w.y0+w.t:mix(w.y0,w.y1,j/w.m);W(s,w.u0,w.u1,y-.025,y+.025,.05,TC.alu)}}
  // 2階の戸のまわりの壁の内ばり、外階段
  const c=(x0,z0,x1,z1,y0,y1,col,m=15)=>cube(I,1,x0,z0,x1,z1,y0,y1,col,m),gr=LC('#8f9694'),dk=LC('#6b7371');
  for(const e of TEXT){const r=e.r,s=e.st,west=r[0]<-140,hw=(s.w||SW)+.05,x0=s.x-hw,x1=s.x+hw,g=-s.d,zt=g>0?r[3]:r[1],zb=g>0?r[1]:r[3];c(r[0],r[1],r[2],r[3],FH-.16,FH,gr); // g: 下りる向き(1=南,-1=北)
@@ -304,5 +303,4 @@ function techExtra(G,I,cube,box){const W=(s,u0,u1,y0,y1,t,col,m=11)=>{const q=s.
   const n=20,Z=q=>zt+g*q;for(let i=0;i<n;i++){const a=Z(i*SL/n),b=Z((i+1)*SL/n+.03),h=FH-(i+.5)*FH/n;c(x0,Math.min(a,b),x1,Math.max(a,b),h-.05,h,gr)}
   const sl=(x,w,y0,h,col,pl)=>{const p=rotA(x,Z(SL/2),G.a);I.push(p[0],y0,p[1],-G.a-Math.PI/2,SL,h,w,(pl?0:15)+32,...col,-g*FH)};for(const x of[x0,x1]){if(!west){sl(x,.16,FH/2-.42,1.52,cc,1);continue}sl(x,.06,FH/2-.3,.32,dk);sl(x,.05,FH/2+1.0,.06,dk);sl(x,.04,FH/2+.5,.04,dk);for(let i=0;i<=10;i++){const z=Z(i*SL/10),h=FH*(1-i/10);c(x-.02,z-.02,x+.02,z+.02,h,h+1.03,dk)}}}
  // 西の玄関のひさし: 曲がった鉄のささえ
- c(-124.6,-157.3,-122.4,-147.6,2.95,3.1,LC('#d8d2c4'));for(const z of[-157.1,-153.95,-151.05,-147.8])for(let i=0;i<6;i++){const a=i/6*1.57,b=(i+1)/6*1.57,x=-122.45-2*(1-Math.cos(a)),x2=-122.45-2*(1-Math.cos(b)),h=1.2+1.75*Math.sin(a),h2=1.2+1.75*Math.sin(b);c(Math.min(x,x2)-.03,z-.03,Math.max(x,x2)+.03,z+.03,h,Math.max(h2,h+.08),dk)}
- c(ST2,-153.9,ST2+2,-150.7,2.6,2.75,LC('#d8d2c4'))}
+ c(-124.6,-157.3,-122.4,-147.6,2.95,3.1,LC('#d8d2c4'));for(const z of[-157.1,-153.95,-151.05,-147.8])for(let i=0;i<6;i++){const a=i/6*1.57,b=(i+1)/6*1.57,x=-122.45-2*(1-Math.cos(a)),x2=-122.45-2*(1-Math.cos(b)),h=1.2+1.75*Math.sin(a),h2=1.2+1.75*Math.sin(b);c(Math.min(x,x2)-.03,z-.03,Math.max(x,x2)+.03,z+.03,h,Math.max(h2,h+.08),dk)}}

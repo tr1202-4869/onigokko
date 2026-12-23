@@ -2,7 +2,7 @@
 // ほかの機能から使うもの (f: 0=1階と外, 1=2階)
 //  nav.dist(x,z,f) いちばん近い壁や物までの距離(m)  nav.wd(x,z,f) 壁だけの距離  nav.y(x,z,f) 床の高さ
 //  nav.clear(ax,az,bx,bz,r,f) まっすぐ通れるか  nav.path(ax,az,af,bx,bz,bf) 道の点 [[x,z,f],...]
-//  nav.settle(o) 階段にいるときの階と高さ(o.f,o.y)を決める  nav.bld(x,z) 建物の番号(外は-1)
+//  nav.settle(o) 階段にいるときの階と高さ(o.f,o.y)を決める  nav.bld(x,z,f) 建物の番号(外は-1。f=0 なら2階の張り出しの下は外)  nav.ov(x,z) 張り出しの下なら天井の高さ
 const START=[-16.5,77];
 const YARD=[[-193.3,-337],[-45,-337],[-24,-308],[-12,-291],[93.5,-288],[94,-166],[98,-141],[114,-131],[190,-129],[270,-127],[285,-103],[299,-42],[307,20],[313,120],[313,244],[262,246],[196,247],[104,251],[86,276],[30,279],[-40,298],[-96,293],[-117,285],[-137,276.5],[-146,270.5],[-153,259.2],[-159.4,249.8],[-164.4,239.8],[-169.4,230.8],[-174.8,221.8],[-179.3,211.8],[-183.8,199.8],[-186.8,189.8],[-189.8,179.8],[-191.3,170],[-192.3,155],[-193.3,130]];
 const GX0=-204,GZ0=-350,GS=.5,GW=1048,GH=1312,NS=2,NW=262,NH=328;
@@ -15,9 +15,9 @@ function polySD(arr,P,R,neg,g=GR0){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[x
  const E=P.map((a,i)=>{const b=P[(i+1)%P.length],dx=b[0]-a[0],dz=b[1]-a[1];return[a[0],a[1],dx,dz,1/(dx*dx+dz*dz||1)]});
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=g.x+i*g.s,z=g.z+j*g.s;let m=1e9;for(const e of E){const px=x-e[0],pz=z-e[1];let t=(px*e[2]+pz*e[3])*e[4];t=t<0?0:t>1?1:t;const qx=px-e[2]*t,qz=pz-e[3]*t,d=qx*qx+qz*qz;if(d<m)m=d}m=Math.sqrt(m);if(inPoly(x,z,P)!=!!neg)m=-m;const k=j*g.w+i;if(m<arr[k])arr[k]=m}}
 function makeNav(maps,trees,carL){
- const w0=new Float32Array(GW*GH).fill(5),w1=new Float32Array(GW*GH).fill(5),B=new Uint8Array(GW*GH),U=new Uint8Array(GW*GH);
+ const w0=new Float32Array(GW*GH).fill(5),w1=new Float32Array(GW*GH).fill(5),B=new Uint8Array(GW*GH),U=new Uint8Array(GW*GH),V=new Float32Array(GW*GH);
  for(const b of D.b)polySD(w0,b[4],5);const E=site(),gy=siteY();for(const P of E.hi)polySD(w0,P,4);
- IN.B.forEach((G,bi)=>{G.R.forEach((R,ri)=>{const P=G.poly[ri],xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);for(let j=Math.max(0,Math.floor((Math.min(...zs)-GZ0)/GS));j<=Math.min(GH-1,(Math.max(...zs)-GZ0)/GS);j++)for(let i=Math.max(0,Math.floor((Math.min(...xs)-GX0)/GS));i<=Math.min(GW-1,(Math.max(...xs)-GX0)/GS);i++)if(inPoly(GX0+i*GS,GZ0+j*GS,P)){B[j*GW+i]=bi+1;if(R.fl>1)U[j*GW+i]=1}});
+ IN.B.forEach((G,bi)=>{G.R.forEach((R,ri)=>{const P=G.poly[ri],xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);for(let j=Math.max(0,Math.floor((Math.min(...zs)-GZ0)/GS));j<=Math.min(GH-1,(Math.max(...zs)-GZ0)/GS);j++)for(let i=Math.max(0,Math.floor((Math.min(...xs)-GX0)/GS));i<=Math.min(GW-1,(Math.max(...xs)-GX0)/GS);i++)if(inPoly(GX0+i*GS,GZ0+j*GS,P)){if(R.y0&&!B[j*GW+i])V[j*GW+i]=R.y0;if(!R.y0)V[j*GW+i]=0;B[j*GW+i]=bi+1;if(R.fl>1)U[j*GW+i]=1}});
   // 外階段の上は、建物の外でも2階として歩ける
   for(const e of G.ext||[])for(const q of[e.r,e.s]){const P=[[q[0],q[1]],[q[2],q[1]],[q[2],q[3]],[q[0],q[3]]].map(p=>rotA(p[0],p[1],G.a)),xs=P.map(p=>p[0]),zs=P.map(p=>p[1]);for(let j=Math.floor((Math.min(...zs)-GZ0)/GS);j<=(Math.max(...zs)-GZ0)/GS+1;j++)for(let i=Math.floor((Math.min(...xs)-GX0)/GS);i<=(Math.max(...xs)-GX0)/GS+1;i++)if(inPoly(GX0+i*GS,GZ0+j*GS,P))U[j*GW+i]=1}
   if(!G.man)for(const[f,P]of G.wall)polySD(f?w1:w0,P,4)});
@@ -45,7 +45,7 @@ function makeNav(maps,trees,carL){
   for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!U[Math.round((z+j*s-GZ0)/GS)*GW+Math.round((x+i*s-GX0)/GS)])for(const a of[w1.p,s1.p])a[j*w+i]=-clamp(Math.abs(a[j*w+i]),.2,1)}
  const smp=(a,x,z)=>{if(PG){const u=(x-PG.x)*4,v=(z-PG.z)*4;if(u>0&&v>0&&u<PG.w-1.01&&v<PG.h-1.01){const p=a.p,W=PG.w,i=u|0,j=v|0,f=u-i,g=v-j,k=j*W+i;return(p[k]*(1-f)+p[k+1]*f)*(1-g)+(p[k+W]*(1-f)+p[k+W+1]*f)*g}}let u=(x-GX0)/GS,v=(z-GZ0)/GS;u=u<0?0:u>GW-1.001?GW-1.001:u;v=v<0?0:v>GH-1.001?GH-1.001:v;const i=u|0,j=v|0,f=u-i,g=v-j,k=j*GW+i;return(a[k]*(1-f)+a[k+1]*f)*(1-g)+(a[k+GW]*(1-f)+a[k+GW+1]*f)*g};
  const dist=(x,z,f=0)=>smp(f?s1:s0,x,z),wd=(x,z,f=0)=>smp(f?w1:w0,x,z);
- const bld=(x,z)=>{const i=Math.round((x-GX0)/GS),j=Math.round((z-GZ0)/GS);return i<0||j<0||i>=GW||j>=GH?-1:B[j*GW+i]-1};
+ const bld=(x,z,f)=>{const i=Math.round((x-GX0)/GS),j=Math.round((z-GZ0)/GS);return i<0||j<0||i>=GW||j>=GH||f===0&&V[j*GW+i]?-1:B[j*GW+i]-1},ov=(x,z)=>V[Math.round((z-GZ0)/GS)*GW+Math.round((x-GX0)/GS)]||0;
  // 階段: その上にいれば [番号, 進み(m), よこの位置]。まっすぐな階段は1本、折り返し階段は3本(下、おどり場、上)に分けてある
  const stm=new Uint8Array(NW*NH);STAIRS.forEach((s,i)=>{for(let q=-1;q<=s.L+1;q+=.5)for(let v=-1.5;v<=1.5;v+=.5){const x=s.o[0]+s.u[0]*q-s.u[1]*v,z=s.o[1]+s.u[1]*q+s.u[0]*v,a=(x-GX0)/NS|0,b=(z-GZ0)/NS|0;stm[b*NW+a]|=1}});
  const stair=(x,z)=>{const a=(x-GX0)/NS|0,b=(z-GZ0)/NS|0;if(a<0||b<0||a>=NW||b>=NH||!stm[b*NW+a])return null;for(let i=0;i<STAIRS.length;i++){const s=STAIRS[i],dx=x-s.o[0],dz=z-s.o[1],q=dx*s.u[0]+dz*s.u[1];if(q<0||q>s.L)continue;const v=dz*s.u[0]-dx*s.u[1];if(v>-s.hw-.12&&v<s.hw+.12)return[i,q,v]}return null};
@@ -55,9 +55,9 @@ function makeNav(maps,trees,carL){
  const clear=(ax,az,bx,bz,r=.5,f=0)=>{const a=f?s1:s0,L=Math.hypot(bx-ax,bz-az);if(L<.01)return true;const ux=(bx-ax)/L,uz=(bz-az)/L;let t=0;while(t<L){const d=smp(a,ax+ux*t,az+uz*t)-r;if(d<0)return false;t+=Math.max(d,.25)}return smp(a,bx,bz)>=r};
  // --- 道さがしの点: 外は2mのます目、中は建物の向きにそろえた2mのます目 + ドア + 階段
  const X=[],Z=[],F=[],T=[],own=new Int32Array(NW*NH).fill(-1);const add=(x,z,f,t)=>{X.push(x);Z.push(z);F.push(f);T.push(t);return X.length-1};
- for(let j=1;j<NH-1;j++)for(let i=1;i<NW-1;i++){const x=GX0+(i+.5)*NS,z=GZ0+(j+.5)*NS;if(bld(x,z)<0&&dist(x,z)>.72)own[j*NW+i]=add(x,z,0,0)}
+ for(let j=1;j<NH-1;j++)for(let i=1;i<NW-1;i++){const x=GX0+(i+.5)*NS,z=GZ0+(j+.5)*NS;if(bld(x,z,0)<0&&dist(x,z)>.72)own[j*NW+i]=add(x,z,0,0)}
  const nOut=X.length,lnk=[];
- IN.B.forEach((G,bi)=>{for(let f=0;f<G.nf;f++){for(const R of G.R){if(f&&R.fl<2)continue;const q=R.r,nx=Math.max(1,Math.round((q[2]-q[0])/2)),nz=Math.max(1,Math.round((q[3]-q[1])/2));for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){let b=.56,bx=0,bz=0;for(let a=0;a<6;a++)for(let c=0;c<6;c++){const p=rotA(q[0]+(q[2]-q[0])*(i+(a+.5)/6)/nx,q[1]+(q[3]-q[1])*(j+(c+.5)/6)/nz,G.a),d=Math.min(dist(p[0],p[1],f),1.4)-.04*Math.hypot(a-2.5,c-2.5);if(d>b){b=d;bx=p[0];bz=p[1]}}if(b>.56&&!stair(bx,bz))add(bx,bz,f,1)}}}
+ IN.B.forEach((G,bi)=>{for(let f=0;f<G.nf;f++){for(const R of G.R){if(f&&R.fl<2||!f&&R.y0)continue;const q=R.r,nx=Math.max(1,Math.round((q[2]-q[0])/2)),nz=Math.max(1,Math.round((q[3]-q[1])/2));for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){let b=.56,bx=0,bz=0;for(let a=0;a<6;a++)for(let c=0;c<6;c++){const p=rotA(q[0]+(q[2]-q[0])*(i+(a+.5)/6)/nx,q[1]+(q[3]-q[1])*(j+(c+.5)/6)/nz,G.a),d=Math.min(dist(p[0],p[1],f),1.4)-.04*Math.hypot(a-2.5,c-2.5);if(d>b){b=d;bx=p[0];bz=p[1]}}if(b>.56&&!stair(bx,bz))add(bx,bz,f,1)}}}
   for(const d of G.idoor)for(const s of[0,1.15,-1.15]){const x=d.p[0]+d.n[0]*s,z=d.p[1]+d.n[1]*s;if(dist(x,z,d.f)>.5)add(x,z,d.f,2)}
   for(const d of G.doors)for(const s of[0,1.2,-1.2,2.5,4]){const x=d.p[0]+d.n[0]*s,z=d.p[1]+d.n[1]*s,f=d.f||0;if(dist(x,z,f)>.5)add(x,z,f,2)}
   for(const e of G.ext||[]){const p=rotA((e.r[0]+e.r[2])/2,(e.r[1]+e.r[3])/2,G.a);if(dist(...p,1)>.5)add(...p,1,2);for(const o of e.q||[]){const p=rotA(...o,G.a);if(dist(...p)>.46)add(...p,0,2)}}
@@ -86,4 +86,4 @@ function makeNav(maps,trees,carL){
   for(let v=0;v<=top;v++)for(let e=head[v];e>=0;){const c=who[e];e=nxt[e];if(A[c]!=v)continue;for(let q=at[c];q<at[c+1];q++){const n=to[q],k=v+wi[q];if(k<A[n]){A[n]=k;put(n,k)}}}};
  const flee=on=>{D0.fill(99999);pour(put=>{for(const o of on){const c=near(o.x,o.z,o.f);if(c>=0){D0[c]=0;put(c,0)}}},D0);for(let c=0;c<N;c++){F0[c]=D0[c]/2.5;D0[c]=Math.max(0,440-Math.round(Math.min(D0[c],350)*1.25))}pour(put=>{for(let c=0;c<N;c++)put(c,D0[c])},D0);for(let c=0;c<N;c++)F1[c]=D0[c]};
  const push2=(o,r)=>{const f=o.f||0;for(let i=0;i<3;i++){const d=dist(o.x,o.z,f);if(d>=r)return i>0;const e=.25;let ax=dist(o.x+e,o.z,f)-dist(o.x-e,o.z,f),az=dist(o.x,o.z+e,f)-dist(o.x,o.z-e,f);const l=Math.hypot(ax,az);if(l<1e-4){const c=near(o.x,o.z,f);o.x=gx[c];o.z=gz[c];return true}o.x+=ax/l*(r-d);o.z+=az/l*(r-d)}return true};
- return{dist,wd,near,clear,path,flee,F0,F1,push:push2,N,X:gx,Z:gz,F:gf,T:gt,at,to,wt,y,bld,settle,stair,lost,w0,w1}}
+ return{dist,wd,near,clear,path,flee,F0,F1,push:push2,N,X:gx,Z:gz,F:gf,T:gt,at,to,wt,y,bld,ov,settle,stair,lost,w0,w1}}

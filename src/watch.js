@@ -13,7 +13,7 @@ function vsDirect(t){const g=G,L=g.P.filter(p=>!p.gone),dt=Math.min(.1,Math.max(
  if(state=='over'&&win)want=L.find(p=>p.pid===win[0])||o0;else if(pk)want=pk;
  else if(o0.gone||t>VCM.hold){let b=null,bs=1e9;for(const p of L){const s=foe(p)[1]+(p.kind=='oni'?0:7)+(p==o0?Math.max(0,t-VCM.t-12)*1.5-4:0);if(s<bs){bs=s;b=p}}if(b&&b!=o0){want=b;VCM.hold=t+5}}
  const cut=want!=o0;if(cut){g.me=want;VCM.t=t;cam.cut=true}
- const ins=inB(want.x,want.z)&&state!='over';if(lookP)VCM.drag=t;if(!ins||t-VCM.drag<3)lastLook=clock; // 外では、ふつうの自動の向き直りは使わない。建物の中では、遊ぶ人と同じカメラにまかせる
+ const ins=inB(want.x,want.z,want.f)&&state!='over';if(lookP)VCM.drag=t;if(!ins||t-VCM.drag<3)lastLook=clock; // 外では、ふつうの自動の向き直りは使わない。建物の中では、遊ぶ人と同じカメラにまかせる
  if(!cut&&(ins||!(t-VCM.drag>3)))return;const[f,d]=foe(want),v=Math.hypot(want.vx,want.vz);let y=null;
  if(state=='over')y=want.yaw+Math.PI-.4;else if(f&&d<45&&!ins)y=Math.atan2(f.x-want.x,f.z-want.z)+(want.kind=='oni'?.12:.45);else if(v>1.5||cut)y=want.yaw;
  if(y!=null)cam.yaw+=angd(y,cam.yaw)*(cut?1:Math.min(1,dt*1.5));cam.pitch+=((state=='over'?.16:.4)-cam.pitch)*(cut?1:Math.min(1,dt))}

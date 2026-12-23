@@ -37,7 +37,7 @@ function makePeople(gl,low){const o={list:[],m:[],ok:k=>!!(o.m[k-1]&&o.m[k-1].t)
  return o}
 // 1人ぶん並べる。r は game.js の drawActor が作る値。写真の人でなければ false を返し、いつもの形で描いてもらう
 function phActor(a,r){const k=a.skin|0;if(!k||!S.ph.ok(k))return false;let hid=false;if(fpOn()){if(a.me)hid=true;else if(Math.hypot(a.x-G.me.x,a.z-G.me.z)<.6&&Math.abs(a.y-G.me.y)<1.5)return true}
- S.ph.list.push({k,hid,id:a.id||0,x:r[0],y:r[1],z:r[2],yaw:r[3],ph:r[4],r:r[5],re:Math.max(r[6],0),ch:Math.max(-r[6],0),fall:r[7],oni:a.kind=='oni',ins:inB(a.x,a.z),sc:1-.3*(a.grow||0)});return true}
+ S.ph.list.push({k,hid,id:a.id||0,x:r[0],y:r[1],z:r[2],yaw:r[3],ph:r[4],r:r[5],re:Math.max(r[6],0),ch:Math.max(-r[6],0),fall:r[7],oni:a.kind=='oni',ins:inB(a.x,a.z,a.f),sc:1-.3*(a.grow||0)});return true}
 // ---- だれで遊ぶか。0=いつもの学生。ひとりで遊ぶときは、もう1人が相手の役 (逃げるときは鬼、鬼のときは逃げる人) で出てくる
 const phC=v=>{v=v|0;return v>0&&v<=PHN?v:0},phMine=()=>phC(save.ch);
 function phCast(){const c=phMine(),d=c?c%PHN+1:0;if(G){if(G.vs)return;for(const a of G.A)a.skin=0;G.me.skin=c;const q=G.A.find(a=>a!=G.me&&(G.mode=='walk'||a.kind!=G.me.kind));if(q)q.skin=d}else if(atk){atk.A[0].skin=c;atk.A[1].skin=d}}

@@ -14,7 +14,7 @@ class Ref extends Game{
   this.C=[];for(let i=0;i<VR.cpu[ps.length];i++)this.C.push(this.mk(...this.far(...START,62,115,30),'oni'));
   for(const f of this.fans){f.on=true}for(const c of this.coins)c.back=0}
  // 選手は外から始める
- spot(a,b,sep){let p;for(let i=0;i<60;i++){p=this.far(...START,a,b,sep);if(!p[2]&&this.n.bld(p[0],p[1])<0)break}return p}
+ spot(a,b,sep){let p;for(let i=0;i<60;i++){p=this.far(...START,a,b,sep);if(!p[2]&&this.n.bld(p[0],p[1],0)<0)break}return p}
  info(){return{k:'g',i:this.mid,p:this.P.map(o=>[o.pid,o.n,o.slot,r2(o.x0),r2(o.z0),o.pid===this.first?1:0,o.ch|0]),c:this.C.map(o=>[r2(o.x),r2(o.z),o.f]),o:this.coins.map(c=>[r2(c.x),r2(c.z),c.f]),f:this.fans.map(f=>[r2(f.x),r2(f.z),f.f])}}
  at(id){return this.P.find(o=>o.pid===id&&!o.gone)}
  note(...e){this.el.push([++this.en,...e]);if(this.el.length>10)this.el.shift()}
