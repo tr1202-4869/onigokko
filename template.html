@@ -91,7 +91,7 @@ summary::-webkit-details-marker{display:none}
 #bdash.tired{--ki:#b9b2a2}#bdash.tired span{background:#6d655a}
 #bdash:active span,#bdash.on span{background:var(--shu2)}
 #bwind{right:calc(118px + var(--r));bottom:calc(112px + var(--b));width:78px;height:78px;background:var(--ita);box-shadow:inset 0 0 0 3px var(--kami);font-size:16px}
-#lift{position:absolute;left:50%;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);top:max(20%,calc(150px + var(--t)));transform:translateX(-50%);text-align:center;font:700 14px/1.4 var(--body);color:#fff;z-index:3}#lift[hidden]{display:none}#lift div{display:flex;gap:6px;margin-top:6px}#lift button{flex:0 1 42px;width:42px;min-width:0;padding:0;height:46px;border:0;border-radius:8px;background:#e9e7df;color:#1d1a16;font:700 19px/1 var(--body);box-shadow:inset 0 0 0 2px #8f9396;touch-action:manipulation}#lift button.here{background:#c9ccc8}#lift button.on{background:#ff8a2b}
+#lift{position:absolute;left:50%;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);bottom:calc(224px + var(--b));transform:translateX(-50%);text-align:center;font:700 14px/1.4 var(--body);color:#fff;z-index:3}#lift[hidden]{display:none}#lift button{pointer-events:auto}@media (orientation:landscape){#lift{bottom:calc(16px + var(--b))}.pc #lift{bottom:calc(48px + var(--b))}}.pc #lift span::after{content:'（数字キーでも選べる）'}#lift div{display:flex;gap:6px;margin-top:6px}#lift button{flex:0 1 42px;width:42px;min-width:0;padding:0;height:46px;border:0;border-radius:8px;background:#e9e7df;color:#1d1a16;font:700 19px/1 var(--body);box-shadow:inset 0 0 0 2px #8f9396;touch-action:manipulation}#lift button.here{background:#c9ccc8}#lift button.on{background:#ff8a2b}
 #bwind small{font:700 13px/1.3 var(--body)}
 #bwind:disabled{opacity:.5}
 #keys{position:absolute;left:0;right:0;bottom:calc(14px + var(--b));text-align:center;font-size:14px}
@@ -129,7 +129,6 @@ body:not(.pc) #keys{display:none}
 #rank div{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.35;padding-left:2px}
 #rank span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rank b{font-weight:900;font-variant-numeric:tabular-nums}
 #say.v{z-index:1}
-#lift.v{top:max(20%,calc(198px + var(--t)))}#say.v.lf{top:max(33%,calc(286px + var(--t)))}
 #rank .me{color:var(--ki)}
 #names{position:absolute;inset:0;overflow:hidden}
 .nm{position:absolute;left:0;top:0;max-width:150px;white-space:nowrap;background:rgba(15,40,33,.82);border-bottom:3px solid;padding:1px 8px;font-size:14px;line-height:1.5;will-change:transform}
@@ -156,7 +155,7 @@ body:not(.pc) #bvspc{display:none}
 #hud.watch #time{font-size:84px}#hud.watch #rank{width:300px;gap:6px;margin-top:10px}#hud.watch #rank div{font-size:24px;gap:12px}#hud.watch #rank i{width:16px;height:16px}
 #hud.watch .nm{font-size:18px;max-width:220px}#hud.watch #say{font-size:34px;top:20%;padding:0 340px}#hud.watch #vsnet{bottom:80px}
 @media (max-width:1000px),(max-height:620px){#hud.watch #wmap{width:200px;height:200px}#hud.watch #time{font-size:60px}#hud.watch #rank{width:250px}#hud.watch #rank div{font-size:18px}#hud.watch #say{padding:0 24px;top:28%}#hud.watch #vscam{flex-wrap:wrap;right:236px}}
-@media (orientation:landscape) and (max-height:480px){#vs .board{width:min(620px,100%);gap:7px;padding:14px 18px}#vs h2{font-size:20px}#vshome{grid-template-columns:1fr 1fr;align-items:end}#vs .join{border:0;padding:0}#vscode{font-size:42px}#vsroom .vsl{display:flex;align-items:center;justify-content:center;gap:14px}#vslist{grid-template-columns:repeat(4,1fr)}#vsroom{gap:7px}#rank div{font-size:13px;line-height:1.2}#place{display:none}#say.v{padding:0 210px;font-size:20px}#lift.v{top:62px;left:calc(50% + 32px);max-width:calc(100% - 330px)}#say.v.lf{top:150px}#vsnet{bottom:60px}}
+@media (orientation:landscape) and (max-height:480px){#vs .board{width:min(620px,100%);gap:7px;padding:14px 18px}#vs h2{font-size:20px}#vshome{grid-template-columns:1fr 1fr;align-items:end}#vs .join{border:0;padding:0}#vscode{font-size:42px}#vsroom .vsl{display:flex;align-items:center;justify-content:center;gap:14px}#vslist{grid-template-columns:repeat(4,1fr)}#vsroom{gap:7px}#rank div{font-size:13px;line-height:1.2}#place{display:none}#say.v{padding:0 210px;font-size:20px}#vsnet{bottom:94px}}
 @media (orientation:portrait) and (max-width:374px){#rank{width:156px}}
 @media (orientation:landscape) and (max-height:480px){#title .board{width:min(420px,52vw);padding:10px 14px 6px;gap:6px}#title .pick{margin-bottom:6px}#title .pick button{min-height:40px;padding:3px 4px}}
 /* 休けいと結果 */
