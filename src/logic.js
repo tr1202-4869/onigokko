@@ -71,10 +71,10 @@ class Game{
    const v=Math.hypot(o.vx,o.vz);if(v>.6&&!(o.stun>0)){let a=Math.atan2(o.vx,o.vz)-o.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));o.yaw+=a*Math.min(1,dt*(o.me?16:11))}o.v=v;o.ph+=dt*(v*(o.kind=='oni'?1.15:1.42)+(v<.3?1.6:0));
    // 引っかかったら道を選び直す
    if(!o.me){o.stuck+=dt;if(o.stuck>1.2){const moved=Math.hypot(o.x-o.lx,o.z-o.lz);const want=o.kind=='oni'?o.tgt&&!o.stun:o.fl&&!o.hold&&!o.stun;if(moved<.7&&want&&!o.conv){o.jam=(o.jam||0)+1;o.path=null;o.rep=0;const c=n.near(o.x,o.z,o.f,o.y);if(c>=0){o.vx=(n.X[c]-o.x)*4+(this.r()-.5)*6;o.vz=(n.Z[c]-o.z)*4+(this.r()-.5)*6}this.jams=(this.jams||0)+1}else o.jam=0;o.stuck=0;o.lx=o.x;o.lz=o.z}}}
- // 間に壁や閉まったエレベーターの戸がないか。階がちがうときは、同じ1本の階段の上にいるか、どちらの階でも壁がないときだけとどく
- see(a,b){const n=this.n,E=a.lift||b.lift;if(E&&a.lift!=b.lift&&E.door<.5)return false;const c=f=>n.clear(a.x,a.z,b.x,b.z,.1,f);if(a.f==b.f)return c(a.f);const s=n.stair(a.x,a.z,a.y),t=n.stair(b.x,b.z,b.y);return!!s&&!!t&&s[0]==t[0]||c(a.f)&&c(b.f)}
  // 手がとどくか (上と下の階にいるときは、とどかない。s=通信のおくれを見こむゆとり)
  touch(a,b,r,s=0){return Math.abs(a.y-b.y)<1.6+s*.4&&Math.hypot(a.x-b.x,a.z-b.z)<r+s}
+ // 間に壁や閉まったエレベーターの戸がないか。階がちがうときは、同じ1本の階段の上にいるか、どちらの階でも壁がないときだけとどく
+ see(a,b){const n=this.n,E=a.lift||b.lift;if(E&&a.lift!=b.lift&&E.door<.5)return false;const c=f=>n.clear(a.x,a.z,b.x,b.z,.1,f);if(a.f==b.f)return c(a.f);const s=n.stair(a.x,a.z,a.y),t=n.stair(b.x,b.z,b.y);return!!s&&!!t&&s[0]==t[0]||c(a.f)&&c(b.f)}
  step(dt,inp){if(this.over)return;if(this.mode!='oni'||this.A.some(a=>a.kind=='run'&&!a.conv))this.t+=dt;/* 最後の1人をつかまえたら時計を止める */this.left=Math.max(0,TIME-this.t);this.budget=2;const n=this.n,m=this.me;this.gust*=Math.exp(-dt*1.1);
   const R=this.runners(),O=this.onis();this.flT-=dt;if(this.flT<=0&&O.length){this.flT=.45;n.flee(O)}
   for(const o of this.A){
