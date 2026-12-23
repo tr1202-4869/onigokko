@@ -79,7 +79,7 @@ function actors(dt){S.ph.list.length=0;S.hu.i=S.on.i=S.co.i=S.fa.i=0;if(G){for(c
 
 // ---------- タイトルの後ろで走る人たち ----------
 function attract(){const y=0;atk={A:[{kind:'run',me:true,c:0,id:0,yaw:Math.PI},{kind:'oni',c:0,id:1,reach:1},{kind:'oni',c:1,id:2,reach:.6},{kind:'run',c:1,id:3}].map((a,i)=>({ph:i,yaw:Math.PI,v:0,f:0,y,x:START[0]+[0,2,4,-1][i],z:START[1]+[0,3,6,2][i],...a})),P:[],i:0,T:[]};cam.cut=true;cam.ay=null;phCast()}
-const TOUR=[[-60,78],[-45,112],[-20,100],[25,95],[45,70],[25,30],[60,75],[0,95],[-75,75],[-80,30],[-36,62],[20,60]];
+const TOUR=[[-60,78],[-45,112],[-20,100],[24,94],[45,70],[26,33],[56,74],[0,95],[-75,75],[-80,30],[-36,62],[20,60]];
 function attractStep(dt){const n=S.nav,a=atk,T=a.T;const me=a.A[0];if(!a.P.length){const t=TOUR[a.i++%TOUR.length];const p=n.path(me.x,me.z,me.f,...t,0);a.P=p?p.slice(1):[]}
  while(a.P.length>1&&a.P[0][2]==me.f&&(Math.hypot(a.P[0][0]-me.x,a.P[0][1]-me.z)<1.2||a.P[1][2]==me.f&&n.clear(me.x,me.z,a.P[1][0],a.P[1][1],.6,me.f)))a.P.shift();if(a.P.length&&Math.hypot(a.P[0][0]-me.x,a.P[0][1]-me.z)<1.2)a.P.shift();
  const go=(o,x,z,sp)=>{const d=Math.hypot(x-o.x,z-o.z)||1,y=Math.atan2(x-o.x,z-o.z);o.yaw+=angd(y,o.yaw)*Math.min(1,dt*5);o.v+=(sp-o.v)*Math.min(1,dt*4);const k=Math.min(o.v*dt,d);o.x+=Math.sin(o.yaw)*k;o.z+=Math.cos(o.yaw)*k;n.push(o,.45);n.settle(o);o.ph+=o.v*dt*(o.kind=='oni'?1.15:1.42)};

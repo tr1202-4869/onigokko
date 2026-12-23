@@ -102,7 +102,7 @@ class VsGame extends Game{
  free(m,inp,dt){const was=m.out;super.free(m,inp,dt);if(!was&&m.out&&!this.wedged(m)){m.out=null;this.ev=this.ev.filter(e=>e[0]!='free')}}
  wedged(m){for(let i=0;i<16;i++){const o={x:m.x,z:m.z,f:m.f,y:m.y},a=i*Math.PI/8;for(let k=0;k<12;k++){o.x+=Math.cos(a)*.13;o.z+=Math.sin(a)*.13;this.n.push(o,R0);this.n.settle(o);if(Math.hypot(o.x-m.x,o.z-m.z)>.9)return false}}return true}
  // 壁ごしにはつかまえられない
- reachable(a,b,r){const E=this.lifts[a.li]||this.lifts[b.li];if(E&&a.li!=b.li&&E.door<.5)return false;/* 閉まったエレベーターの内と外 */return this.touch(a,b,r)&&(a.f!=b.f||this.n.clear(a.x,a.z,b.x,b.z,.1,a.f))}
+ reachable(a,b,r){const E=this.lifts[a.li]||this.lifts[b.li];if(E&&a.li!=b.li&&E.door<.5)return false;/* 閉まったエレベーターの内と外 */return this.touch(a,b,r)&&this.see(a,b)}
  // 鬼は近くに人がいると手をのばす
  reachOut(dt){for(const o of this.A)if(o.kind=='oni'&&o.pid!=null){let d=99;for(const q of this.P)if(!q.gone&&q.kind=='run')d=Math.min(d,Math.hypot(q.x-o.x,q.z-o.z)+Math.abs(q.y-o.y)*3);o.reach+=((d<7?1:0)-o.reach)*Math.min(1,dt*8)}else if(o.kind=='run')o.reach=0}
  // 審判へ送る自分の状態。申し出は少しの間くり返す

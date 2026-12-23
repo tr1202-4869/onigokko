@@ -11,7 +11,6 @@ class Lift{
  put(o,p){const q=rotA(p[0],p[1],this.E.a);o.x=q[0];o.z=q[1]}
  near(o){if(!(o.f<this.E.nf)&&o.f!=null)return null;const p=this.loc(o),{X,Z}=this.E;return p[0]>X-3&&p[0]<X+3&&Math.abs(p[1]-Z)<3?p:null}
  inside(o,p=this.near(o)){const E=this.E;return!!p&&p[0]<E.X-.05&&p[0]>E.r[0]&&Math.abs(p[1]-E.Z)<E.hz&&(o.lift==this||Math.abs((o.y??0)-this.y)<1.2)}
- get open(){return this.door>.6&&this.to==null||this.door>.6}
  // 戸が閉まっている階では、壁と同じに通れない
  gate(o){const p=this.near(o),E=this.E;if(!p||Math.abs(p[0]-E.X)>=.52)return;const at=Math.abs(this.y-o.f*FH)<.05;if(at&&this.door>.6)return;if(Math.abs(p[1]-E.Z)>E.hz)return;const s=o.lift==this||at&&p[0]<E.X&&Math.abs((o.y??0)-this.y)<1.2?-1:1;p[0]=E.X+s*.52;this.put(o,p)}
  step(dt,A,ev,who){const at=[],E=this.E;let door=false,call=null;this.me=false;for(const o of A){const p=this.near(o);if(!p){if(o.lift==this)o.lift=false;continue}const inn=this.inside(o,p);if(inn){at.push(o);if(o.me)this.me=true}
@@ -72,6 +71,8 @@ class Game{
    const v=Math.hypot(o.vx,o.vz);if(v>.6&&!(o.stun>0)){let a=Math.atan2(o.vx,o.vz)-o.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));o.yaw+=a*Math.min(1,dt*(o.me?16:11))}o.v=v;o.ph+=dt*(v*(o.kind=='oni'?1.15:1.42)+(v<.3?1.6:0));
    // 引っかかったら道を選び直す
    if(!o.me){o.stuck+=dt;if(o.stuck>1.2){const moved=Math.hypot(o.x-o.lx,o.z-o.lz);const want=o.kind=='oni'?o.tgt&&!o.stun:o.fl&&!o.hold&&!o.stun;if(moved<.7&&want&&!o.conv){o.jam=(o.jam||0)+1;o.path=null;o.rep=0;const c=n.near(o.x,o.z,o.f,o.y);if(c>=0){o.vx=(n.X[c]-o.x)*4+(this.r()-.5)*6;o.vz=(n.Z[c]-o.z)*4+(this.r()-.5)*6}this.jams=(this.jams||0)+1}else o.jam=0;o.stuck=0;o.lx=o.x;o.lz=o.z}}}
+ // 間に壁や閉まったエレベーターの戸がないか。階がちがうときは、同じ1本の階段の上にいるか、どちらの階でも壁がないときだけとどく
+ see(a,b){const n=this.n,E=a.lift||b.lift;if(E&&a.lift!=b.lift&&E.door<.5)return false;const c=f=>n.clear(a.x,a.z,b.x,b.z,.1,f);if(a.f==b.f)return c(a.f);const s=n.stair(a.x,a.z,a.y),t=n.stair(b.x,b.z,b.y);return!!s&&!!t&&s[0]==t[0]||c(a.f)&&c(b.f)}
  // 手がとどくか (上と下の階にいるときは、とどかない。s=通信のおくれを見こむゆとり)
  touch(a,b,r,s=0){return Math.abs(a.y-b.y)<1.6+s*.4&&Math.hypot(a.x-b.x,a.z-b.z)<r+s}
  step(dt,inp){if(this.over)return;if(this.mode!='oni'||this.A.some(a=>a.kind=='run'&&!a.conv))this.t+=dt;/* 最後の1人をつかまえたら時計を止める */this.left=Math.max(0,TIME-this.t);this.budget=2;const n=this.n,m=this.me;this.gust*=Math.exp(-dt*1.1);
@@ -86,9 +87,11 @@ class Game{
   // 動かして、壁から押し出す
   for(const o of this.A)this.phys(o,dt);
   // 仲間どうしの間隔
-  for(let i=0;i<this.A.length;i++)for(let j=i+1;j<this.A.length;j++){const a=this.A[i],b=this.A[j];if(a.kind!=b.kind||a.me||b.me||a.f!=b.f)continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<1.7&&d>.01){const p=(1.7-d)*.5*Math.min(1,dt*6);a.x-=dx/d*p;a.z-=dz/d*p;b.x+=dx/d*p;b.z+=dz/d*p}}
+  for(let i=0;i<this.A.length;i++)for(let j=i+1;j<this.A.length;j++){const a=this.A[i],b=this.A[j];if(a.kind!=b.kind||a.me||b.me||a.f!=b.f)continue;const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<1.7&&d>.01){const p=(1.7-d)*.5*Math.min(1,dt*6);a.x-=dx/d*p;a.z-=dz/d*p;b.x+=dx/d*p;b.z+=dz/d*p;a.nud=b.nud=true}}
+  // はなした先が壁の中なら、もう一度押し出す
+  for(const o of this.A)if(o.nud){o.nud=false;n.push(o,R0);for(const l of this.lifts)l.gate(o);n.settle(o)}
   // つかまえる
-  for(const o of O){if(o.stun>0)continue;for(const q of R){if(q.conv||q.kind!='run')continue;if(Math.abs(o.y-q.y)<1.5&&Math.hypot(o.x-q.x,o.z-q.z)<(o.me?1.75:1.3)&&(o.f!=q.f||n.clear(o.x,o.z,q.x,q.z,.1,o.f))){if(q.me){this.over={win:false,by:o};o.reach=1;this.ev.push(['over',o]);return}q.conv=1.7;q.tgt=null;q.path=null;o.tgt=null;this.caught++;if(o.me)this.mine=(this.mine||0)+1;this.ev.push(['catch',q,o])}}}
+  for(const o of O){if(o.stun>0)continue;for(const q of R){if(q.conv||q.kind!='run')continue;if(Math.abs(o.y-q.y)<1.5&&Math.hypot(o.x-q.x,o.z-q.z)<(o.me?1.75:1.3)&&this.see(o,q)){if(q.me){this.over={win:false,by:o};o.reach=1;this.ev.push(['over',o]);return}q.conv=1.7;q.tgt=null;q.path=null;o.tgt=null;this.caught++;if(o.me)this.mine=(this.mine||0)+1;this.ev.push(['catch',q,o])}}}
   for(const c of this.coins)if(c.on&&m.kind=='run'&&Math.abs(c.y-m.y)<1.6&&Math.hypot(c.x-m.x,c.z-m.z)<1.7){c.on=false;this.units+=2;this.ev.push(['coin',c])}
   for(const f of this.fans){if(!f.on){f.t-=dt;if(f.t<=0){const p=this.far(m.x,m.z,40,140);f.x=p[0];f.z=p[1];f.f=p[2];f.y=n.y(...p);f.on=true}}else if(this.wind<3&&Math.abs(f.y-m.y)<1.6&&Math.hypot(f.x-m.x,f.z-m.z)<1.8){f.on=false;f.t=14;this.wind++;this.ev.push(['fan',f])}}
   if(this.mode=='run'){if(this.left<=0){this.over={win:true};this.ev.push(['over'])}}
