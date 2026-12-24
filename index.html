@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>岐阜大学 鬼ごっこ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 12L5 2l9 6zM24 12l3-10-9 6z' fill='%23f6b91e'/%3E%3Ccircle cx='16' cy='18' r='12' fill='%23d3301c'/%3E%3Cpath d='M9 14l5 2M23 14l-5 2' stroke='%231d1a16' stroke-width='2.4'/%3E%3Cpath d='M10 22h12l-2 4-2-4h-4l-2 4z' fill='%23f3ecd9'/%3E%3C/svg%3E">
-<meta name="description" content="岐阜大学の柳戸キャンパスを3Dで走りまわる鬼ごっこゲーム。鬼から逃げながら単位を集めるか、自分が鬼になって学生8人を追いかける。氷鬼と代わり鬼もでき、時間は1分から5分までえらべる。スマホのタッチとパソコンのキーボードで遊べる。むずかしさは3段階。友だちと2〜4人の対戦、一人称視点、鬼のいない散歩もできる。">
+<meta name="description" content="岐阜大学の柳戸キャンパスを3Dで走りまわる鬼ごっこゲーム。鬼から逃げながら単位を集めるか、自分が鬼になって学生8人を追いかける。氷鬼、代わり鬼、けいどろもでき、時間は1分から5分までえらべる。スマホのタッチとパソコンのキーボードで遊べる。むずかしさは3段階。友だちと2〜4人の対戦、一人称視点、鬼のいない散歩もできる。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17463a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@ h1,h2,p,dl,dd,ul{margin:0;padding:0}
 .pick{display:grid;gap:8px;margin-bottom:10px}
 .two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
 .pick button{min-height:46px;padding:6px 4px;background:var(--ita2);font-weight:900;font-size:16px;line-height:1.3}
-.pick.three button{padding:6px 2px}.pick.four{grid-template-columns:repeat(4,1fr)}.pick.four button{padding:6px 2px}
+.pick.three button{padding:6px 2px}.pick.four{grid-template-columns:repeat(4,1fr)}.pick.four button{padding:6px 0}@media (max-width:379px){#rurow button,#vsrule button{font-size:14px}}
 .pick button small{display:block;font-weight:700;font-size:13px;opacity:.85}
 .pick button[aria-pressed=true]{background:var(--kami);color:var(--sumi)}
 .go{display:block;width:100%;min-height:58px;background:var(--shu);color:#fff;font:400 24px/1 var(--disp);letter-spacing:.08em;box-shadow:0 5px 0 var(--shu2)}
@@ -128,7 +128,7 @@ body:not(.pc) #keys{display:none}
 #vslist span{overflow-wrap:anywhere}#vslist small{display:block;font-size:12px;color:var(--ki)}
 #vsmsg,#vswait{font-size:14px}#vsmsg:empty{display:none}#vsmsg{color:var(--ki)}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#rank{display:grid;gap:3px;margin-top:4px;width:172px}
+#rank{display:grid;gap:3px;margin-top:4px;width:182px}
 #rank div{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.35;padding-left:2px}
 #rank span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rank b{font-weight:900;font-variant-numeric:tabular-nums}
 #say.v{z-index:1}
@@ -159,7 +159,7 @@ body:not(.pc) #bvspc{display:none}
 #hud.watch .nm{font-size:18px;max-width:220px}#hud.watch #say{font-size:34px;top:20%;padding:0 340px}#hud.watch #vsnet{bottom:80px}
 @media (max-width:1000px),(max-height:620px){#hud.watch #wmap{width:200px;height:200px}#hud.watch #time{font-size:60px}#hud.watch #rank{width:250px}#hud.watch #rank div{font-size:18px}#hud.watch #say{padding:0 24px;top:28%}#hud.watch #vscam{flex-wrap:wrap;right:236px}}
 @media (orientation:landscape) and (max-height:480px){#vs .board{width:min(620px,100%);gap:7px;padding:14px 18px}#vs h2{font-size:20px}#vshome{grid-template-columns:1fr 1fr;align-items:end}#vs .join{border:0;padding:0}#vscode{font-size:42px}#vsroom .vsl{display:flex;align-items:center;justify-content:center;gap:14px}#vslist{grid-template-columns:repeat(4,1fr)}#vsroom{gap:7px}#rank div{font-size:13px;line-height:1.2}#place{display:none}#say.v{padding:0 210px;font-size:20px}#vsnet{bottom:94px}}
-@media (orientation:portrait) and (max-width:374px){#rank{width:156px}}
+@media (orientation:portrait) and (max-width:374px){#rank{width:168px}#rank div{font-size:12.5px}}
 @media (orientation:landscape) and (max-height:480px){#title .board{width:min(420px,52vw);padding:10px 14px 6px;gap:6px}#title .pick{margin-bottom:6px}#title .pick button{min-height:40px;padding:3px 4px}}
 /* 休けいと結果 */
 #title #bestline{margin:0 0 6px}#gorow{display:contents}@media (max-height:810px){#title #gorow{display:grid;grid-template-columns:3fr 2fr;gap:8px;position:sticky;bottom:-1px;z-index:2;background:var(--ita);padding:4px 0 6px}#title #gorow #bstart{min-height:52px;font-size:22px}#title #gorow #bvs{margin:0;min-height:52px;font-size:14px;line-height:1.25;padding:2px 4px}#title #bestline{margin:0 0 2px}}
@@ -236,12 +236,12 @@ body:not(.pc) #bvspc{display:none}
   <div id="logo"><span>岐阜大学</span><h1>鬼<b>ごっこ</b></h1></div>
   <div class="board">
    <div class="pick three" role="group" aria-label="遊び方">
-    <button id="brun" type="button" aria-pressed="true">逃げる<small id="brs">2分間逃げきる</small></button>
-    <button id="boni" type="button" aria-pressed="false">鬼になる<small id="bos">8人つかまえる</small></button>
+    <button id="brun" type="button" aria-pressed="true"><span id="brn">逃げる</span><small id="brs">2分間逃げきる</small></button>
+    <button id="boni" type="button" aria-pressed="false"><span id="bon">鬼になる</span><small id="bos">8人つかまえる</small></button>
     <button id="bwalk" type="button" aria-pressed="false">散歩<small>鬼なしで自由</small></button>
    </div>
-   <div id="rurow" class="pick three" role="group" aria-label="ルール">
-    <button id="ru0" type="button" aria-pressed="true">鬼ごっこ</button><button id="ru1" type="button" aria-pressed="false">氷鬼</button><button id="ru2" type="button" aria-pressed="false">代わり鬼</button>
+   <div id="rurow" class="pick four" role="group" aria-label="ルール">
+    <button id="ru0" type="button" aria-pressed="true">鬼ごっこ</button><button id="ru1" type="button" aria-pressed="false">氷鬼</button><button id="ru2" type="button" aria-pressed="false">代わり鬼</button><button id="ru3" type="button" aria-pressed="false">けいどろ</button>
    </div>
    <div id="tmrow" class="pick four" role="group" aria-label="試合の時間">
     <button id="tm0" type="button" aria-pressed="false">1分</button><button id="tm1" type="button" aria-pressed="true">2分</button><button id="tm2" type="button" aria-pressed="false">3分</button><button id="tm3" type="button" aria-pressed="false">5分</button>
@@ -267,7 +267,9 @@ body:not(.pc) #bvspc{display:none}
    <details><summary>あそび方</summary><div id="how">
     <h2>逃げる</h2><ul><li>時間いっぱいつかまらなければ合格。時間は1分・2分・3分・5分からえらべる。つかまった学生は鬼になるので、鬼はだんだん増える。</li><li>落ちている単位は1枚2単位。集めた数で成績が決まる（2分のとき、60で秀、40で優、20で良。短いと少なく、長いと多くいる）。</li></ul>
     <h2>氷鬼</h2><ul><li>つかまると、その場で凍って動けなくなる。動ける仲間がさわると、また動ける。助けると4単位。</li><li>時間まで1人でも動けていたら、逃げる側の勝ち。全員凍ったら鬼の勝ち。</li><li>凍った仲間は、地図では白と青の点、画面のはしでは青い矢印で分かる。</li></ul>
-    <h2>代わり鬼</h2><ul><li>つかまえた鬼と、つかまった人が入れかわる。新しい鬼は2秒動けず、入れかわった人は3秒つかまらない。</li><li>時間切れのときに鬼だった人の負け。逃げている間に拾った単位で成績が決まる。</li></ul>
+    <h2>代わり鬼</h2><ul><li>つかまえた鬼と、つかまった人が入れかわる。新しい鬼は2秒動けず、入れかわった人は3秒つかまらない。</li><li>時間切れのときに鬼だった人の負け。逃げている間に拾った単位で成績が決まる。</li><li>鬼返しはなし。自分をつかまえた人は、つかまえ返せない（地図では灰色の点）。</li></ul>
+    <h2>けいどろ</h2><ul><li>警察と泥棒に分かれる。つかまった泥棒は、噴水の広場にある牢屋に入る。</li><li>動ける仲間が牢屋までさわりに来ると、中の全員が逃げられる。1人助けるごとに4単位。だれかが入った直後の2秒は開かない。</li><li>泥棒が全員牢屋に入ったら警察の勝ち。時間まで1人でも残れば泥棒の勝ち。</li></ul>
+    <h2>ダッシュと息切れ</h2><ul><li>ダッシュを使い切ると息切れになり、満タンにもどるまでダッシュできない。少し残してはなせば、すぐまた使える。</li><li>鬼と警察は、ほとんどずっと走っていられる。</li></ul>
     <h2>地図</h2><ul><li>右上の丸い地図を押すと、キャンパス全体が見える。見ているあいだも試合は止まらない。</li><li>逃げる側の地図には、鬼の位置が5秒に1回だけ出て、すぐ消える。</li></ul>
     <h2>ミッション</h2><ul><li>ひとりで逃げるときに出る。決まった場所の荷物を取って、別の建物へ運ぶと20単位。はじめは正門から技術棟まで。運んでいるあいだは少し遅い。</li></ul>
     <h2>鬼になる</h2><ul><li>時間のうちに8人みんなつかまえたら勝ち。つかまえた学生は鬼になって手伝う。</li></ul>
@@ -276,7 +278,7 @@ body:not(.pc) #bvspc{display:none}
     <h2>散歩</h2><ul><li>鬼も時間制限もない。歩きはじめる場所をえらんで、外も建物の中も自由に歩ける。終わるときは休けいからタイトルへ。</li></ul>
     <h2>視点</h2><ul><li>始める前のボタンか、遊んでいるあいだの目のマークで、一人称視点といつもの視点を切りかえられる。</li><li>一人称視点では、うしろの鬼や壁のむこうの鬼は赤い矢印で分かる。「うしろ」を押しているあいだは、ふり返って見られる。</li></ul>
     <h2>突風</h2><ul><li>近くの相手を吹き飛ばして、しばらく動けなくする。赤いうちわを拾うと1回増える。</li></ul>
-    <h2>友だちと対戦</h2><ul><li>2〜4人が、それぞれのスマホやパソコンで遊ぶ。1人が部屋を作り、ほかの人はリンクか部屋番号で入る。</li><li>PCがあれば「このPCをサーバーにする」がおすすめ。PCは試合を動かして大きく映す役で、4人は別の端末から入る。部屋の画面で、PCの人もいっしょに遊ぶ形に変えられる。</li><li>鬼は1人。つかまえると10単位もらって、つかまった人と鬼を交代する。つかまった人は10単位へる。鬼が長くつづくと、少しずつ足が速くなる。</li><li>逃げる人は単位を拾う（1枚2単位）。時間切れのときに単位がいちばん多い人の勝ち。</li><li>ルールと時間は、試合を始める人が部屋の画面でえらぶ。氷鬼では、最初の鬼1人とコンピューターの鬼1人が、ほかの6人（たりない分はコンピューター）を追う。代わり鬼は、2人か3人ならコンピューターを入れて6人で鬼は2人、4人なら人だけで鬼は1人。</li><li>2〜3人のときは、コンピューターの鬼も出る。ぶつかると6単位へる。</li><li>部屋を作った人がページを閉じると、部屋も試合も終わる。</li><li>相手をさがすときに外部の無料サービス（PeerJS）を使い、そのあとは端末どうしが直接通信する。名前は本名でなくてよい。</li></ul>
+    <h2>友だちと対戦</h2><ul><li>2〜4人が、それぞれのスマホやパソコンで遊ぶ。1人が部屋を作り、ほかの人はリンクか部屋番号で入る。</li><li>PCがあれば「このPCをサーバーにする」がおすすめ。PCは試合を動かして大きく映す役で、4人は別の端末から入る。部屋の画面で、PCの人もいっしょに遊ぶ形に変えられる。</li><li>鬼は1人。つかまえると10単位もらって、つかまった人と鬼を交代する。つかまった人は10単位へる。鬼が長くつづくと、少しずつ足が速くなる。</li><li>逃げる人は単位を拾う（1枚2単位）。時間切れのときに単位がいちばん多い人の勝ち。</li><li>ルールと時間は、試合を始める人が部屋の画面でえらぶ。氷鬼では、最初の鬼1人とコンピューターの鬼1人が、ほかの6人（たりない分はコンピューター）を追う。代わり鬼は、2人か3人ならコンピューターを入れて6人で鬼は2人、4人なら人だけで鬼は1人。けいどろは警察2人と泥棒6人で、4人なら警察は人が2人、2人か3人なら人とコンピューターが1人ずつ。</li><li>3人以上なら、鬼返しはなし。つかまって鬼になったら、別の人をねらう。</li><li>2〜3人のときは、コンピューターの鬼も出る。ぶつかると6単位へる。</li><li>部屋を作った人がページを閉じると、部屋も試合も終わる。</li><li>相手をさがすときに外部の無料サービス（PeerJS）を使い、そのあとは端末どうしが直接通信する。名前は本名でなくてよい。</li></ul>
     <h2>スマホ・iPad</h2><ul><li>左側を指ですべらせると走る。右側をすべらせると見まわす。ダッシュは押しているあいだ。</li><li>一人称視点では、ダッシュを押したまま指をすべらせても見まわせる。</li></ul>
     <h2>パソコン</h2><ul><li>走る <kbd>W A S D</kbd> か矢印、ダッシュ <kbd>Space</kbd> か <kbd>Shift</kbd>、突風 <kbd>E</kbd>、全体の地図 <kbd>T</kbd>、休けい <kbd>P</kbd>。画面をドラッグすると見まわす。</li><li>一人称視点では、画面をクリックするとマウスだけで見まわせる（使えないときはドラッグ）。<kbd>←</kbd> <kbd>→</kbd> で向きを変え、<kbd>Q</kbd> でうしろを見る。視点の切りかえは <kbd>V</kbd>。</li></ul>
     <h2>このゲームについて</h2><p>地図をもとに個人で作った遊びです。岐阜大学の公式のものではありません。建物の高さは推定です。建物の中の間取りは想像で作りました。美術・技術棟だけは、2階のろうかなどを動画をもとに再現しています。</p><p>地図のもと: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>（ODbL）、<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 地理院タイル（全国最新写真）</a>を加工して作成。</p>
@@ -299,7 +301,7 @@ body:not(.pc) #bvspc{display:none}
    <div class="vsr">
     <div id="vsrole" class="two2" role="group" aria-label="このPCの役" hidden><button id="bvswatch" class="sub" type="button">観戦だけ</button><button id="bvsplay" class="sub" type="button">いっしょに遊ぶ</button></div>
     <ul id="vslist"></ul><p id="vswait"></p>
-    <div id="vsrule" class="pick three" role="group" aria-label="ルール" hidden><button id="vr0" type="button" aria-pressed="true">鬼ごっこ</button><button id="vr1" type="button" aria-pressed="false">氷鬼</button><button id="vr2" type="button" aria-pressed="false">代わり鬼</button></div>
+    <div id="vsrule" class="pick four" role="group" aria-label="ルール" hidden><button id="vr0" type="button" aria-pressed="true">鬼ごっこ</button><button id="vr1" type="button" aria-pressed="false">氷鬼</button><button id="vr2" type="button" aria-pressed="false">代わり鬼</button><button id="vr3" type="button" aria-pressed="false">けいどろ</button></div>
     <div id="vstime" class="pick four" role="group" aria-label="試合の時間" hidden><button id="vt0" type="button" aria-pressed="false">1分</button><button id="vt1" type="button" aria-pressed="true">2分</button><button id="vt2" type="button" aria-pressed="false">3分</button><button id="vt3" type="button" aria-pressed="false">5分</button></div>
     <p id="vsset" hidden></p>
     <button id="bvsgo" class="go" type="button">試合を始める</button>
@@ -434,6 +436,7 @@ vec3 mat2x(vec3 a,vec3 n,float L){float md=smoothstep(90.,25.,L);vec2 u=vU;
  if(vM>61.5&&vM<62.5){float w=.37;vec2 c=vP.xz*mat2(.985,-.175,.175,.985)/w,i=floor(c),f=fract(c);float o=step(.5,fract((i.x+i.y)*.5)),t=o>.5?f.x:f.y,k=smoothstep(60.,8.,L);float h=hs(i*2.+vec2(o,step(.5,t))),g=texture(uNoise,vP.xz/2.7).r*.6+texture(uNoise,vP.xz/.7).g*.4;vec2 q=min(f,1.-f);float e=fwidth(c.x)+fwidth(c.y),J=1.-smoothstep(.018,.045+e,min(min(q.x,q.y),abs(t-.5)));a=mix(a,vec3(.135,.115,.10),smoothstep(.34,.72,g+.24*(u.x-.4)))*(.74+.42*h);a*=.85+.3*texture(uNoise,vP.xz/.09).g;return mix(a,a*vec3(.33,.32,.26),J*k*.9);}
  if(vM>62.5&&vM<63.5){vec2 q=vP.xz;float g=texture(uNoise,q/2.3).r*.55+texture(uNoise,q/.55).g*.3+texture(uNoise,q/.13).b*.15,k=smoothstep(14.,4.,L),s=hs(floor(q/.022));a*=mix(.95,.55+.85*s,k)*(.8+.4*texture(uNoise,q/1.7).r);float m=smoothstep(.60,.70,g+.42*(u.x-.4));vec3 M=mix(vec3(.17,.20,.022),vec3(.30,.31,.05),texture(uNoise,q/.31).g)*(.62+.6*hs(floor(q/.018)));a=mix(a,mix(vec3(.10,.085,.035),M,smoothstep(.62,.76,g+.42*(u.x-.4))),m);return a;}
  if(vM>64.5&&vM<65.5){vec2 q=vP.xz;float g=texture(uNoise,q/7.).r*.4+texture(uNoise,q/1.7).g*.36+texture(uNoise,q/.45).b*.24,k=smoothstep(13.,3.,L),s=hs(floor(q/.014)),t=smoothstep(.62,.80,texture(uNoise,q/4.3+.37).g);a*=mix(.76,1.16,smoothstep(.3,.7,g));a=mix(a,a*vec3(.70,.68,.64),t*.6);return a*mix(1.,.66+.68*s,k*.9);}
+ if(vM>72.5&&vM<73.5){float w=.115;vec2 c=vP.xz;c.x+=.0055*sin(vP.z*54.6);c.y+=.0055*sin(vP.x*54.6);c/=w;vec2 i=floor(c),f=fract(c);float k=mod(i.x-i.y,4.);vec2 id=i,q=f;if(k<.5)q.x=f.x*.5;else if(k<1.5){q.x=f.x*.5+.5;id.x-=1.;}else if(k<2.5)q.y=f.y*.5+.5,id.y-=1.;else q.y=f.y*.5;vec2 z=k<1.5?vec2(2.,1.):vec2(1.,2.);vec2 e=min(q,1.-q)*z;float h=hs(id+.5),J=1.-smoothstep(.02,.06+fwidth(c.x)+fwidth(c.y),min(e.x,e.y)),n=smoothstep(40.,7.,L),g=texture(uNoise,vP.xz/2.3).r;vec3 b=h<.34?vec3(.36,.365,.34):h<.7?vec3(.125,.095,.083):vec3(.160,.122,.107);a=mix(vec3(.205,.175,.158),b,smoothstep(60.,16.,L));a*=(.86+.24*hs(id+7.))*(.72+.5*g);return mix(a,vec3(.05,.045,.038),J*n*.75);}
  if(vM>65.5&&vM<66.5){float w=.105;vec2 c=vP.xz*mat2(.98,.197,-.197,.98)/w,i=floor(c),f=fract(c);float k=mod(i.x-i.y,4.);vec2 id=i,q=f;if(k<.5)q.x=f.x*.5;else if(k<1.5){q.x=f.x*.5+.5;id.x-=1.;}else if(k<2.5)q.y=f.y*.5+.5,id.y-=1.;else q.y=f.y*.5;vec2 z=k<1.5?vec2(2.,1.):vec2(1.,2.);vec2 e=min(q,1.-q)*z;float h=hs(id+.5),J=1.-smoothstep(.05,.10+fwidth(c.x)+fwidth(c.y),min(e.x,e.y)),n=smoothstep(34.,6.,L),g=texture(uNoise,vP.xz/2.1).r;if(u.x>.5)a=k<1.5?vec3(.29,.272,.25):vec3(.125,.100,.088);a*=(.80+.36*h)*(.74+.5*g);return mix(a*.93,a*vec3(.42,.41,.34),J*n*.7);}
  if(vM>66.5&&vM<67.5){if(abs(n.y)>.6)return a*(.70+.3*texture(uNoise,vP.xz/1.9).r);float s=dot(vP.xz,normalize(vec2(-n.z,n.x)+1e-4)),y=vP.y,g=texture(uNoise,vec2(s/3.1,y/33.)).r*.36+texture(uNoise,vec2(s/.7,y/13.)).g*.38+texture(uNoise,vec2(s/.19,y/5.)).b*.26,k=smoothstep(12.,3.,L);a*=.84+.26*texture(uNoise,vec2(s,y)/1.7).g;a*=mix(vec3(1.),vec3(.70,.68,.67),smoothstep(.46,.72,g));a*=mix(1.,.90+.2*hs(floor(vec2(s,y)/.012)),k);return a*mix(1.,.80,smoothstep(.6,.0,y));}
  if(vM>67.5&&vM<68.5){if(abs(n.y)>.6)return a*(.55+.7*texture(uNoise,vP.xz/.8).r);float s=dot(vP.xz,normalize(vec2(-n.z,n.x)+1e-4)),y=vP.y,g=texture(uNoise,vec2(s/.62,y/3.2)).r*.36+texture(uNoise,vec2(s/.17,y/.9)).g*.36+texture(uNoise,vec2(s,y)/.42).b*.28;a*=mix(vec3(1.10),vec3(.34,.32,.33),smoothstep(.40,.66,g));return a*mix(1.,.7,smoothstep(.3,.0,y));}
@@ -1793,7 +1796,10 @@ const EB=[
  sp:[[1,-90.1,1,-42,-38,'#f1f0ec',99]],nw:s=>s.st==99,wm:11,sf:s=>!s.ax&&s.u0>-90.2&&(s.c==-42||s.c==-38)?11:0,
  wn:s=>s.ax&&s.c==-87.3?[[-43.6,-38.15,5.2,7.3],[-45.35,-44.6,4.85,7.3],...[-37.1,-30.1,-23.1,-16.1].flatMap(a=>[[a,a+6.3,5.2,7.3],[a,a+6.3,1.5,3.2]])].map(w=>[Math.max(w[0],s.u0),Math.min(w[1],s.u1),w[2],w[3]]).filter(w=>w[1]-w[0]>.05&&w[2]>s.y0):null,
  P:F=>{const f=F.f;if(f)F.c([-102.5,-45.9,-87.3,-38],'lobby',1);else{/* 中の、ろうかの高さへ下りる坂は想像 */F.c([-96.4,-42,-90.1,-38],'kyoent',1);F.c([-102.5,-45.9,-96.4,-38],'lobby',1);F.c([-96.4,-45.9,-87.3,-42],'lobby',1);F.x(1,-96.4,-44,2);F.x(0,-42,-93,1);F.x(0,-38,-92,1)}F.w([-102.5,-38,-87.3,-9.4],'z',-96.6,3.4,[['*','R',f?'office:5.8':'pc:11.5','seminar:5.8'],[13,'S','lo','office:6.5'],[5,'H']])}},
-{k:'toku',n:'特別支援教育センター',a:-10.4,h:7.6,c:'#e9e2d3',st:1,roof:'#76808a',R:[[-149.8,-11.2,-118,4.8],[-160.9,-5,-149.8,8.4],[-152.4,-9.4,-149.8,-5,4.2,'#76808a','',1]],D:[[-152.4,-7.4,{w:1.2,sn:[3.35,.7]}],[-118,-4.1,{np:1,hh:2.65,sn:0}]],sf:s=>s.ax&&s.c==-118?11:1,P:F=>{const f=F.f;F.w([-149.8,-11.2,-118,4.8],'x',-5.6,3,[[5,'H'],[13,'S','hi','office:6.5'],['*','R','seminar:4.9','class:9.8'],[4,'H']]);F.c([-160.9,-5,-149.8,8.4],'class',0,f?'相談室':'プレイルーム');if(!f)F.c([-152.4,-9.4,-149.8,-5],'lobby',1)}},
+{k:'toku',n:'特別支援教育センター',a:-10.4,h:7.6,c:'#dbdad3',cap:'#cfcfc8',st:1,wm:11,roof:'#76808a',R:[[-149.8,-11.2,-118,4.8],[-160.9,-5,-149.8,8.4]],D:[[-149.8,-7.4,{w:1.2,np:1,hh:2.7,sn:0}],[-118,-4.1,{np:1,hh:2.65,sn:0}]],sf:s=>s.ax&&s.c==-118?11:1,
+  // 西がわは動画から: 白い壁、ガラスの壁。南と北の窓は想像
+  wn:s=>s.ax&&s.s<0&&s.c==-160.9?[]:s.ax&&s.s<0&&s.c==-149.8?[[-10.65,-8.7,.02,6.07],[-6.1,-5.05,.02,6.07],[-8.7,-6.1,2.85,6.07]]:!s.ax&&s.c==-5&&s.s<0?[[-159.7,-157.2,1.7,5.7]]:!s.ax&&s.c==8.4?[-158.9,-155.9,-152.9].flatMap(u=>[[u,u+1.7,.95,2.6],[u,u+1.7,4.75,6.4]]):0,
+  P:F=>{const f=F.f;F.w([-149.8,-11.2,-118,4.8],'x',-5.6,3,[[5,'H'],[13,'S','hi','office:6.5'],['*','R','seminar:4.9','class:9.8'],[4,'H']]);F.c([-160.9,-5,-149.8,8.4],'class',0,f?'相談室':'プレイルーム');}},
 {k:'fto',n:'保健体育棟',a:-11,h:8.2,c:'#e6e1d5',st:0,roof:'#6a4840',R:[[-3,-242.1,34.2,-226],[26,-246.9,34.2,-242.1,4.2,'#8b7f76','',1]],D:[[30.5,-226],[-3,-234.1]],P:F=>{const f=F.f;F.w([-3,-242.1,34.2,-226],'x',-235.6,3,[[13,'S','lo',f?'seminar:13':'class:13'],['*','R',f?'office:5.3':'meas:8:運動の測定室',f?'class:16:実技理論の教室':'fit:16'],[8.2,'H']]);if(!f)F.c([26,-246.9,34.2,-242.1],'change')}},
  // 看護棟: 外の形は空からの写真と、大学の動画。2階の実習室は大学の公開資料の部屋。1階と、部屋の広さは想像
  {k:'nurW',n:'看護棟',a:0,h:26.6,c:'#e9e6dd',st:0,bay:5,rb:1,roof:'#aebcc6',sf:s=>s.ax==0&&s.s>0&&s.c>-290?11:0,R:[[-153,-317.6,-122.2,-300.3],[-157,-313.6,-153,-300.3,13.4],[-157,-300.3,-142.7,-279.7,13.4]],D:[[-157,-295.8,{w:1.6,np:1,sn:[2.83,.55]}],[-142.7,-295.6],[-122.2,-308.9,{np:1,sn:0}]],
@@ -2673,7 +2679,7 @@ const SITES=[MULTI,
  ln([[-179.6,-314.4],[-179.6,80],[-179.1,130],[-178.7,155],[-178,165],[-176.4,176.6]]);
  for(const[l,o]of[[W0.slice(1,5),.25],[E0.slice(1),-.25]])ln(l.map(p=>[p[0]+o,p[1]]),.13);ln([[-182.95,-314],[-182.95,80]],.13);ln([[-176.15,-314],[-176.15,80]],.13);
  // 縁石
- const kerb=(l,w=.16)=>{for(let i=0;i+1<l.length;i++){const a=l[i],e=l[i+1];for(let u=0,n=Math.ceil(Math.hypot(e[0]-a[0],e[1]-a[1])/16);u<n;u++)m.box(mix(a[0],e[0],(u+.5)/n),mix(a[1],e[1],(u+.5)/n),Math.hypot(e[0]-a[0],e[1]-a[1])/n+.02,w,Math.atan2(e[1]-a[1],e[0]-a[0]),0,.09,[.5,.5,.47],11,[.55,.55,.52])}};
+ const kerb=(l,w=.16)=>{for(let i=0;i+1<l.length;i++){const a=l[i],e=l[i+1];for(let u=0,n=Math.ceil(Math.hypot(e[0]-a[0],e[1]-a[1])/16);u<n;u++)m.box(mix(a[0],e[0],(u+.5)/n),mix(a[1],e[1],(u+.5)/n),Math.hypot(e[0]-a[0],e[1]-a[1])/n+.02,w,Math.atan2(e[1]-a[1],e[0]-a[0]),0,.09,[.24,.235,.215],11,[.30,.295,.27])}};
  kerb([[-175.9,-318],[-175.9,80],[-175.4,130],[-174.9,155],[-172.6,176]]);kerb([[-183.2,-316],[-183.2,80],[-182,130],[-180.3,155],[-181.7,180],[-177.8,194],[-173,201.5],[-160,216],[-143,240]]);kerb([[-175.9,-318],[-172.6,-324],[-169,-325.8],[-150,-325.8]]);kerb([[-183.2,-316],[-184.3,-321],[-187.5,-323.2],[-191,-323.4]]);
  // 北の三差路、とまれの線、横断歩道、段差の色
  ln([[-171,-329.4],[-92,-329.4]],.15);ln([[-214,-329.8],[-191,-329.8]],.15);ln([[-184,-333.4],[-62,-333.4]],.13);chev(-179.6,-329,0,1,wh,1);
@@ -2697,13 +2703,16 @@ const SITES=[MULTI,
  // 道のはしの細い白いポール
  for(const z of[-172,-160.5,-139.5,-118,-110.5,-103,-82.5,-64,-45.5,14,60,69.5]){m.box(-183.45,z,.09,.09,0,0,.8,[.75,.75,.73],5);m.box(-183.45,z,.1,.1,0,.62,.74,[.7,.25,.03],5)}
  // --- 並木 (木の位置は写真のまま) ---
- notree(-200,-345,-172.4,200);notree(-184,170,-168,204);for(const z of[-250,-240,-230,-219.5,-209,-198.5,-188,-178.5,-168.5,-157,-145.5,-135,-125,-103.5,-93.5,-81.5,-72.5,-61,-51,-40,-29.5,-18.5,-8.5,3,12.5,23,34,43,54.5,63.5,74.5,84,95,106.5,117,129,139.5,150,159,168,-262,-273]){const k=.8+.4*rnd(),c=rnd()<.6?[.13,.12,.035]:[.075,.1,.03];tree(-186.6+(z>140?(z-140)*.12:0)+rnd()*.5,z,5.4+rnd()*2.2,0,c.map(v=>v*k))}
+ notree(-200,-345,-172.4,200);notree(-184,170,-168,204);for(const z of[-250,-240,-230,-219.5,-209,-198.5,-188,-178.5,-168.5,-157,-145.5,-135,-125,-103.5,-93.5,-81.5,-72.5,-61,-51,-40,-29.5,-18.5,-8.5,3,12.5,23,34,43,54.5,63.5,74.5,84,95,106.5,117,129,139.5,150,159,168,-262,-273]){const k=.8+.4*rnd(),c=rnd()<.6?[.13,.12,.035]:[.075,.1,.03];tree(-186.6+(z>140?(z-140)*.12:0)+rnd()*.5,z,6.8+rnd()*2.4,5,c.map(v=>v*k*.95))}
  for(const z of[-303,-291])tree(-187.2,z,4.6,0,[.09,.11,.03]);
  // --- 南: 守衛所の小屋、黄色いしま、停止線、バスの広場 ---
  cw([-179.4,181],[-172.2,181],2.8);ln([[-176.4,176.7],[-173.1,176.7]],.4);ln([[-180,180.2],[-181.5,180.4],[-177.4,193.6]],.14);
  const hat=(P,n,c)=>{ln([...P,P[0]],.15,0,c);for(let i=1;i<n;i++){const t=i/n;ln([[mix(P[0][0],P[1][0],t),mix(P[0][1],P[1][1],t)],[mix(P[3][0],P[2][0],t),mix(P[3][1],P[2][1],t)]],.3,0,c)}};
  hat([[-173.9,182.8],[-173.9,187.6],[-170.2,187.6],[-172,182.8]],5,or);hat([[-173.4,193.6],[-166.5,200.6],[-165.4,199.6],[-170.2,193.2]],7,or);
- b(-174.2,188.2,-171,192.4,0,2.7,'#e4e6e6');b(-174.7,187.7,-170.5,192.9,2.7,2.95,'#eff0ef',5);for(const[x0,x1,z0,z1]of[[-174.24,-174.2,188.7,191.9],[-171,-170.96,188.7,191.9],[-173.8,-171.4,188.16,188.2],[-173.8,-171.4,192.4,192.44]])b(x0,z0,x1,z1,1.05,2.2,'#2c3a42',10);L(-174.2,188.2,-171,192.4);
+ // 料金所: 白い小屋、窓の帯、ななめの屋根の板、黄色いくい (歩いた動画に合わせた。寸法は推定)
+ b(-174.4,187.8,-170.8,192.8,0,.14,'#9a968e',5);b(-173.6,189.2,-171.6,191.8,.14,1.1,'#dfe0da',5);b(-173.5,189.3,-171.7,191.7,1.1,2.0,'#39444a',10);for(const x of[-173.6,-171.68])for(const z of[189.2,190.45,191.72])b(x,z,x+.08,z+.08,1.1,2.0,'#dfe0da',5);b(-173.7,189.1,-171.5,191.9,2.0,2.45,'#e3e4de',5);
+ for(const[x,z]of[[-174.1,188.4],[-171.1,188.4],[-174.1,192.4],[-171.1,192.4]]){b(x-.1,z-.1,x+.1,z+.1,.14,1.0,'#d0a436',5);b(x-.105,z-.105,x+.105,z+.105,.5,.62,'#26241f',5)}
+ for(const x of[-174,-171.2])b(x-.04,188.7,x+.04,188.78,.14,3.2,'#cfd1cc',5);for(let k=0;k<6;k++)b(mix(-174.3,-170.9,k/6),188.2,mix(-174.3,-170.9,(k+1)/6),190.4,2.75+k*.13,2.83+k*.13,'#cfd8c4',5);b(-170.95,187.9,-170.85,188.9,1.1,1.9,'#e6e6e0',5);L(-174.4,187.8,-170.8,192.8);
  ln([[-166,200.6],[-160,209],[-150,222],[-138,236.5],[-129.5,246.5]],.16);ln([[-167.6,190.5],[-162.5,200],[-147,216.5],[-143.8,222]],.15,[1.2,1.2]);for(const[x,z]of[[-166.3,196],[-155.5,212.3],[-150.8,225]])dia(x,z,-.7);
  ln([[-140,219],[-143.5,221],[-144,224],[-131,238.5]],.15);ln([[-140,219],[-126,216.6]],.15);for(let i=0;i<9;i++)ln([[mix(-143.6,-133.4,i/8),mix(224,236.2,i/8)],[mix(-140.4,-131,i/8),mix(221.6,233.6,i/8)]],.35);
  ln([[-137.6,246.6],[-133.6,244.2]],.4);
@@ -4339,6 +4348,180 @@ UNION_FRONT,
   const tip=[0,1,2].map(i=>o[i]+d[i]*2.6);for(let i=0;i<3;i++){const a=P(.96,i*2.094+.5),t=.05;tri(a,[a[0]+t,a[1],a[2]+t],tip,[0,0,1],gy);tri(a,[a[0]+t,a[1],a[2]+t],tip,[0,0,-1],gy);tri(a,[a[0],a[1]+t*2,a[2]],tip,[1,0,0],gy);tri(a,[a[0],a[1]+t*2,a[2]],tip,[-1,0,0],gy)}m.box(tip[0],tip[2],.35,.35,0,tip[1]-.17,tip[1]+.17,wt,5);
   b(-28.7,-345.7,-26.3,-343.3,0,2.6,'#dfe1df',11);b(-28,-345,-27,-344,2.6,4.5,'#c4c9ca',5);H(-28.7,-345.7,-26.3,-343.3);notree(-33,-350,-22,-339)}
 }],
+// ===== バス停の屋根と赤いタイルの歩道、西の道の歩道と駐車場の7つの出入口 (歩いた動画に合わせた。位置は空からの写真) =====
+[0,({L,LP,poly,paint,notree,ntp,tree,plate,m,hedge})=>{
+ let q=.53;const R=()=>{q=Math.sin(q*12.9898+4.1)*43758.5453;q-=Math.floor(q);return q},up=[0,1,0],AN=-9.6*Math.PI/180,AS='#474444',LF='#7a746c',KB='#7f7a70';
+ const cyl=(p,r,y0,y1,col,N=8)=>{const Q=[];for(let i=0;i<N;i++)Q.push([p[0]+Math.cos(i*6.2832/N)*r,p[1]+Math.sin(i*6.2832/N)*r]);m.prism(Q,y0,y1,lin(col),5,lin(col))},hit=(p,r)=>L(p[0]-r,p[1]-r,p[0]+r,p[1]+r);
+ const tube=(a,e,r,col,N=6)=>{const d=vnorm(vsub(e,a)),u=vnorm(cross(d,Math.abs(d[1])>.9?[1,0,0]:up)),w=cross(d,u),c=lin(col),P=(p,i)=>{const t=i/N*6.2832,k=u.map((v,j)=>v*Math.cos(t)+w[j]*Math.sin(t));return[p.map((v,j)=>v+k[j]*r),k]};for(let i=0;i<N;i++){const[a0,n0]=P(a,i),[a1]=P(a,i+1),[e0]=P(e,i),[e1]=P(e,i+1),n=P(a,i+.5)[1];m.quad(a0,a1,e1,e0,n,[0,0],[1,1],c,5)}};
+ const curb=(l,w,h,col=KB)=>{for(let i=0;i+1<l.length;i++){const a=l[i],e=l[i+1],D=Math.hypot(e[0]-a[0],e[1]-a[1]);m.box((a[0]+e[0])/2,(a[1]+e[1])/2,D+w*.5,w,Math.atan2(e[1]-a[1],e[0]-a[0]),0,h,lin(col).map((g=>v=>v*g)(.84+.2*R())),5,lin(col).map((g=>v=>v*g)(.88+.2*R())))}};
+ const cut=(a,e,k)=>{const n=Math.max(1,Math.round(Math.hypot(e[0]-a[0],e[1]-a[1])/k)),l=[];for(let i=0;i<=n;i++)l.push([mix(a[0],e[0],i/n),mix(a[1],e[1],i/n)]);return l};
+ const wl=(P,wear,y=.036)=>m.quad(...P.map(p=>[p[0],y,p[1]]),up,[wear,0],[wear,1],lin(AS),31);
+ const box=(p,a,w,d,y0,y1,c,mt=5,t=c)=>m.box(p[0],p[1],w,d,a,y0,y1,lin(c),mt,lin(t));
+ // 白くあれた丸い柱。鎖は2本の柱の間に
+ const post=(p,c='#b9b4a6',h=.82)=>{cyl(p,.095,0,h-.06,c,10);cyl(p,.075,h-.06,h-.01,c,10);cyl(p,.045,h-.01,h+.015,c,10);cyl(p,.16,0,.028,'#8f8a7d',8);hit(p,.1)};
+ const chain=(a,e)=>{let o=null;for(let i=0;i<=6;i++){const t=i/6,p=[mix(a[0],e[0],t),.70-.30*4*t*(1-t),mix(a[1],e[1],t)];if(o)tube(o,p,.013,'#a3a199',4);o=p}LP(quadB(a,e,.05))};
+ const quadB=(a,e,w)=>{const D=Math.hypot(e[0]-a[0],e[1]-a[1])||1,n=[-(e[1]-a[1])/D*w,(e[0]-a[0])/D*w];return[[a[0]+n[0],a[1]+n[1]],[e[0]+n[0],e[1]+n[1]],[e[0]-n[0],e[1]-n[1]],[a[0]-n[0],a[1]-n[1]]]};
+ // 街灯: 白い柱と、上を向いた平たい皿
+ const lt=p=>{cyl(p,.07,0,5.7,'#cfd0cc');cyl(p,.1,0,.5,'#c2c3bf');for(const[r,y,h]of[[.10,5.62,.1],[.2,5.72,.08],[.32,5.8,.08],[.42,5.88,.07]])cyl(p,r,y,y+h,'#8b8f8f',12);hit(p,.12)};
+ const man=(p,r=.34)=>{const Q=k=>Array.from({length:16},(_,i)=>[p[0]+Math.cos(i*.3927)*k,p[1]+Math.sin(i*.3927)*k]);poly(Q(r+.07),.031,'#6f6a62',11);poly(Q(r),.034,'#4d4844',11)};
+
+ // --- バス停。u=屋根の長い向き、v=それに直角 (南が +)
+ const B=(u,v)=>rotA(u,v,AN),UV=p=>rotA(p[0],p[1],-AN),bp=(u0,v0,u1,v1)=>[B(u0,v0),B(u1,v0),B(u1,v1),B(u0,v1)],TL='#936f68';
+ const rot=[[-161,154.75],[-178.3,154.45],[-184,154.75],[-188.6,155.4],[-192.2,156.4],[-195.2,157.9]].map(p=>B(...p)),wst=[[-172.75,177.6],[-172.55,180],[-172.0,182.4],[-170.7,184.9],[-168.6,187.2]];
+ const T=[B(-161,146.7),B(-196.9,146.7),[-170.55,176.2],...wst,...rot.slice().reverse()];
+ paint(7,[...rot,...rot.slice().reverse().map(p=>[p[0]+.3,p[1]+1.6])],[[-173.4,176.4],[-172.9,184],[-169,188.4],[-166,189.5],[-164,186],[-168,176]]);paint(1,T);ntp(T);notree(-172.5,169,-134,190);
+ poly(T,.026,TL,21,UV);
+ // 色のちがうタイルの四角
+ for(const[u0,v0,u1,v1,c]of[[-176.4,146.9,-174.4,149.1,'#744c4c'],[-181.6,147.5,-179.7,148.3,'#744c4c'],[-185.2,146.9,-184.2,149,'#9a7068'],[-193.4,147.2,-191.7,148.9,'#9d9186'],[-190.6,147.5,-189.2,148.5,'#9d7b70'],[-195.8,148.5,-194.3,151,'#9f7c70'],[-197.6,150.3,-195.8,152.3,'#744c4c'],[-194.6,152.6,-193.4,154.4,'#98695f'],[-172,150.6,-169.4,152.2,'#996b60'],[-168.6,147.1,-166.8,149,'#764e4d'],[-179,152.2,-176.4,153.6,'#835853']])poly(bp(u0,v0,u1,v1),.028,c,21,UV);
+ // 車道がわの低い縁石 (だいたい平ら)
+ curb([...rot.flatMap((p,i)=>i?cut(rot[i-1],p,1.1).slice(1):[p]),...cut(rot[rot.length-1],wst[4],1.1).slice(1),...wst.slice(0,4).reverse()],.16,.05,'#a29d92');
+ // 北の生けがきと縁石、すきまの葉のたまり
+ const hv=145.75,HC='#5d6433';for(const[a,e]of[[-193.2,-180.3],[-177.9,-161.5]]){hedge(B(a,hv),B(e,hv),1.55,1.12,HC);LP(bp(a+.1,hv-.62,e-.1,hv+.62))}
+ poly(bp(-196.8,144.7,-161,146.6),.024,LF,27);paint(2,bp(-196.6,144.8,-161,146.4));curb(cut(B(-196.9,146.68),B(-161,146.68),1.2),.2,.12);curb(cut(B(-193.6,144.65),B(-161,144.65),2.4),.16,.1);LP(bp(-180.5,144.6,-177.7,144.8));
+ // 落葉したけやきと、2本足の小さい札 (字は書かない)
+ {const p=B(-179.15,145.55);tree(p[0],p[1],8.6,2,[.17,.125,.09]);const s=(du,h)=>cyl(B(-178.45+du,146.2),.03,0,h,'#5a4a40');s(0,1.15);box(B(-178.8,146.2),AN,.82,.03,.93,1.14,'#d9d8d2');box(B(-179.1,146.235),AN,.14,.012,1.01,1.05,'#c03a34')}
+ // 屋根: こげ茶の鉄の柱と三角の骨、クリーム色の波板。W が正だと西のはしに横木のついたて
+ const roof=(f,l,d,end)=>{const K='#2f2825',at=(u,v)=>f(u,v),a=Math.atan2(at(1,0)[1]-at(0,0)[1],at(1,0)[0]-at(0,0)[0]),P3=(u,y,v)=>{const p=at(u,v);return[p[0],y,p[1]]},bx=(u,v,w,t,y0,y1,c,mt=5,tc=c)=>box(at(u,v),a,w,t,y0,y1,c,mt,tc);
+  const n=Math.round(l/3.7),V=[.62,d-.62];for(let i=0;i<=n;i++){const u=mix(.45,l-.45,i/n);for(const v of V){bx(u,v,.13,.13,0,2.95,K);hit(at(u,v),.12);bx(u,v,.24,.24,0,.03,'#3b3633')}bx(u,d/2,.07,d-1.2,2.5,2.57,K);bx(u,d/2,.07,d-1.2,2.9,2.97,K);
+   for(let k=0;k<6;k++){const v0=mix(V[0],V[1],k/6),v1=mix(V[0],V[1],(k+1)/6);tube(P3(u,k%2?2.92:2.55,v0),P3(u,k%2?2.55:2.92,v1),.02,K,4)}}
+  for(const v of V){bx(l/2,v,l-.7,.08,2.46,2.54,K);bx(l/2,v,l-.7,.08,2.9,2.98,K);const g=Math.round(l/.62);for(let k=0;k<g;k++){const u0=mix(.45,l-.45,k/g),u1=mix(.45,l-.45,(k+1)/g);tube(P3(u0,k%2?2.92:2.52,v),P3(u1,k%2?2.52:2.92,v),.018,K,4)}}
+  bx(l/2,d/2,l,d,3.02,3.06,'#cdb79f',5);const w=Math.round(d/.3);for(let k=0;k<w;k++)bx(l/2,(k+.5)*d/w,l-.1,.09,2.985,3.03,'#b9a28b',5);
+  for(const[u,v,x,z]of[[l/2,.03,l,.09],[l/2,d-.03,l,.09],[.03,d/2,.09,d],[l-.03,d/2,.09,d]])bx(u,v,x+.06,z,2.97,3.25,K);bx(l/2,d/2,l-.1,d-.1,3.06,3.2,'#d8d9d6',5,'#dcdddb');
+  if(end){for(const v of[1.0,1.95,2.9,d-.8])bx(.45,v,.07,.07,.25,2.5,K);for(let y=.55;y<2.45;y+=.36)bx(.45,d/2,.05,d-1.5,y,y+.05,K);bx(.45,d/2,.012,d-1.5,.55,2.4,'#8d8577');LP([at(.36,.7),at(.54,.7),at(.54,d-.7),at(.36,d-.7)]);const o=.2;tube(P3(o,0,.5),P3(o,2.98,.5),.045,K);bx(o-.05,.42,.5,.42,0,.034,'#1f1f1e',11)}};
+ roof((u,v)=>B(-181.88+u,149.47+v),15,4.35,1);
+ // 銀のベンチ、赤い丸い灰皿、バス停の札の柱 (字は書かない)
+ const bench=(u,v)=>{const p=B(u,v);box(p,AN,1.8,.42,.4,.45,'#c9cac7');for(const s of[-.7,.7])box(B(u+s,v),AN,.05,.36,0,.4,'#a9aba9');LP(bp(u-.9,v-.2,u+.9,v+.2))};bench(-176,151.1);bench(-168.9,151.1);
+ {const p=B(-180.2,153.95);cyl(p,.2,0,.42,'#8c2f33',12);cyl(p,.22,.42,.5,'#a33a3d',12);hit(p,.2);const e=B(-177.6,153.95);cyl(e,.24,0,.1,'#8e8b85',10);cyl(e,.05,.1,2.3,'#b9bab6');box(e,AN,.34,.05,1.0,1.75,'#d5d5cf');for(let i=0;i<14;i++)0;const n=B(0,1),c0=B(0,0),nn=[n[0]-c0[0],n[1]-c0[1]];for(const g of[1,-1])for(const[r,o,c]of[[.24,.03,'#c23a3c'],[.12,.034,'#e6e2dc']]){const c3=[e[0]+nn[0]*o*g,2.42,e[1]+nn[1]*o*g],t=[nn[1],-nn[0]],N=[nn[0]*g,0,nn[1]*g],v=k=>{const b=k/14*6.2832*g;return[c3[0]+t[0]*Math.cos(b)*r,c3[1]+Math.sin(b)*r,c3[2]+t[1]*Math.cos(b)*r]};for(let i=0;i<14;i++)for(const V of[c3,v(i),v(i+1)])m.vert(V,N,[0,0],lin(c),5)}hit(e,.12)}
+ // 緑にぬった駐車場4台ぶん、黒い帯、車止め
+ {const u0=-192.9,u1=-183.3,z=150.9,e=u=>mix(154.8,156.55,Math.max(0,Math.min(1,(-184-u)/8.5)));const G=[B(u1,z),B(u0,z),B(u0,e(u0)-.05),B(-188.4,e(-188.4)-.1),B(u1,e(u1)-.05)];
+  poly(bp(u0-.9,149.35,u1+.35,z),.031,AS,29);poly([B(u0-.9,z),B(u0,z),B(u0,e(u0)),B(u0-.9,e(u0)+.2)],.031,AS,29);poly(G,.031,'#65a184',29);
+  for(let i=0;i<=4;i++){const u=mix(u1,u0,i/4);wl([B(u-.075,z+.05),B(u+.075,z+.05),B(u+.075,e(u)),B(u-.075,e(u))],.97)}poly(bp(u0,z-.02,u1,z+.12),.036,'#a9b4a8',5);
+  for(let i=0;i<4;i++)for(const s of[-.62,.62]){const u=mix(u1,u0,(i+.5)/4)+s;box(B(u,z+.42),AN,.62,.15,.03,.15,'#4a4540');}
+  curb(cut(B(u0-.95,149.3),B(u1+.4,149.3),1),.12,.045,'#6a645c');curb(cut(B(u0-.95,149.3),B(u0-.95,e(u0)+.2),1),.12,.045,'#6a645c');curb(cut(B(u1+.4,149.3),B(u1+.4,154.6),1),.12,.045,'#6a645c');
+  const p=B(-188.3,149.75);cyl(p,.045,0,2.75,'#dcdcd8');const c=B(-188.3,149.7);box(p,AN+.25,.62,.03,2.35,3.2,'#9b9a94',5);box(p,AN+.25,.5,.05,2.42,3.12,'#c9cac5',5);hit(p,.07)}
+ // 街灯と青いPの札
+ lt(B(-171.8,144.35));lt(B(-194.1,146.15));
+ {const p=B(-190.4,144.4),Q=(x,y,w,h,c,o)=>{const e=B(-190.4+x,144.4+o);box(e,AN,w,.02,y,y+h,c)};cyl(p,.035,0,1.9,'#d6d7d3');Q(0,1.62,.62,.86,'#e9e9e5',.03);Q(0,1.86,.46,.46,'#2c4f93',.05);Q(-.07,1.93,.06,.32,'#eeeeea',.065);Q(.03,2.19,.2,.06,'#eeeeea',.065);Q(.03,2.06,.2,.05,'#eeeeea',.065);Q(.11,2.08,.05,.15,'#eeeeea',.065)}
+
+ // --- 西の道の歩道。xo=縁石がわ、xi=植えこみがわ
+ const ip=(l,z)=>{let i=0;while(i<l.length-2&&z>l[i+1][1])i++;const a=l[i],e=l[i+1];return mix(a[0],e[0],(z-a[1])/(e[1]-a[1]))},xo=z=>ip([[-175.78,40],[-175.78,80],[-175.28,130],[-174.78,155],[-172.5,176]],z),xi=z=>ip([[-173.0,40],[-173.0,80],[-172.55,130],[-172.1,155],[-170.6,170],[-170.2,176.2]],z);
+ const band=(z0,z1,f,g,y,c,mt,uv)=>{const n=Math.max(1,Math.ceil((z1-z0)/4));for(let i=0;i<n;i++){const a=mix(z0,z1,i/n),e=mix(z0,z1,(i+1)/n);poly([[f(a),a],[g(a),a],[g(e),e],[f(e),e]],y,c,mt,uv)}};
+ const IS=[[42.5,53.5],[59.5,71],[77,90],[96.5,108.5],[114.8,127.8],[134,147],[153,164.4],[169.7,176.3]],g66=()=>[.2,.2],GR='#79746a';
+ band(41,176.9,z=>xo(z),z=>xi(z)+.12,.026,GR,66,g66);poly([[xo(176),176],[-172.7,177.5],[-170.4,176.2],[xi(175.9),175.9]],.026,GR,66,g66);
+ // こけと、うすい砂のすじ
+ for(let z=42;z<172;z+=3.1){if(!IS.some(([a,e])=>z>a+1&&z<e-3))continue;const w=.3+.5*R();band(z,z+3.1,y=>xo(y)+.12,y=>xo(y)+.12+w,.0285,R()<.5?'#73705f':'#757062',66,g66);if(R()<.6)band(z,z+3.1,y=>xi(y)-.3,y=>xi(y)-.1,.0285,'#7b7264',66,g66)}
+ for(const[z,w]of[[172.6,1.5],[119.9,1.5]])band(z,z+.32,y=>xi(y)-.55-w,y=>xi(y)-.55,.03,'#5f3a37',66,g66);
+ for(const[z,o]of[[170.9,1.2],[166.2,.65],[104.4,1.3],[173.8,1.7]])man([xi(z)-o,z]);
+ // 出入口: 茶と白の矢はず。はしは丸くふくらんだ縁石の帯
+ IS.forEach(([a,e],i)=>{const b=IS[i+1];if(!b)return;const z0=e,z1=b[0],bow=(z,s)=>Array.from({length:7},(_,k)=>{const t=k/6;return[mix(xi(z),xo(z),t),z+s*(-.15-1.0*t*t)]});
+  const N0=bow(z0,1),S0=bow(z1,-1);poly([...N0,...S0.slice().reverse()],.0295,'#777068',73);curb(N0,.2,.045,'#8d887c');curb(S0,.2,.045,'#8d887c');curb(cut([xi(z0),z0],[xi(z1),z1],1),.2,.05,'#8d887c');
+  // 駐車場がわはアスファルト
+  paint(7,[[-172.9,z0+.1],[-171.4,z0+.1],[-171.4,z1-.1],[-171.6,z1-.1]]);
+  for(const[z,s]of[[z0,-1],[z1,1]]){const y=z+s*.35;if(y<44)continue;post([mix(xo(y),xi(y),.42),y])}});
+ // 植えこみの島: 縁石、落ち葉と枯れ草、大きい木
+ IS.forEach(([a,e],i)=>{const C=i==7,X=z=>C?-167.9:-166.9,P=[[xi(a),a],[X(a),a+(C?.4:.6)],[X(e),e-.4],[xi(e),e]];if(C)P[2]=B(-193.7,146.6),P[3]=B(-196.95,146.6);paint(2,P);poly(P,.03,'#7d776c',27);
+  curb([...cut(P[0],P[3],1.1)],.2,.15,'#6c665c');curb(cut(P[0],P[1],1.4),.18,.14,'#6c665c');curb(cut(P[1],P[2],1.8),.18,.14,'#6c665c');if(!C)curb(cut(P[2],P[3],1.4),.18,.14,'#6c665c');
+  if(!C&&!(i%2))hedge([X(a)-.35,a+2],[X(a)-.35,e-2],.7,.4,'#5d3f2e')});
+ const cam=[.155,.18,.050];for(const[x,z,h]of[[-169.6,159.6,9.2],[-169.3,140.4,8.6],[-168.4,121,8.8],[-169.6,102.4,8.8],[-169.8,83.6,8.4],[-169.4,65.2,7.8],[-169.6,47.4,7.8]]){tree(x+.5,z,h*1.02,5,cam);hit([x+.5,z],.3)}
+ for(const z of[142,87.5])lt([xi(z)+1.1,z]);
+ // 道がわの柱と鎖
+ IS.forEach(([a,e],i)=>{const z0=i?a+1.5:43,z1=i==7?175.4:e-1.5,n=Math.round((z1-z0)/2.9);let o=null;for(let k=0;k<=n;k++){const z=mix(z0,z1,k/n),p=[xo(z)+.3,z];post(p);if(o)chain(o,p);o=p}});
+ // 角: 黒い柱、銀のU字の車止め、白い標識の柱
+ post([-172.25,182.6],'#4a4643',.85);post([-172.35,178.1],'#aca798');{const a=[-172.2,179.6],e=[-171.95,180.9],S='#a9adae';tube([a[0],0,a[1]],[a[0],.7,a[1]],.035,S);tube([e[0],0,e[1]],[e[0],.7,e[1]],.035,S);tube([a[0],.68,a[1]],[a[0]+.02,.8,a[1]+.12],.035,S);tube([e[0],.68,e[1]],[e[0]-.02,.8,e[1]-.12],.035,S);tube([a[0]+.02,.8,a[1]+.12],[e[0]-.02,.8,e[1]-.12],.035,S);LP(quadB(a,e,.07))}
+ {const p=[-172.3,177.7];cyl(p,.035,0,3.1,'#d9dad6');box(p,.1,.05,.46,2.45,3.15,'#b9bab6')}
+ // 2本足の案内板のうら (字は書かない)
+ {const c=[-169.6,174.6],a=1.2,d=[Math.cos(a),Math.sin(a)];for(const s of[-.62,.62]){const p=[c[0]+d[0]*s,c[1]+d[1]*s];box(p,a,.09,.09,0,1.95,'#6d6762');hit(p,.08)}box(c,a,1.16,.05,1.25,1.9,'#4b413c');box([c[0]-d[1]*-.035,c[1]+d[0]*-.035],a,.95,.02,1.55,1.8,'#d8d7d0')}
+ // D駐車場の塔: 上は白、下は灰色、間に細い黄の線
+ {const p=[-169.75,170.75],a=-.16,s=[-Math.sin(a),Math.cos(a)];box(p,a,.78,.2,0,1.25,'#8d8781');box(p,a,.78,.2,1.25,2.75,'#dcdbd4');box(p,a,.785,.205,1.98,2.0,'#c9c266');for(const g of[1,-1])plate(p[0]+s[0]*.11*g,1.55,p[1]+s[1]*.11*g,[s[0]*g,s[1]*g],'D 駐車場',5,.7,3);LP(quadB([p[0]-.39,p[1]+.06],[p[0]+.39,p[1]-.06],.12))}
+ // 駐車場の案内板 (字は白い帯だけ) と、赤い矢印の白い札
+ {const p=[-169.9,162.9],a=.1;for(const s of[-.42,.42])cyl([p[0]+s,p[1]+s*.1],.04,0,2.1,'#8f8f8b');box(p,a,.98,.05,1.02,2.12,'#b7b6ae');box([p[0],p[1]+.03],a,.96,.03,1.88,2.1,'#4b4844');for(const y of[1.12,1.36,1.6])box([p[0],p[1]+.035],a,.86,.03,y,y+.17,'#e4e3dc');LP(quadB([p[0]-.45,p[1]],[p[0]+.45,p[1]],.06))}
+ const pz=(x,z)=>{const a=.08,Q=(u,y,w,h,c,o)=>box([x+u,z+o+u*.08],a,w,.02,y,y+h,c);cyl([x-.05,z],.035,0,1.75,'#dadbd7');cyl([x-.05,z],.037,1.3,1.38,'#c9a63a');Q(0,1.72,.9,.56,'#e6e6e1',.045);Q(0,1.72,.9,.56,'#c9cac5',-.045);Q(-.08,1.84,.5,.07,'#c4303a',.06);Q(.2,1.80,.07,.15,'#c4303a',.06);Q(.26,1.835,.06,.08,'#c4303a',.06);Q(.24,1.98,.05,.24,'#3b6fc0',.06);Q(.3,2.17,.12,.05,'#3b6fc0',.06);Q(.3,2.07,.12,.045,'#3b6fc0',.06);Q(.35,2.08,.045,.13,'#3b6fc0',.06);hit([x-.05,z],.07)};
+ for(const z of[163.6,146.2,127,107.7,89.2,70.2])pz(xi(z)+.75,z);
+ // 道の向こうの白いパイプのさく
+ {const l=[[-182.5,181.6],[-181.0,186.6],[-179.2,192.6],[-177.2,198.4]];for(let i=0;i<3;i++){const c=cut(l[i],l[i+1],1.6);c.forEach((p,k)=>{cyl(p,.045,0,1,'#d9dad6');const e=c[k+1];if(e)for(const y of[.35,.65,.95])tube([p[0],y,p[1]],[e[0],y,e[1]],.03,'#d9dad6',5)});LP(quadB(l[i],l[i+1],.06))}}
+}],
+// ===== 陸上トラック: 1周400m・8レーンの土の走路と芝、走り幅とびの助走路、投てきの囲い、まわりの並木と道、プール (位置と形は空からの写真、周の長さとレーンの数は大学の資料。線の見え方、囲いの高さ、照明、木の種類は想像) =====
+[0,({b,H,HP,L,LP,poly,paint,notree,tree,lamp,W,m,rnd})=>{
+ const cx=37.6,zn=-460.2,zs=-374.8,Q=(x0,z0,x1,z1,y,c,k=5)=>poly([[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y,c,k),
+  // 半径 r の小判形。n は半円の分け方
+  ov=(r,n=20)=>{const P=[];for(let i=0;i<=n;i++){const a=Math.PI*i/n;P.push([cx+Math.cos(a)*r,zs+Math.sin(a)*r])}for(let i=0;i<=n;i++){const a=Math.PI*(1+i/n);P.push([cx+Math.cos(a)*r,zn+Math.sin(a)*r])}return P},
+  ring=(r0,r1,y,c,k=5)=>{const A=ov(r0),B=ov(r1);for(let i=0;i<A.length;i++){const j=(i+1)%A.length;poly([A[i],B[i],B[j],A[j]],y,c,k)}},
+  arc=(x,z,rx,rz,a0,a1,n,f)=>{for(let i=0;i<n;i++){const p=k=>{const a=(a0+(a1-a0)*k/n)*Math.PI/180;return[x+Math.cos(a)*rx,z+Math.sin(a)*rz]};f(p(i),p(i+1),i)}},
+  blob=(x,z,rx,rz,y,c,n=14)=>{const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=.9+.2*rnd();P.push([x+Math.cos(a)*rx*k,z+Math.sin(a)*rz*k])}poly(P,y,c,11)};
+ notree(-21,-511.9,96,-292);
+ paint(2,[-21,-511.9,95.8,-292]);paint(6,ov(45.9),[-36.5,-478,-19,-423],[-13.9,-500,-6,-340]);paint(2,ov(35.6));
+ paint(7,[-18.6,-511.9,-14,-342],[[-18.6,-342],[-14,-342],[-13,-318],[-11.6,-293],[-24,-293],[-21.5,-310]],[88.2,-511.9,91.8,-288]);paint(8,[-28.5,-371.5,-14,-364]);
+ // 走路。線は土の上でうすく消えかけた白
+ ring(35.6,45.9,.03,'#c1b295',11);for(let i=0;i<=8;i++){const r=35.75+i*1.22;ring(r-.03,r+.03,.036,i==0||i==8?'#d8d0be':'#cabfa7')}
+ for(const z of[-374.8,-460.2])Q(-8,z-.04,2,z+.04,.038,'#e4ded0');for(let i=0;i<8;i++)Q(73.35+i*1.22,-445-i*.9,74.55+i*1.22,-444.92-i*.9,.038,'#ddd6c6');
+ // 内がわのへりの、低い白い線石
+ ring(35.42,35.56,.05,'#d6d3c8');
+ // 走り幅とび: 青い助走路2レーンと両はしの砂場
+ Q(65.4,-453,71.2,-444.6,.032,'#b3a48a',11);Q(63,-391.5,72,-379,.032,'#a99c83',11);Q(65.8,-389.5,70.4,-380.8,.04,'#cdbf9f',11);Q(66.4,-452,69.6,-445.6,.04,'#cdbf9f',11);
+ Q(66.3,-444.5,69.5,-391.5,.045,'#5a86ad',11);for(const x of[66.36,67.9,69.44])Q(x-.035,-444.5,x+.035,-391.5,.05,'#dfe5e8');for(const z of[-442.6,-393.6])Q(66.4,z-.1,69.4,z+.1,.052,'#eef0ee');
+ // 高とびの土の扇形とマット
+ blob(6.6,-377,4.6,8,.032,'#a99a80');b(4.8,-375.4,9.8,-373,0,.55,'#c9c6ba',5,5,'#39434d');L(4.8,-375.4,9.8,-373);for(const x of[4.9,9.7]){b(x-.04,-376,x+.04,-375.92,0,1.9,'#c8ccce',5);b(x-.25,-376.2,x+.25,-375.72,0,.05,'#6a7074',5)}
+ // 赤茶の細い助走路 (やり投げと読んだ)、先の砂地
+ blob(35.8,-360,5,10,.031,'#ab9b81',16);Q(38.4,-369,41,-339.6,.036,'#9a6450',11);for(const x of[38.45,40.95])Q(x-.03,-369,x+.03,-339.6,.04,'#cfc3b2');Q(33.7,-510,37.5,-506.4,.032,'#9d5f4b',11);
+ // 投てきの円と、あみの囲い。口は北西
+ blob(61,-364.5,8.6,10.4,.031,'#a89a80',18);arc(61,-362,1.25,1.25,0,360,18,(a,e)=>poly([[61,-362],a,e],.045,'#b7b4aa',5));arc(61,-362,1.3,1.3,0,360,18,(a,e)=>{const d=p=>[61+(p[0]-61)*1.06,-362+(p[1]+362)*1.06];poly([a,d(a),d(e),e],.05,'#e8e8e2',5)});
+ {const P=[];arc(61,-364.6,5.2,7.6,-62,205,10,(a,e,i)=>{if(!i)P.push(a);P.push(e)});for(let i=0;i<P.length;i++){const[x,z]=P[i];b(x-.05,z-.05,x+.05,z+.05,0,4.4,'#5a6a62',5);if(i){const[u,v]=P[i-1],D=Math.hypot(x-u,z-v),A=Math.atan2(z-v,x-u);for(let y=.05;y<4.4;y+=.62)m.box((x+u)/2,(z+v)/2,D,.02,A,y,y+.025,lin('#54645c'),5);for(let k=1;k<4;k++)m.box(u+(x-u)*k/4,v+(z-v)*k/4,.02,.02,A,0,4.4,lin('#54645c'),5);const n=[-(z-v)/D*.08,(x-u)/D*.08];LP([[u+n[0],v+n[1]],[x+n[0],z+n[1]],[x-n[0],z-n[1]],[u-n[0],v-n[1]]])}}}
+ // 西の並木とアスファルトの道、照明の柱、空き地の木
+ const gc=()=>{const k=.8+.45*rnd(),c=rnd()<.5?[.085,.1,.03]:[.11,.12,.035];return c.map(v=>v*k)};
+ for(const z of[-476,-465.5,-455,-443,-433,-424,-414,-403,-394,-384,-373,-363,-353,-344])tree(-12+rnd()*.4,z,8.2+rnd()*1.6,5,gc());
+ for(const[x,z,h]of[[-35,-471.4,7.5],[-26,-470.6,8.6],[-20.4,-463,7],[-19.6,-435,8.4],[-31.5,-427.5,6.6],[-21.2,-425,8],[-11.6,-496,9],[-10,-507.5,9.5],[5,-508.4,9.8],[-3.4,-501.5,7.6],[41,-508.6,3.4],[73,-505.8,10],[76.4,-496,6.6],[82,-491,8]])tree(x,z,h,5,gc());
+ b(-26.7,-445.4,-26.3,-445,0,13,'#8b9396',5);b(-27.6,-445.5,-25.4,-444.9,12.6,13.3,'#c3c8c9',5);L(-26.75,-445.45,-26.25,-444.95);for(const z of[-485,-405,-350]){b(-13.7,z-.1,-13.5,z+.1,0,10,'#8b9396',5);b(-13.9,z-.8,-13.3,z+.8,9.7,10.3,'#c3c8c9',5);L(-13.75,z-.15,-13.45,z+.15)}
+ // 東の道: 切れ切れの四角い生けがきと白い線
+ for(const x of[88.45,91.55])Q(x-.06,-510.5,x+.06,-292,.04,'#dfe0db');
+ for(let z=-509;z<-295;z+=5.8)for(const[x,w]of[[87.1,.5],[93.7,.65]]){b(x-w,z,x+w,z+4.4,0,1.05,'#38481f',25,25,'#42532a');L(x-w,z,x+w,z+4.4)}
+ // 南: しげった木の列、金あみの中のプール
+ b(-1,-329.4,84,-326.2,0,1.5,'#3a4a22',25,25,'#435529');L(-1,-329.4,84,-326.2);
+ for(let i=0;i<13;i++)tree(1+i*6.7+rnd(),-325.6+rnd()*1.2,5.2+rnd()*2.6+(i>9?2:0),5,gc());tree(-9,-332,9.4,0,[.17,.16,.06]);tree(-10,-341,8,5,gc());tree(80,-300,8.6,0,[.15,.15,.055]);tree(84,-331.5,7.4,5,gc());
+ paint(8,[-10,-321,60,-296]);Q(-1.2,-320.4,59,-296.6,.03,'#c9c1ae',11);Q(5.3,-318.7,56.2,-297.9,.06,'#dfe2df',5);Q(5.7,-318.3,55.8,-298.3,.075,'#58b0d2',5);for(let i=1;i<8;i++)Q(6.4,-318.3+i*2.5-.09,55.1,-318.3+i*2.5+.09,.085,'#2f6f9a');
+ for(let i=0;i<8;i++)for(const x of[4.5,56.4])b(x,-317.4+i*2.5,x+.6,-316.8+i*2.5,0,.5,'#d9dcda',5);
+ for(const[ax,c,u0,u1]of[[0,-321.4,-10.4,60.4],[0,-293.6,-10.4,60.4],[1,60.4,-321.4,-293.6],[1,-10.4,-321.4,-293.6]]){const B=(a,e,y0,y1,t)=>ax?b(c-t,a,c+t,e,y0,y1,'#4d6a5c',5):b(a,c-t,e,c+t,y0,y1,'#4d6a5c',5);for(const y of[.06,.6,1.2,1.8])B(u0,u1,y,y+.05,.02);const n=Math.round((u1-u0)/2.6);for(let i=0;i<=n;i++){const v=u0+(u1-u0)*i/n;B(v-.035,v+.035,0,1.85,.035)}}
+ H(-10.45,-321.45,60.45,-293.55);
+}],
+// 特別支援教育センターの西がわ (動画と空からの写真): 丸い窓が1つの白い壁、奥のガラスの壁と赤茶のひさしの入口、黄色い線、低い生けがきと白いさく、手前の草地
+[-10.4,({b,H,L,W,m,poly,plate,rnd,hedge,paint})=>{const w='#d3d3cd',j='#8d8e8b',f='#d9dad6',br='#4e3a36';
+ // 別棟の西の壁: コンクリートの目地と丸い窓
+ const X=-160.9;for(const z of[-4.15,-.0,4.45])b(X-.05,z-.018,X,z+.018,0,8.35,j,5);for(const y of[4.45,7.7])b(X-.055,-5.02,X,8.42,y-.03,y+.03,'#4d4f50',5);
+ {const cz=2.2,cy=2.25,N=32,r=.78,P=(a,s,o)=>{const p=W(X-o,cz+Math.cos(a)*s);return[p[0],cy+Math.sin(a)*s,p[1]]},n0=(q=>[q[0],0,q[1]])(W(-1,0)),g=lin('#7d888c'),e=lin('#8b8c89');
+  for(let i=0;i<N;i++){const a=i*2*Math.PI/N,c=(i+1)*2*Math.PI/N;m.quad(P(a,0,.06),P(a,r,.06),P(c,r,.06),P(c,0,.06),n0,[0,0],[1,1],g,5);m.quad(P(a,r,.065),P(a,r+.07,.065),P(c,r+.07,.065),P(c,r,.065),n0,[0,0],[1,1],e,5)}}
+ // 奥の2階ぶんのガラスの壁の白いわく
+ const G=-149.8;for(let i=0;i<=8;i++){const z=-10.65+i*.7;if(z>-8.65&&z<-6.15)b(G-.07,z-.03,G+.02,z+.03,2.8,6.1,f,5);else b(G-.07,z-.03,G+.02,z+.03,0,6.1,f,5)}
+ for(const y of[2.8,3.75,4.85,5.7,6.07])b(G-.07,-10.68,G+.02,-5.02,y-.03,y+.03,f,5);
+ b(G-.03,-10.65,G-.01,-5.05,3.2,3.95,'#bfc3c0',5);
+ // 赤茶のひさしと2本の柱、床
+ b(G-2.9,-9.75,G,-5.1,2.62,3,br,11);for(const z of[-9.4,-5.45]){b(G-2.7,z-.09,G-2.5,z+.09,0,2.62,'#5c3337',5);L(G-2.72,z-.11,G-2.48,z+.11)}
+ poly([[G-3.1,-10],[G,-10],[G,-5.02],[G-3.1,-5.02]],.034,'#7d6460',21);
+ plate(...(p=>[p[0],2.81,p[1]])(W(G-2.92,-7.42)),(q=>[q[0],q[1]])(W(-1,0)),'特別支援教育センター',5,.62);
+ // コンクリートの植えこみばち
+ b(-160.7,-6.5,-158.7,-5.03,0,.75,'#a5a49c',11,5,'#3f3a2c');L(-160.7,-6.5,-158.7,-5.03);
+ hedge([-160.3,-5.7],[-159.3,-5.8],.75,1.5,'#434d2e');hedge([-159.5,-5.8],[-158.9,-5.8],.6,1.15,'#4c5632');paint(7,[[-160.9,-11.6],[-153,-11.6],[-153,-5.02],[-160.9,-5.02]]);
+ // 屋上の階段室
+ b(-148.6,-7,-143.8,-2.2,7.6,9.7,w,11);b(-148.62,-7.02,-143.78,-2.18,9.3,9.36,j,5);
+ // 黄色い線
+ const Y='#a08c4a';poly([[X-1.75,-6.9],[X-1.5,-6.9],[X-1.5,14.5],[X-1.75,14.5]],.036,Y,31);poly([[X-1.75,-7.15],[-153.2,-7.6],[-153.2,-7.35],[X-1.75,-6.9]],.036,Y,31);
+}],
+[0,({b,L,LP,poly,paint,ntp,notree,tree,hedge,m,rnd})=>{
+ // 影を木と読みちがえていた所の木をはずす
+ notree(-160,1,-149,19);notree(-149,6,-117,14.6);notree(-157.5,36,-151,42);
+ // 駐車場の西のふち: 縁石と草地
+ poly([[-173.3,2.5],[-169.7,2.5],[-169.7,42.5],[-173.3,42.5]],.03,'#686a52',27);paint(2,[[-173.3,2.5],[-169.7,2.5],[-169.7,42.5],[-173.3,42.5]]);b(-169.75,3,-169.55,42.5,0,.12,'#55524c',11);
+ {const C=['#807650','#74764c','#8a7c56','#626b40'].map(lin);for(let i=0;i<2000;i++){const x=-173.1+rnd()*3.2,z=3+rnd()*39,h=.08+rnd()*.17,a=rnd()*6.28,w=.007+rnd()*.007,t=.12*rnd(),c=Math.cos(a),d=Math.sin(a),n=[-d,.6,c];m.quad([x-c*w,.02,z-d*w],[x+c*w,.02,z+d*w],[x+c*.001-d*t,h,z+d*.001+c*t],[x-c*.001-d*t,h,z-d*.001+c*t],n,[0,0],[1,1],C[i%4],5);m.quad([x+c*w,.02,z+d*w],[x-c*w,.02,z-d*w],[x-c*.001-d*t,h,z-d*.001+c*t],[x+c*.001-d*t,h,z+d*.001+c*t],[d,.6,-c],[0,0],[1,1],C[i%4],5)}}
+ for(const[z0,z1]of[[4,8.5],[31,34.5]]){hedge([-172.2,z0],[-172.2,z1],1.1,.75,'#4c5b2e');L(-172.75,z0,-171.65,z1)}
+ // 南の植えこみの島と桜
+ {const P=[[-169,43],[-159.2,43],[-158.6,47],[-169,47]];poly(P,.035,'#6d5a48',27);paint(6,P);for(let i=0;i<4;i++){const p=P[i],q=P[(i+1)%4],l=Math.hypot(q[0]-p[0],q[1]-p[1]);m.box((p[0]+q[0])/2,(p[1]+q[1])/2,l,.18,-Math.atan2(q[1]-p[1],q[0]-p[0]),0,.13,lin('#6b6862'),11)}}
+ tree(-166.6,44.2,6.8,7,[.12,.10,.09]);tree(-161.6,45.2,6.2,7,[.12,.10,.09]);
+ // 建物の北: 白いさくと低い生けがき、丸い常緑の木
+ {const A=[-151.6,15.4],B=[-156.9,-2.2],D=Math.hypot(B[0]-A[0],B[1]-A[1]),u=[(B[0]-A[0])/D,(B[1]-A[1])/D],q=s=>[A[0]+u[0]*s,A[1]+u[1]*s],an=-Math.atan2(u[1],u[0]),wh=lin('#d4d6d3');
+  for(let s=0;s<=D;s+=.16)m.box(...q(s),.045,.03,an,.12,1.12,wh,5);for(const y of[.18,1.08])m.box(...q(D/2),D,.05,an,y-.03,y+.03,wh,5);for(let s=0;s<=D;s+=2)m.box(...q(s),.08,.08,an,0,1.18,wh,5);
+  const n=[-u[1],u[0]];LP([[A[0]+n[0]*.1,A[1]+n[1]*.1],[B[0]+n[0]*.1,B[1]+n[1]*.1],[B[0]-n[0]*.1,B[1]-n[1]*.1],[A[0]-n[0]*.1,A[1]-n[1]*.1]]);
+  const hd=(s0,s1,o,w,h,c)=>{const e=(s,k)=>{const p=q(s);return[p[0]+(-Math.abs(n[0]))*k,p[1]+(n[0]>0?-n[1]:n[1])*k]};hedge(e(s0,o),e(s1,o),w,h,c);LP([e(s0,o-w/2),e(s1,o-w/2),e(s1,o+w/2),e(s0,o+w/2)])};
+  hd(.6,3,1,1,.95,'#4a5230');hd(4.4,7.4,1.1,1,.8,'#55622f');hd(10,16,1.1,1.1,.85,'#55622f')}
+ tree(-150.2,3.4,6.2,5,[.05,.08,.035]);tree(-148.6,42,4.6,5,[.06,.09,.04]);
+}],
 // ===== 特別支援教育センターの東のつまの外階段と、図書館の西の道から西へのびる林の中の道 (写真 と空からの写真)。外階段はのぼれない =====
 [-10.4,({b,H,L,W,m})=>{const X=-118,w='#dedbd2',g='#b4b1a7',ks='#9c998f';
  // 外階段: 前とうしろの2列。z の +がわが南
@@ -4430,15 +4613,19 @@ const RD={
   [16.6,201,28,264,2,.42,0],[32,198,42.6,258,2,.36,0],[45.4,182,57,253,2,.34,0],[59,180.6,70.6,247,2,.34,0],[4.4,221,11.6,266,2,.42,1.1],[-13.6,222,-6.6,264,2,.6,1.1],[-31.4,240,-25.4,268.4,-1,.72,.75],[1.2,200.4,4.2,218,-1,.4,0],
   [-92,273.5,-72,270,-1,.45,0],[-63.6,252,-60.6,277.6,1,.35,0],
   [-76,301.6,-20,291.6,1,.25,0],[-7,286.6,32,279.6,1,.3,0],[-63,316.6,-10,307.6,2,.3,0],[-5,302.4,45,293.6,2,.35,0],[-50,328.6,-8,321.6,2,.35,0],[-2,315.4,47,306.4,2,.35,0],[-42,341.4,-6,335.4,2,.3,0],[2,329,49,320.4,2,.35,0],[4,343,38,337,2,.35,0],[54.6,282,62,326,1,.3,0],
-  [-171,48.6,-158.6,46.6,1,.7,0],[-171,66,-158.6,64,2,.5,1],[-170,84,-154.6,81.4,2,.5,1],[-171,103.4,-143.6,98.6,2,.45,1],[-171.4,121.4,-139.6,115.6,2,.4,1],[-171,141,-136,134.6,2,.35,1],[-170,160.4,-133,153.6,2,.5,1],[-167.9,173.4,-144,168.6,-1,.6,0],[-168.4,6.6,-166.4,38,-1,.6,0],
+  [-171,48.6,-158.6,46.6,1,.7,0],[-171,66,-158.6,64,2,.5,1],[-170,84,-154.6,81.4,2,.5,1],[-171,103.4,-143.6,98.6,2,.45,1],[-171.4,121.4,-139.6,115.6,2,.4,1],[-171,141,-136,134.6,2,.35,1],[-170,160.4,-133,153.6,2,.5,1],[-167.9,173.4,-144,168.6,-1,.6,0],[-169.3,4.4,-169.3,19.4,-1,.6,0],[-169.3,30.6,-169.3,40.6,-1,.5,0],
   [-78.9,-315.9,-68.6,-274.6,2,.65,1],[-63.3,-316.8,-52.6,-277.6,2,.65,1],[-49.6,-306,-43.4,-282,2,.55,0],[-126.8,-275,-126.8,-262,1,.8,0],[-155.6,-271,-155.6,-262,-1,.7,0],
   [20,-190.6,80,-200.4,-1,.55,0],[23,-180.8,56,-186.4,1,.6,0],[126.6,190.6,152,186.4,2,.2,0],[266,-62.6,288,-66,-1,.4,0],
   ...Array.from({length:10},(_,k)=>{const z=-48.6+17.6*k,x=269.4+3.35*k+(k>6?(k-6)*1.4:0);return[x,z,x+22,z-3.3,2,.3,.9]}),
  ],
 };
+// 西の道ぞいの植えこみの島のぶん、駐車の列を東から始める
+for(const r of RD.rows)if(r[0]<-169&&r[1]>40&&r[1]<165){const t=(-166.4-r[0])/(r[2]-r[0]);r[1]+=(r[3]-r[1])*t;r[0]=-166.4}
 D.rows=RD.rows;D.ln=[];D.cw=[];
 // 建物の新しい所: OKB岐阜大学プラザ(2023年度)、糖鎖生命コア研究所、保育園の増築。形は配置図と写真から。細かい寸法は推定
 // 本部棟の東の駐輪場は、動画に合わせて site.js で作りなおした
+// 西のバス停の屋根も site.js で作りなおした
+D.sh=D.sh.filter(s=>!(s[0]=='w'&&s[2][0][0]==-139.6));
 D.sh=D.sh.filter(s=>!(s[0]=='g'&&[[-59.5,202.5],[-37.4,205.5],[-48.4,202.7],[-41.7,206]].some(p=>inPoly(...rotA(p[0],p[1],-10.38*Math.PI/180),s[2]))));D.b=D.b.filter(b=>!(b[1]==3.6&&inPoly(...rotA(-54,202.7,-10.38*Math.PI/180),b[4])));
 const OKB={a:-.18,c:[-87,253.1]};// 1本目の動画の27〜40秒で、歩道から見える角の向きに合わせた (推定)
 const okb=(x,z)=>{const c=Math.cos(OKB.a),s=Math.sin(OKB.a);return[OKB.c[0]+x*c-z*s,OKB.c[1]+x*s+z*c]},okr=(x0,z0,x1,z1)=>[okb(x0,z0),okb(x1,z0),okb(x1,z1),okb(x0,z1)];
@@ -4530,8 +4717,8 @@ SITES.unshift([0,({b,L,ring,paint,notree,ntp,plate,m})=>{
 //  nav.clear(ax,az,bx,bz,r,f) まっすぐ通れるか  nav.path(ax,az,af,bx,bz,bf) 道の点 [[x,z,f],...]
 //  nav.settle(o) 階段にいるときの階と高さ(o.f,o.y)を決める  nav.bld(x,z,f) 建物の番号(外は-1。f=0 なら2階の張り出しの下は外)  nav.ov(x,z) 張り出しの下なら天井の高さ
 const START=[-16.5,77];
-const YARD=[[-193.3,-489],[-62,-489],[-62,-471],[-36.5,-471],[-36.5,-406],[-13,-406],[-13,-342],[-16,-308],[-12,-291],[93.5,-288],[94,-166],[98,-141],[114,-131],[190,-129],[270,-127],[285,-103],[299,-42],[307,20],[313,120],[313,244],[262,246],[196,247],[104,251],[86,276],[30,279],[-40,298],[-96,293],[-117,285],[-137,276.5],[-146,270.5],[-153,259.2],[-159.4,249.8],[-164.4,239.8],[-169.4,230.8],[-174.8,221.8],[-179.3,211.8],[-183.8,199.8],[-186.8,189.8],[-189.8,179.8],[-191.3,170],[-192.3,155],[-193.3,130]];
-const GX0=-204,GZ0=-500,GS=.5,GW=1048,GH=1612,NS=2,NW=262,NH=403;
+const YARD=[[-193.3,-489],[-62,-489],[-62,-471],[-36.5,-471],[-36.5,-477],[-20,-477],[-20,-510.5],[95.5,-510.5],[95.5,-288],[94,-166],[98,-141],[114,-131],[190,-129],[270,-127],[285,-103],[299,-42],[307,20],[313,120],[313,244],[262,246],[196,247],[104,251],[86,276],[30,279],[-40,298],[-96,293],[-117,285],[-137,276.5],[-146,270.5],[-153,259.2],[-159.4,249.8],[-164.4,239.8],[-169.4,230.8],[-174.8,221.8],[-179.3,211.8],[-183.8,199.8],[-186.8,189.8],[-189.8,179.8],[-191.3,170],[-192.3,155],[-193.3,130]];
+const GX0=-204,GZ0=-512,GS=.5,GW=1048,GH=1636,NS=2,NW=262,NH=409;
 const IN=makeInterior(),STAIRS=IN.B.flatMap((G,b)=>G.segs.map(s=>({...s,b})));
 const GR0={x:GX0,z:GZ0,s:GS,w:GW,h:GH};
 // 家具の当たりを少し細くする。50cmのます目では、すき間が実際よりせまく出るので、そのぶんをもどす
@@ -4707,7 +4894,7 @@ function*createScene(gl,opt){
  // なめらかないすの座面 (1つの形を数だけ描く)
  const CH_=TG&&TG.chairs.length?(()=>{const sv=shellSeat(),b=buf(sv),v=boxes(buf(new Float32Array(TG.chairs)),0,TG.chairs.length/12);gl.bindVertexArray(v.v);gl.bindBuffer(gl.ARRAY_BUFFER,b);for(const l of[0,1])gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,l*12);gl.bindVertexArray(null);v.n=sv.length/6;return v})():null;
  // 開け閉めする戸
- const LEAF=TG?TG.leaf.map(l=>{const p=rotA(...(l.ax?[l.c,l.h+l.d*l.w/2]:[l.h+l.d*l.w/2,l.c]),TG.a);return{l,x:p[0],z:p[1],f:l.f,a:l.o.held?1:0,held:!!l.o.held,n:rotA(l.ax?1:0,l.ax?0:1,TG.a)}}):[];S.leaves=LEAF;{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,8*48,gl.DYNAMIC_DRAW);S.bx={b,d:new Float32Array(96),i:0,v:boxes(b,0,0)}}const lfB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,lfB);gl.bufferData(gl.ARRAY_BUFFER,900*48,gl.DYNAMIC_DRAW);const lfV=boxes(lfB,0,0);const evB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,evB);gl.bufferData(gl.ARRAY_BUFFER,400*48,gl.DYNAMIC_DRAW);const evV=boxes(evB,0,0);
+ const LEAF=TG?TG.leaf.map(l=>{const p=rotA(...(l.ax?[l.c,l.h+l.d*l.w/2]:[l.h+l.d*l.w/2,l.c]),TG.a);return{l,x:p[0],z:p[1],f:l.f,a:l.o.held?1:0,held:!!l.o.held,n:rotA(l.ax?1:0,l.ax?0:1,TG.a)}}):[];S.leaves=LEAF;{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,80*48,gl.DYNAMIC_DRAW);S.bx={b,d:new Float32Array(960),i:0,v:boxes(b,0,0)}}const lfB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,lfB);gl.bufferData(gl.ARRAY_BUFFER,900*48,gl.DYNAMIC_DRAW);const lfV=boxes(lfB,0,0);const evB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,evB);gl.bufferData(gl.ARRAY_BUFFER,400*48,gl.DYNAMIC_DRAW);const evV=boxes(evB,0,0);
  const hm=hillMesh();const hill=vao([[buf(hm.V),6,0,[[0,3],[1,3]]]]);gl.bindVertexArray(hill);buf(hm.I,gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);yield .9;
  const Q4=new Float32Array([-1,-1,0,1,-1,0,-1,1,0,1,1,0]),quad=buf(Q4),full=vao([[quad,3,0,[[0,3]]]]);
  const inst=(mesh,data,st,at,lay=V3K,ms=7)=>({v:vao([[buf(mesh),ms,0,lay],[buf(data),st,1,at]]),n:mesh.length/ms,i:data.length/st});
@@ -4793,7 +4980,7 @@ function*createScene(gl,opt){
  yield 1;return S}
 
 // ---------- ルール ----------
-const LEVELS=[{n:'やさしい',oni:2,sp:6.5,wind:2,help:.92,run:6.2},{n:'ふつう',oni:3,sp:7.2,wind:1,help:.86,run:6.7},{n:'鬼むず',oni:5,sp:8,wind:1,help:.78,run:7.2}];
+const LEVELS=[{n:'やさしい',oni:2,sp:6,wind:2,help:.92,run:6.2},{n:'ふつう',oni:3,sp:7.2,wind:1,help:.86,run:6.7},{n:'鬼むず',oni:5,sp:7.2,wind:1,help:.78,run:7.2}];
 const TIME=120,COINS=62,RUN=8,DASH=11.4,R0=.45;
 // ---------- エレベーター ----------
 // 前に立つと来て、乗って階をえらぶと動く。閉まっているのは動くあいだだけで、着いた階では乗っている人がいるかぎり開いている。
@@ -4821,12 +5008,12 @@ class Game{
  // 自分が乗っているか、いちばん近いエレベーター
  get lift(){const m=this.me;let b=null,d=1e9;for(const l of this.lifts){if(l.me)return l;const p=l.loc(m),e=Math.hypot(p[0]-l.E.X,p[1]-l.E.Z);if(e<d){d=e;b=l}}return b}
  constructor(nav,mode,level,rand=Math.random,rule='',time=TIME){this.rule=rule;this.time=time;this.n=nav;this.mode=mode;this.L=LEVELS[level];this.level=level;this.r=rand;this.t=0;this.left=time;this.over=null;this.ev=[];this.units=0;this.caught=0;this.flT=0;this.A=[];this.coins=[];this.fans=[];this.wind=this.L.wind;this.id=0;this.gust=0;this.best=0;this.lifts=IN.EV.map(E=>new Lift(E));
-  const P=this.me=this.mk(START[0],START[1],0,mode=='run'||mode=='walk'?'run':'oni',true);P.yaw=Math.PI;
+  this.S0=mode=='walk'?START:startAt(nav,rand,rule);const P=this.me=this.mk(...this.S0,0,mode=='run'||mode=='walk'?'run':'oni',true);P.yaw=mode=='walk'?Math.PI:faceOpen(nav,P.x,P.z);
   const far=(x,z,a,b,sep=0)=>{for(let i=0;i<400;i++){const c=this.r()*nav.N|0,X=nav.X[c],Z=nav.Z[c],d=Math.hypot(X-x,Z-z);if(nav.F[c]>1&&this.r()<.8)continue;/* 上の階ばかりにならないように */if(d>a&&d<b&&nav.T[c]<2&&nav.dist(X,Z,nav.F[c])>(nav.T[c]?.7:1.2)&&!this.A.some(o=>Math.hypot(o.x-X,o.z-Z)<sep))return[X,Z,nav.F[c]]}const c=this.r()*nav.N|0;return[nav.X[c],nav.Z[c],nav.F[c]]};this.far=far;
-  if(rule)this.cast(far);else if(mode=='run'){for(let i=0;i<this.L.oni;i++)this.mk(...far(...START,62,115,30),'oni');for(let i=0;i<7;i++)this.mk(...far(...START,i<3?6:25,i<3?22:120,6),'run')}
-  else if(mode=='walk'){nav.F0.fill(999);for(let i=0;i<10;i++)this.mk(...far(...START,12,200,14),'run')}
-  else for(let i=0;i<8;i++)this.mk(...far(...START,i<2?22:40,i<2?40:160,12),'run');
-  if(mode=='run'||rule=='swap')this.layCoins();if(mode!='walk')for(let i=0;i<5;i++){const p=far(...START,25+i*18,60+i*30);this.fans.push({x:p[0],z:p[1],f:p[2],y:nav.y(...p),on:true,t:0})}}
+  if(rule)this.cast(far);else if(mode=='run'){for(let i=0;i<this.L.oni;i++)this.mk(...far(...this.S0,62,115,30),'oni');for(let i=0;i<7;i++)this.mk(...far(...this.S0,i<3?6:25,i<3?22:120,6),'run')}
+  else if(mode=='walk'){nav.F0.fill(999);for(let i=0;i<10;i++)this.mk(...far(...this.S0,12,200,14),'run')}
+  else for(let i=0;i<8;i++)this.mk(...far(...this.S0,i<2?22:40,i<2?40:160,12),'run');
+  if(mode=='run'||rule=='swap')this.layCoins();if(mode!='walk')for(let i=0;i<5;i++){const p=far(...this.S0,25+i*18,60+i*30);this.fans.push({x:p[0],z:p[1],f:p[2],y:nav.y(...p),on:true,t:0})}}
  mk(x,z,f,kind,me=false){const o={x,z,f,y:this.n.y(x,z,f),vx:0,vz:0,yaw:this.r()*6.28,kind,me,id:this.id++,stun:0,ph:this.r()*6,sta:1,rest:0,path:null,pi:0,rep:this.r()*.5,tgt:null,tt:0,reach:0,conv:0,c:this.A.length,sp:.95+this.r()*.1,wait:this.r()*2,stuck:0,lx:x,lz:z,sprint:1,near:99};this.n.settle(o);this.A.push(o);return o}
  layCoins(){const n=this.n,out=[];let g=0;while(out.length<COINS&&g++<500){const a=this.r()*n.N|0,b=this.r()*n.N|0,ax=n.X[a],az=n.Z[a],bx=n.X[b],bz=n.Z[b],d=Math.hypot(ax-bx,az-bz);if((n.F[a]>1||n.F[b]>1)&&this.r()<.85)continue;if(d<18||d>60||out.some(c=>Math.hypot(c.x-ax,c.z-az)<(g<200?26:12)))continue;const p=n.path(ax,az,n.F[a],bx,bz,n.F[b]);if(!p||p.length>70)continue;let acc=5,k=0;for(let i=1;i<p.length&&k<6&&out.length<COINS;i++){acc+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(acc>=5){if(!out.some(c=>c.f==p[i][2]&&Math.hypot(c.x-p[i][0],c.z-p[i][1])<4)&&!n.stair(p[i][0],p[i][1],p[i][2]*FH)){out.push({x:p[i][0],z:p[i][1],f:p[i][2],y:n.y(...p[i]),on:true});k++}acc=0}}}
   while(out.length<COINS){const c=this.r()*n.N|0;out.push({x:n.X[c],z:n.Z[c],f:n.F[c],y:n.y(n.X[c],n.Z[c],n.F[c]),on:true})}this.coins=out}
@@ -4841,13 +5028,13 @@ class Game{
   const p=o.path;if(!p||!p.length){this.go(o,x,z,sp*.6,dt,acc);return}
   // いちばん先の、まっすぐ行ける点へ
   let k=Math.min(o.pi+7,p.length-1);while(k>o.pi&&(p[k][2]!=o.f||p[k][3]!=null&&Math.abs(p[k][3]-o.y)>2.2||!n.clear(o.x,o.z,p[k][0],p[k][1],.42,o.f)))k--;o.pi=k;if(k<p.length-1&&Math.hypot(p[k][0]-o.x,p[k][1]-o.z)<(p.fine?.3:.8))o.pi++;this.go(o,p[o.pi][0],p[o.pi][1],sp,dt,acc)}
- oniAI(o,R,dt){if(this.rule=='ice'&&this.guard(o,R,dt))return;o.tt-=dt;if(!o.tgt||o.tgt.kind!='run'||o.tgt.conv||o.tgt.ice||o.tgt.safe>0||o.tt<=0){o.tt=.7+this.r()*.5;let b=null,bs=1e9;const hunters=this.A.filter(a=>a!=o&&a.kind=='oni'&&a.tgt==this.me).length;for(const q of R){if(q.safe>0)continue;let s=Math.hypot(q.x-o.x,q.z-o.z)+Math.min(3,Math.abs(q.f-o.f))*18;for(const w of this.A)if(w!=o&&w.kind=='oni'&&w.tgt==q)s+=14;if(q==o.tgt)s-=8;if(q.me)s=hunters<1+(this.t*(TIME/this.time)/40|0)?s*.45-20:s*.8;if(s<bs){bs=s;b=q}}o.tgt=b}
+ oniAI(o,R,dt){if(this.team()&&this.guard(o,R,dt))return;o.tt-=dt;if(!o.tgt||o.tgt.kind!='run'||o.tgt.conv||o.tgt.ice||o.tgt.safe>0||o.tt<=0){o.tt=.7+this.r()*.5;let b=null,bs=1e9;const hunters=this.A.filter(a=>a!=o&&a.kind=='oni'&&a.tgt==this.me).length;for(const q of R){if(q.safe>0||!this.can(o,q))continue;let s=Math.hypot(q.x-o.x,q.z-o.z)+Math.min(3,Math.abs(q.f-o.f))*18;for(const w of this.A)if(w!=o&&w.kind=='oni'&&w.tgt==q)s+=14;if(q==o.tgt)s-=8;if(q.me)s=hunters<1+(this.t*(TIME/this.time)/40|0)?s*.45-20:s*.8;if(s<bs){bs=s;b=q}}o.tgt=b}
   const q=o.tgt;if(!q){this.acc(o,0,0,20,dt);return}const d=Math.hypot(q.x-o.x,q.z-o.z)+Math.abs(q.y-o.y)*3;o.near=d;
   let base=this.L.sp*o.sp*(this.mode=='run'||this.rule=='swap'?1+.06*this.t/this.time:this.L.help)*(this.qo||1);
-  if(d<15&&o.sprint>0&&!o.rest){base*=1.2;o.sprint-=dt/2.2;if(o.sprint<=0)o.rest=2.6}else if(o.rest>0){o.rest=Math.max(0,o.rest-dt);base*=.84;if(!o.rest)o.sprint=1}
+  if(d<ST.near&&o.sprint>0&&!o.rest){base*=ST.q;o.sprint-=dt/ST.cpu;if(o.sprint<=0)o.rest=ST.rest}else if(o.rest>0){o.rest=Math.max(0,o.rest-dt);base*=.84;if(!o.rest)o.sprint=1}
   const k=o.id%2&&d>6?Math.min(1.3,d/14):Math.min(.25,d/30);let x=q.x+q.vx*k,z=q.z+q.vz*k;if(this.n.dist(x,z,q.f)<.5||!this.n.clear(q.x,q.z,x,z,.3,q.f)){x=q.x;z=q.z}
   o.reach+=((d<7?1:0)-o.reach)*Math.min(1,dt*8);o.ty=q.y;this.follow(o,x,z,q.f,base,dt,19)}
- runAI(o,dt){if(this.rule=='ice'&&this.rescue(o,dt))return;const n=this.n,c=n.near(o.x,o.z,o.f,o.y),d=n.F0[c];o.near=d;const scared=d<(o.fl?46:32);
+ runAI(o,dt){if(this.team()&&this.rescue(o,dt))return;const n=this.n,c=n.near(o.x,o.z,o.f,o.y),d=n.F0[c];o.near=d;const scared=d<(o.fl?46:32);
   if(scared){o.fl=true;o.sta=Math.max(0,o.sta-dt/9);let k=c,b=n.F1[c];for(let i=0;i<7;i++){let m=-1;for(let e=n.at[k];e<n.at[k+1];e++){const q=n.to[e];if(n.F1[q]<b){b=n.F1[q];m=q}}if(m<0)break;if(i>0&&(n.F[m]!=o.f||!n.lvl(m,o.y)||!n.clear(o.x,o.z,n.X[m],n.Z[m],.42,o.f)))break;k=m;if(n.F[m]!=o.f)break}
    const sp=this.L.run*o.sp*(.84+.24*o.sta)*(this.qr||1);if(k==c&&d<9){// 追いつめられたら、わきをすり抜ける
      let q=null,m=1e9;for(const a of this.A)if(a.kind=='oni'){const e=Math.hypot(a.x-o.x,a.z-o.z)+Math.abs(a.y-o.y)*2;if(e<m){m=e;q=a}}if(q){const s=o.id%2?1:-1,ux=(o.x-q.x)/m,uz=(o.z-q.z)/m;o.hold=false;this.go(o,o.x+ux-uz*s*1.5,o.z+uz+ux*s*1.5,sp,dt,26);return}}
@@ -4859,7 +5046,7 @@ class Game{
   if(Math.hypot(inp.x,inp.z)<.4)return;b.t+=dt;b.d|=1<<((Math.atan2(inp.z,inp.x)/Math.PI*4+8.5|0)%8);let c=0;for(let i=0;i<8;i++)c+=b.d>>i&1;
   if(b.t>2.5&&c>2&&[0,1,2,3].some(i=>(b.d>>i&1)&&(b.d>>i+4&1))){const k=n.near(m.x,m.z,m.f,m.y);if(k>=0&&Math.hypot(n.X[k]-m.x,n.Z[k]-m.z)<4){m.out=[n.X[k],n.Z[k],2];this.ev.push(['free'])}b.t=b.d=0}}
  // 人が動かす1人ぶん。 inp: {x,z}=世界座標での向き(長さ0..1), dash
- drive(m,inp,dt){let s=Math.hypot(inp.x,inp.z),dash=inp.dash&&s>.3&&!m.tired;if(dash){m.sta-=dt/3;if(m.sta<=0){m.sta=0;m.tired=true;this.ev.push(['tired'])}}else{m.sta=Math.min(1,m.sta+dt/(s>.3?6:3.6));if(m.sta>.3)m.tired=false}m.dash=dash;const v=(dash?DASH:RUN*(m.tired?.94:1))*(m.kind=='oni'?1.04:1)*(this.boost||1);if(s>1){inp={x:inp.x/s,z:inp.z/s};s=1}this.acc(m,inp.x*v,inp.z*v,s>.05?46:38,dt)}
+ drive(m,inp,dt){let s=Math.hypot(inp.x,inp.z),dash=inp.dash&&s>.3&&!m.tired;if(dash){m.sta-=dt/(m.kind=='oni'?ST.oni:3);if(m.sta<=0){m.sta=0;m.tired=true;this.ev.push(['tired'])}}else{m.sta=Math.min(1,m.sta+dt/(m.kind=='oni'?s>.3?ST.on1:ST.on2:s>.3?6:3.6));if(m.sta>=1)m.tired=false}m.dash=dash;const v=(dash?DASH*(m.kind=='oni'?ST.k:1):RUN*(m.tired?.94:1))*(m.kind=='oni'?1.04:1)*(this.boost||1);if(s>1){inp={x:inp.x/s,z:inp.z/s};s=1}this.acc(m,inp.x*v,inp.z*v,s>.05?46:38,dt)}
  // 1人ぶん動かして、壁から押し出す
  phys(o,dt){const n=this.n;if(o.out)return;let L=Math.hypot(o.vx,o.vz)*dt,k=Math.max(1,Math.ceil(L/.3));for(let i=0;i<k;i++){o.x+=o.vx*dt/k;o.z+=o.vz*dt/k;const bx=o.x,bz=o.z;if(n.push(o,R0)){const dx=o.x-bx,dz=o.z-bz,l=Math.hypot(dx,dz);if(l>1e-5){const c=(o.vx*dx+o.vz*dz)/l;if(c<0){o.vx-=c*dx/l;o.vz-=c*dz/l}}}for(const l of this.lifts)l.gate(o);n.settle(o)}
    const v=Math.hypot(o.vx,o.vz);if(v>.6&&!(o.stun>0)){let a=Math.atan2(o.vx,o.vz)-o.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));o.yaw+=a*Math.min(1,dt*(o.me?16:11))}o.v=v;o.ph+=dt*(v*(o.kind=='oni'?1.15:1.42)+(v<.3?1.6:0));
@@ -4872,7 +5059,7 @@ class Game{
  step(dt,inp){if(this.over)return;if(this.rule||this.mode!='oni'||this.A.some(a=>a.kind=='run'&&!a.conv))this.t+=dt;/* 最後の1人をつかまえたら時計を止める */this.left=Math.max(0,this.time-this.t);this.budget=2;const n=this.n,m=this.me;this.gust*=Math.exp(-dt*1.1);
   const R=this.runners(),O=this.onis();this.flT-=dt;if(this.flT<=0&&O.length){this.flT=.45;n.flee(O)}
   for(const o of this.A){if(o.safe>0)o.safe=Math.max(0,o.safe-dt);
-   if(o.ice){o.stun=0;this.acc(o,0,0,30,dt);if(o==m)m.sta=Math.min(1,m.sta+dt/3.6)}
+   if(o.ice){o.stun=0;if(o==m&&this.rule=='jail')this.drive(m,{x:inp.x*.45,z:inp.z*.45},dt);else{this.acc(o,0,0,30,dt);if(o==m)m.sta=Math.min(1,m.sta+dt/3.6)}}
    else if(o.conv>0){o.conv-=dt;o.stun=Math.max(0,Math.min(o.stun-dt,o.conv));this.acc(o,0,0,30,dt);if(o.conv<=0){o.conv=0;o.kind='oni';o.tgt=null;o.path=null;o.rest=1.2;this.ev.push(['turn',o])}}
    else if(o.stun>0){o.stun=Math.max(0,o.stun-dt);this.acc(o,0,0,9,dt)}
    else if(o==m)this.drive(m,inp,dt);
@@ -4886,44 +5073,63 @@ class Game{
   // はなした先が壁の中なら、もう一度押し出す
   for(const o of this.A)if(o.nud){o.nud=false;n.push(o,R0);for(const l of this.lifts)l.gate(o);n.settle(o)}
   // つかまえる
-  for(const o of O){if(o.stun>0)continue;for(const q of R){if(q.conv||q.ice||q.safe>0||q.kind!='run')continue;if(Math.abs(o.y-q.y)<1.5&&Math.hypot(o.x-q.x,o.z-q.z)<(o.me?1.75:1.3)&&this.see(o,q)){if(this.rule){this.tagged(o,q);if(o.kind!='oni')break;continue}if(q.me){this.over={win:false,by:o};o.reach=1;this.ev.push(['over',o]);return}q.conv=1.7;q.tgt=null;q.path=null;o.tgt=null;this.caught++;if(o.me)this.mine=(this.mine||0)+1;this.ev.push(['catch',q,o])}}}
+  for(const o of O){if(o.stun>0)continue;for(const q of R){if(q.conv||q.ice||q.safe>0||q.kind!='run'||!this.can(o,q))continue;if(Math.abs(o.y-q.y)<1.5&&Math.hypot(o.x-q.x,o.z-q.z)<(o.me?1.75:1.3)&&this.see(o,q)){if(this.rule){this.tagged(o,q);if(o.kind!='oni')break;continue}if(q.me){this.over={win:false,by:o};o.reach=1;this.ev.push(['over',o]);return}q.conv=1.7;q.tgt=null;q.path=null;o.tgt=null;this.caught++;if(o.me)this.mine=(this.mine||0)+1;this.ev.push(['catch',q,o])}}}
   for(const c of this.coins)if(c.on&&m.kind=='run'&&!m.ice&&Math.abs(c.y-m.y)<1.6&&Math.hypot(c.x-m.x,c.z-m.z)<1.7){c.on=false;this.units+=2;this.ev.push(['coin',c])}
   for(const f of this.fans){if(!f.on){f.t-=dt;if(f.t<=0){const p=this.far(m.x,m.z,40,140);f.x=p[0];f.z=p[1];f.f=p[2];f.y=n.y(...p);f.on=true}}else if(this.wind<3&&!m.ice&&Math.abs(f.y-m.y)<1.6&&Math.hypot(f.x-m.x,f.z-m.z)<1.8){f.on=false;f.t=14;this.wind++;this.ev.push(['fan',f])}}
   if(this.rule)this.judge(dt);else if(this.mode=='run'){if(this.left<=0){this.over={win:true};this.ev.push(['over'])}}
   else if(this.mode!='walk'){const k=this.A.filter(a=>a.kind=='run').length;if(!k){this.over={win:true};this.ev.push(['over'])}else if(this.left<=0&&this.A.some(a=>a.kind=='run'&&!a.conv)){this.over={win:false};this.ev.push(['over'])}}}
  grade(){const h=this.time/TIME;/* 成績の線は、試合の時間に合わせて動かす */if(this.mode=='run'||this.rule=='swap'){if(!this.over.win)return'不可';const u=this.units/Math.min(1.5,h);return u>=60?'秀':u>=40?'優':u>=20?'良':'可'}const c=this.rule?this.frozen().length:this.caught;if(this.over.win)return this.left>=40*h?'秀':this.left>=15*h?'優':'良';return c>=5?'可':'不可'}}
 
-// ---------- 氷鬼と代わり鬼 ----------
-// rule: ''=いつもの鬼ごっこ、'ice'=氷鬼、'swap'=代わり鬼。time は試合の秒数。どちらも Game の中に置き、対戦の審判 (Ref) も同じものを使う。
-const RULE={'':'鬼ごっこ',ice:'氷鬼',swap:'代わり鬼'},TIMES=[60,120,180,300];
-const XR={help:4,safe:3,stun:2,ice:[2,3,4],mate:[2,1,1],oni:[1,2,3],all:8,qo:[1,1.15,1.15],qr:[1,1.15,1.15]};
-const okRule=r=>r=='ice'||r=='swap'?r:'',okTime=t=>TIMES.includes(t)?t:TIME;
+// ---------- 氷鬼と代わり鬼とけいどろ ----------
+// rule: ''=いつもの鬼ごっこ、'ice'=氷鬼、'swap'=代わり鬼、'jail'=けいどろ (oni=警察、run=泥棒、ice=牢屋の中)。time は試合の秒数。どちらも Game の中に置き、対戦の審判 (Ref) も同じものを使う。
+const RULE={'':'鬼ごっこ',ice:'氷鬼',swap:'代わり鬼',jail:'けいどろ'},TIMES=[60,120,180,300];
+const XR={help:4,safe:3,stun:2,ice:[2,3,4],mate:[2,1,1],oni:[1,2,3],all:8,qo:[1,1.15,1.15],qr:[1,1.15,1.15],ir:[1,1.05,1.1]};
+const okRule=r=>r&&typeof r=='string'&&Object.hasOwn(RULE,r)?r:'',okTime=t=>TIMES.includes(t)?t:TIME;
+// 走り続けられる長さ。鬼 (人): oni 秒走れて、切れたら歩いて on1 秒、止まって on2 秒で満タン。k=鬼のダッシュの速さ (学生の全力より少しおそく、ふつうの走りより速い)、bo=対戦で鬼が長くつづいた時の上乗せ
+// 鬼 (コンピューター): near m より近づくと cpu 秒走り、切れたら rest 秒だけ息をつく。q=走る時の速さ
+const ST={oni:24,on1:3,on2:2,k:.95,bo:.08,near:18,cpu:16,rest:1.6,q:1.2};
+// 試合の始まりの場所: 毎回ちがう所。外で、まわりが開けていて、建物の入口から70m以内。nav の点はどこも歩いて行き来できる所だけなので、閉じこめられる所は出ない。けいどろは牢屋から140m以内。散歩はいつもの噴水前
+function startAt(n,r,rule){const D=IN.B.flatMap(G=>G.doors.filter(d=>!d.f).map(d=>d.p));for(let i=0;i<4000;i++){const c=r()*n.N|0,x=n.X[c],z=n.Z[c];if(n.F[c]||n.T[c]||n.bld(x,z,0)>=0||n.dist(x,z,0)<1.6||!D.some(p=>Math.hypot(p[0]-x,p[1]-z)<70)||rule=='jail'&&(Math.hypot(x-JAIL.x,z-JAIL.z)>140||Math.hypot(x-JAIL.x,z-JAIL.z)<8))continue;let k=0;for(let a=0;a<16;a++)if(n.clear(x,z,x+Math.sin(a*Math.PI/8)*7,z+Math.cos(a*Math.PI/8)*7,.45,0))k++;if(k>10)return[x,z]}return[...START]}
+// 始まりの向き: いちばん遠くまで見通せる方
+function faceOpen(n,x,z){let b=0,bd=-1;for(let a=0;a<24;a++){const w=a*Math.PI/12,s=Math.sin(w),c=Math.cos(w);let d=0;while(d<44&&n.clear(x+s*d,z+c*d,x+s*(d+4),z+c*(d+4),.45,0))d+=4;let e=0;while(e<8&&n.clear(x-s*e,z-c*e,x-s*(e+4),z-c*(e+4),.3,0))e+=4;if(d+e*1.5>bd){bd=d+e*1.5;b=w}}return b}
+// 牢屋: 噴水前の広場。r=さくの大きさ、lock=だれかが入った直後に開かない秒数
+const JAIL={x:-13.5,z:65,r:2.7,lock:2,cop:[2,4,6],mate:[3,2,2]};
 Object.assign(Game.prototype,{
  // はじめの人のならべ方
- cast(far){const k=XR.oni[this.level],oni=this.mode=='oni';
-  if(this.rule=='swap'){this.qo=XR.qo[this.level];this.qr=XR.qr[this.level];for(let i=oni?1:0;i<k;i++)this.mk(...(oni?far(...START,25,70,20):far(...START,55,110,30)),'oni');for(let i=this.A.length;i<XR.all;i++)this.mk(...far(...START,oni?i<5?22:35:i<5?8:25,oni?i<5?45:130:i<5?25:120,8),'run')}
-  else if(oni){for(let i=0;i<XR.mate[this.level];i++)this.mk(...far(...START,8,30,4),'oni');for(let i=0;i<8;i++)this.mk(...far(...START,i<2?22:40,i<2?40:140,10),'run')}
-  else{for(let i=0;i<XR.ice[this.level];i++)this.mk(...far(...START,62,115,30),'oni');for(let i=0;i<7;i++)this.mk(...far(...START,i<3?6:22,i<3?22:100,6),'run')}},
+ cast(far){const k=XR.oni[this.level],oni=this.mode=='oni',jl=this.rule=='jail',mate=(jl?JAIL.mate:XR.mate)[this.level],cop=(jl?JAIL.cop:XR.ice)[this.level];
+  if(this.rule=='swap'){this.qo=XR.qo[this.level];this.qr=XR.qr[this.level];for(let i=oni?1:0;i<k;i++)this.mk(...(oni?far(...this.S0,25,70,20):far(...this.S0,55,110,30)),'oni');for(let i=this.A.length;i<XR.all;i++)this.mk(...far(...this.S0,oni?i<5?22:35:i<5?8:25,oni?i<5?45:130:i<5?25:120,8),'run')}
+  else if(oni){if(!jl)this.qr=XR.ir[this.level];for(let i=0;i<mate;i++)this.mk(...far(...this.S0,8,30,4),'oni');for(let i=0;i<8;i++)this.mk(...far(...this.S0,i<2?22:40,i<2?40:140,10),'run')}
+  else{for(let i=0;i<cop;i++)this.mk(...far(...this.S0,62,115,30),'oni');for(let i=0;i<7;i++)this.mk(...far(...this.S0,i<3?6:22,i<3?22:100,6),'run')}},
  frozen(){return this.A.filter(a=>a.ice&&!a.gone)},
+ team(){return this.rule=='ice'||this.rule=='jail'},
+ // 鬼返しなし: 自分をつかまえて鬼にした人 (nb) は、つかまえ返せない。ほかに追える人がいない時 (2人だけの時) は、いつもの3秒の安全だけにする
+ can(o,q){return!o.nb||o.nb!=q||!this.A.some(a=>a!=q&&a!=o&&a.kind=='run'&&!a.gone&&!a.conv)},
+ // 牢屋に入れる (中の立つ場所は id で決まる) / 中では歩けるが、さくの外へは出られない
+ cell(o){const a=o.id*2.4,k=.5+.55*(o.id%4);o.x=JAIL.x+Math.cos(a)*k;o.z=JAIL.z+Math.sin(a)*k;o.f=0;o.y=this.n.y(o.x,o.z,0);o.vx=o.vz=0;o.lift=false;o.li=-1;o.out=o.jm=null;o.stuck=0;o.lx=o.x;o.lz=o.z;o.yaw=Math.atan2(START[0]-o.x,START[1]-o.z);this.n.settle(o)},
+ pen(o){const x=o.x-JAIL.x,z=o.z-JAIL.z,d=Math.hypot(x,z),m=JAIL.r-.55;if(d>m){o.x=JAIL.x+x/d*m;o.z=JAIL.z+z/d*m;const v=(o.vx*x+o.vz*z)/d;if(v>0){o.vx-=v*x/d;o.vz-=v*z/d}this.n.settle(o)}},
+ atJail(h,s=0){return Math.abs(h.y-this.n.y(JAIL.x,JAIL.z,0))<1.6+s*.4&&Math.hypot(h.x-JAIL.x,h.z-JAIL.z)<JAIL.r+(h.me||h.hu?1.1:.6)+s},
  // 役目が変わったら、前の役目の考えを忘れる
- reset(o){o.path=null;o.goal=null;o.tgt=null;o.sv=null;o.gd=null;o.fl=o.hold=o.aid=o.wt=false;o.rep=0;o.tt=0;o.wait=0;o.rest=0;o.sprint=1;o.reach=0;for(const a of this.A){if(a.tgt==o)a.tgt=null;if(a.sv==o)a.sv=null}},
+ reset(o){o.path=null;o.goal=null;o.tgt=null;o.sv=null;o.gd=null;o.nb=null;o.fl=o.hold=o.aid=o.wt=false;o.rep=0;o.tt=0;o.wait=0;o.rest=0;o.sprint=1;o.reach=0;for(const a of this.A){if(a.tgt==o)a.tgt=null;if(a.sv==o)a.sv=null}},
  // つかまえた (o=鬼, q=つかまった人)
  tagged(o,q){this.caught++;if(o.me)this.mine=(this.mine||0)+1;if(q.me)this.hit=(this.hit||0)+1;
-  if(this.rule=='ice'){this.reset(q);q.ice=true;q.dash=false;o.tgt=null;o.reach=1;this.ev.push(['ice',q,o])}
-  else{this.reset(o);this.reset(q);o.kind='run';o.safe=XR.safe;o.stun=0;q.kind='oni';q.safe=0;q.stun=XR.stun;q.grow=1;for(const a of[o,q])if(a.me){a.sta=1;a.tired=false}this.flT=0;this.ev.push(['swap',q,o])}},
+  if(this.team()){this.reset(q);q.ice=true;q.dash=false;o.tgt=null;o.reach=1;if(this.rule=='jail'){this.cell(q);this.jl=this.t+JAIL.lock}this.ev.push([this.rule,q,o])}
+  else{this.reset(o);this.reset(q);o.kind='run';o.safe=XR.safe;o.stun=0;q.kind='oni';q.safe=0;q.stun=XR.stun;q.grow=1;q.nb=o;for(const a of[o,q])if(a.me){a.sta=1;a.tired=false}this.flT=0;this.ev.push(['swap',q,o])}},
+ // 牢屋が開くと、中の全員が逃げられる
+ open(h){const L=this.frozen(),n=this.ev.length;for(const q of L)this.thaw(q,h);this.ev.length=n;this.ev.push(['out',L,h])},
  thaw(q,h){this.reset(q);q.ice=false;q.safe=XR.safe;q.sta=1;q.tired=false;if(h){h.help=(h.help||0)+1;if(h.me)this.units+=XR.help}this.ev.push(['thaw',q,h])},
  // 凍った人に、動ける仲間がさわったら動けるようになる
- melt(){for(const q of this.frozen())for(const h of this.A)if(h!=q&&h.kind=='run'&&!h.ice&&!h.gone&&!(h.stun>0)&&this.touch(q,h,h.me?1.75:1.4)&&this.see(q,h)){this.thaw(q,h);break}},
- judge(dt){const m=this.me;if(this.rule=='ice'){this.melt();if(!this.runners().length)this.over={win:m.kind=='oni',all:true};else if(this.left<=0)this.over={win:m.kind=='run'}}
+ melt(){if(this.rule=='jail'){const L=this.frozen();for(const q of L)this.pen(q);if(L.length&&!(this.t<this.jl))for(const h of this.A)if(h.kind=='run'&&!h.ice&&!h.gone&&!(h.stun>0)&&this.atJail(h)){this.open(h);break}return}
+  for(const q of this.frozen())for(const h of this.A)if(h!=q&&h.kind=='run'&&!h.ice&&!h.gone&&!(h.stun>0)&&this.touch(q,h,h.me?1.75:1.4)&&this.see(q,h)){this.thaw(q,h);break}},
+ judge(dt){const m=this.me;if(this.team()){this.melt();if(!this.runners().length)this.over={win:m.kind=='oni',all:true};else if(this.left<=0)this.over={win:m.kind=='run'}}
   else{if(m.kind=='oni')this.ot=(this.ot||0)+dt;if(this.left<=0)this.over={win:m.kind=='run'}}if(this.over)this.ev.push(['over'])},
- // 氷鬼の学生: 鬼が遠い人をえらんで助けに行く。鬼が来たら、いつものように逃げる
+ // 氷鬼の学生とけいどろの泥棒: 鬼が遠い人をえらんで助けに行く。鬼が来たら、いつものように逃げる
  rescue(o,dt){const n=this.n,d=n.F0[n.near(o.x,o.z,o.f,o.y)];o.aid=false;o.rt=(o.rt||0)-dt;
   if(!o.sv||!o.sv.ice||o.rt<=0){o.rt=.7+this.r()*.5;const was=o.sv;o.sv=null;let b=110;for(const q of this.A)if(q.ice&&!q.gone){if(n.F0[n.near(q.x,q.z,q.f,q.y)]<(q==was?6:10))continue;let s=Math.hypot(q.x-o.x,q.z-o.z)+Math.min(3,Math.abs(q.f-o.f))*18;for(const w of this.A)if(w!=o&&w.sv==q)s+=35;if(q.me||q.hu)s-=30;if(q==was)s-=10;if(s<b){b=s;o.sv=q}}}
   const q=o.sv;if(!q)return false;const e=Math.hypot(q.x-o.x,q.z-o.z);if(d<(e<7?5:e<16?9:15))return false;
   o.aid=true;o.near=d;o.fl=o.hold=false;o.goal=null;o.sta=Math.min(1,o.sta+dt/9);o.ty=q.y;this.follow(o,q.x,q.z,q.f,this.L.run*o.sp,dt,22);return true},
- // 氷鬼の鬼: 近くに逃げている人がいなければ、凍った人のそばで少し待ちぶせる
- guard(o,R,dt){o.wt=false;o.gc=(o.gc??4)-dt;let q=o.gd;const D=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)+Math.abs(a.y-b.y)*3;
-  if(!q){if(o.gc>0)return false;o.gc=1;if(R.some(r=>D(r,o)<34))return false;let b=48;for(const a of this.A)if(a.ice&&!a.gone&&!this.A.some(w=>w!=o&&w.gd==a)&&D(a,o)<b){b=D(a,o);q=a}if(!q)return false;o.gd=q;o.gt=5+this.r()*4;o.path=null}
+ // 氷鬼の鬼とけいどろの警察: 近くに逃げている人がいなければ、凍った人や牢屋のそばで少し待ちぶせる
+ guard(o,R,dt){o.wt=false;o.gc=(o.gc??4)-dt;let q=o.gd;const D=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)+Math.abs(a.y-b.y)*3,jl=this.rule=='jail';
+  if(!q){if(o.gc>0)return false;o.gc=1;if(jl&&this.A.some(w=>w!=o&&w.gd))return false;/* 牢屋の番は1人まで */if(R.some(r=>D(r,o)<34))return false;let b=48;for(const a of this.A)if(a.ice&&!a.gone&&!this.A.some(w=>w!=o&&w.gd==a)&&D(a,o)<b){b=D(a,o);q=a}if(!q)return false;o.gd=q;o.gt=5+this.r()*4;o.path=null}
   o.gt-=dt;let t=null,b=22;for(const r of R)if(!(r.safe>0)){const d=Math.min(D(r,o),D(r,q)+4);if(d<b){b=d;t=r}}
   if(t||!q.ice||q.gone||o.gt<=0){o.gd=null;o.gc=9;o.path=null;if(t){o.tgt=t;o.tt=1.6}return false}
   o.reach+=(0-o.reach)*Math.min(1,dt*8);const e=D(q,o);if(e>6.5){o.ty=q.y;this.follow(o,q.x,q.z,q.f,this.L.sp*o.sp*.8,dt,19)}else{o.wt=true;this.acc(o,0,0,20,dt)}return true}
@@ -4932,7 +5138,7 @@ Object.assign(Game.prototype,{
 // ---------- 友だちとつなぐ ----------
 // 相手さがしだけ PeerJS の無料サーバーに頼み、つながったあとは端末どうしが直接やりとりする (WebRTC)。
 // この部分も自分で書いていて、よそのプログラムは読みこまない。サーバーとの話し方は PeerJS に合わせてある。
-const NETV='552e1f03',ROOM='gifu-onigokko-',SIG='wss://0.peerjs.com/peerjs?key=peerjs';
+const NETV='2dc51e69',ROOM='gifu-onigokko-',SIG='wss://0.peerjs.com/peerjs?key=peerjs';
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]};
 const rid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>(b%36).toString(36)).join('');
 class Ear{constructor(){this.h={}}on(t,f){(this.h[t]=this.h[t]||[]).push(f)}emit(t,...a){for(const f of this.h[t]||[])f(...a)}}
@@ -5012,20 +5218,20 @@ class NetLift extends Lift{
 
 class Ref extends Game{
  // ps:[{id,n,slot}] now:秒 last:前の試合で最初に鬼だった人のid
- constructor(nav,ps,now,last=null,rand=Math.random,opt={}){super(nav,'run',0,rand);this.rule=okRule(opt.ru);this.time=this.left=okTime(opt.tm);if(this.rule)this.L=LEVELS[1];this.me=null;this.A=[];this.id=0;this.e0=now+VR.lead;this.T=-VR.lead;this.now=now;this.mid=(rand()*1e9|0)+1;this.s=0;this.en=0;this.el=[];this.over=null;
+ constructor(nav,ps,now,last=null,rand=Math.random,opt={}){super(nav,'run',0,rand);this.rule=okRule(opt.ru);this.time=this.left=okTime(opt.tm);if(this.rule)this.L=LEVELS[1];if(this.rule=='jail'){this.S0=startAt(nav,rand,'jail');for(const f of this.fans){const p=this.far(...this.S0,20,150);f.x=p[0];f.z=p[1];f.f=p[2];f.y=nav.y(...p)}}this.me=null;this.A=[];this.id=0;this.e0=now+VR.lead;this.T=-VR.lead;this.now=now;this.mid=(rand()*1e9|0)+1;this.s=0;this.en=0;this.el=[];this.over=null;
   const pool=ps.length>1?ps.filter(p=>p.id!==last):ps;this.first=pool[rand()*pool.length|0].id;
-  this.P=ps.map(p=>{const oni=p.id===this.first,[x,z,f]=oni?[...START,0]:this.spot(20,46,11),o=this.mk(x,z,f,oni?'oni':'run');Object.assign(o,{pid:p.id,hu:true,li:-1,ln:0,n:p.n,slot:p.slot,ch:p.ch|0,u:0,w:1,su:0,sa:0,q:0,qx:0,qz:0,g:0,ot:0,tags:0,heard:now,seq:-1,off:null,smp:null,x0:x,z0:z});return o});
-  this.C=[];if(this.rule)this.fill(ps.length);else for(let i=0;i<VR.cpu[ps.length];i++)this.C.push(this.mk(...this.far(...START,62,115,30),'oni'));
+  this.P=ps.map(p=>{const oni=p.id===this.first,[x,z,f]=oni?[...this.S0,0]:this.spot(20,46,11),o=this.mk(x,z,f,oni?'oni':'run');Object.assign(o,{pid:p.id,hu:true,li:-1,ln:0,n:p.n,slot:p.slot,ch:p.ch|0,u:0,w:1,su:0,sa:0,q:0,qx:0,qz:0,g:0,ot:0,tags:0,heard:now,seq:-1,off:null,smp:null,x0:x,z0:z});return o});
+  this.C=[];if(this.rule)this.fill(ps.length);else for(let i=0;i<VR.cpu[ps.length];i++)this.C.push(this.mk(...this.far(...this.S0,62,115,30),'oni'));
   for(const f of this.fans){f.on=true}for(const c of this.coins)c.back=0}
  // 選手は外から始める
- spot(a,b,sep){let p;for(let i=0;i<60;i++){p=this.far(...START,a,b,sep);if(!p[2]&&this.n.bld(p[0],p[1],0)<0)break}return p}
- info(){return{k:'g',i:this.mid,ru:this.rule,tm:this.time,p:this.P.map(o=>[o.pid,o.n,o.slot,r2(o.x0),r2(o.z0),o.pid===this.first?1:0,o.ch|0]),c:this.C.map(o=>[r2(o.x),r2(o.z),o.f,o.kind=='oni'?1:0]),o:this.coins.map(c=>[r2(c.x),r2(c.z),c.f]),f:this.fans.map(f=>[r2(f.x),r2(f.z),f.f])}}
+ spot(a,b,sep){let p;for(let i=0;i<60;i++){p=this.far(...this.S0,a,b,sep);if(!p[2]&&this.n.bld(p[0],p[1],0)<0)break}return p}
+ info(){return{k:'g',i:this.mid,ru:this.rule,tm:this.time,p:this.P.map(o=>[o.pid,o.n,o.slot,r2(o.x0),r2(o.z0),o.kind=='oni'?1:0,o.ch|0]),c:this.C.map(o=>[r2(o.x),r2(o.z),o.f,o.kind=='oni'?1:0]),o:this.coins.map(c=>[r2(c.x),r2(c.z),c.f]),f:this.fans.map(f=>[r2(f.x),r2(f.z),f.f])}}
  at(id){return this.P.find(o=>o.pid===id&&!o.gone)}
  note(...e){this.el.push([++this.en,...e]);if(this.el.length>10)this.el.shift()}
  runners(){return this.P.filter(o=>!o.gone&&o.kind=='run'&&!(o.sa>this.T))}
  onis(){return[...this.P.filter(o=>!o.gone&&o.kind=='oni'),...this.C]}
  // 端末から届いた状態と申し出
- input(id,m,now){const o=this.at(id);if(!o||!m||m.i!==this.mid)return;o.heard=now;if(!(num(m.s,-1)>o.seq))return;o.seq=m.s;const p=arr(m.a),t=num(m.t),lag=now-t;o.off=o.off==null?lag:Math.min(o.off+.002,lag);
+ input(id,m,now){const o=this.at(id);if(!o||!m||m.i!==this.mid)return;o.heard=now;if(!(num(m.s,-1)>o.seq))return;o.seq=m.s;const p=this.held(o,arr(m.a)),t=num(m.t),lag=now-t;o.off=o.off==null?lag:Math.min(o.off+.002,lag);
   o.x=inX(p[0]);o.z=inZ(p[1]);o.vx=inV(p[2]);o.vz=inV(p[3]);o.yaw=num(p[4]);o.dash=p[5]?1:0;o.f=fl(p[6]);o.li=liN(p[7]);const E=this.lifts[o.li];if(E){if(o.lift!=E)o.lift=false;o.y=E.y;o.f=E.f}else{o.lift=false;o.y=inY(p[8]);this.n.settle(o)}o.smp=[r2(t+o.off-this.e0),r2(o.x),r2(o.z),r2(o.vx),r2(o.vz),r2(o.yaw),o.dash,o.f,o.li,r2(o.y)];
   const T=now-this.e0;if(this.over||T<0)return;
   const q=arr(m.l);if(num(q[0])>o.ln){o.ln=q[0];const l=this.lifts[liN(q[1])];if(l&&l.inside(o))l.go(fl(q[2]))}
@@ -5034,30 +5240,34 @@ class Ref extends Game{
   if(o.kind=='run'){for(const i of arr(m.o).slice(0,12)){const c=this.coins[i];if(c&&c.on&&this.touch(c,o,1.7,S)){c.on=false;c.back=T+VR.back;o.u+=VR.coin;this.note('coin',o.pid,i)}}
    if(this.rule)this.claim(o,m,T);else if(m.h!=null&&!(o.sa>T)){const c=this.C[m.h];if(c&&!(c.stun>0)&&this.touch(c,o,1.3,S)){o.u=Math.max(0,o.u-VR.hit);o.su=T+VR.hStun;o.sa=T+VR.hSafe;c.stun=1.4;c.tgt=null;this.note('hit',o.pid,m.h)}}}
   for(const i of arr(m.f).slice(0,5)){const f=this.fans[i];if(f&&f.on&&o.w<3&&this.touch(f,o,1.8,S)){f.on=false;f.t=14;o.w++;this.note('fan',o.pid,i)}}
-  if(this.rule){if(o.kind=='oni')this.claim(o,m,T)}else if(o.kind=='oni'&&m.c!=null){const q=this.at(m.c);if(q&&q!=o&&q.kind=='run'&&!(q.sa>T)&&Math.abs(q.y-o.y)<2.9/* 上と下の階ではつかまえない。地面が高い所では階の差が3.2mほどになる */&&this.touch(q,o,1.75,S)){q.u=Math.max(0,q.u-VR.tag);o.u+=VR.tag;o.tags++;this.swap(o,q,T);this.note('tag',o.pid,q.pid)}}}
- swap(o,q,T){if(o){o.kind='run';o.sa=T+VR.safe;o.su=0}q.kind='oni';q.su=T+VR.stun;q.sa=0;for(const c of this.C)if(c.tgt==q)c.tgt=null}
- // ---- 氷鬼と代わり鬼 ----
- // 人が少ない分は、コンピューターを足す。氷鬼=鬼は人1とコンピューター1、逃げるのは6人。代わり鬼=ぜんぶで6人で鬼は2人。4人そろったら人だけで鬼は1人 (最後にかならずだれかが負ける)
- fill(n){const ice=this.rule=='ice';if(!ice&&n>3)return;this.C.push(this.mk(...this.far(...START,62,115,30),'oni'));for(let i=ice?n-1:n+1;i<6;i++)this.C.push(this.mk(...this.far(...START,14,60,8),'run'))}
+  if(this.rule){if(o.kind=='oni')this.claim(o,m,T)}else if(o.kind=='oni'&&m.c!=null){const q=this.at(m.c);if(q&&q!=o&&q.kind=='run'&&!(q.sa>T)&&this.can(o,q)&&Math.abs(q.y-o.y)<2.9/* 上と下の階ではつかまえない。地面が高い所では階の差が3.2mほどになる */&&this.touch(q,o,1.75,S)){q.u=Math.max(0,q.u-VR.tag);o.u+=VR.tag;o.tags++;this.swap(o,q,T);this.note('tag',o.pid,q.pid)}}}
+ swap(o,q,T){q.nb=o;q.ice=false;if(o){o.nb=null;o.kind='run';o.sa=T+VR.safe;o.su=0}q.kind='oni';q.su=T+VR.stun;q.sa=0;for(const c of this.C)if(c.tgt==q)c.tgt=null}
+ // ---- 氷鬼と代わり鬼とけいどろ ----
+ // 人が少ない分は、コンピューターを足す。氷鬼=鬼は人1とコンピューター1、逃げるのは6人。代わり鬼=ぜんぶで6人で鬼は2人。4人そろったら人だけで鬼は1人 (最後にかならずだれかが負ける)。けいどろ=警察2人と泥棒6人。4人なら警察は人2人、2〜3人なら人1人とコンピューター1つ
+ fill(n){const ice=this.team();if(this.rule=='jail'&&n>3){const L=this.P.filter(p=>p.kind!='oni'),q=L[this.r()*L.length|0];q.kind='oni';const w=this.spot(2,9,1.5);q.x=q.x0=w[0];q.z=q.z0=w[1];q.f=0;q.y=this.n.y(q.x,q.z,0);this.n.settle(q);for(let i=0;i<4;i++)this.C.push(this.mk(...this.far(...this.S0,14,60,8),'run'));return}if(!ice&&n>3)return;this.C.push(this.mk(...this.far(...this.S0,62,115,30),'oni'));for(let i=ice?n-1:n+1;i<6;i++)this.C.push(this.mk(...this.far(...this.S0,14,60,8),'run'))}
  who(id){return typeof id=='string'?this.C[+id.slice(1)]:this.at(id)}
  idOf(o){return o.pid??'c'+this.C.indexOf(o)}
+ // 牢屋の中の人の場所は、端末がまだ外にいると言ってきても、牢屋の中とみなす
+ held(o,p){return o.ice&&this.rule=='jail'&&Math.hypot(inX(p[0])-JAIL.x,inZ(p[1])-JAIL.z)>JAIL.r+.3?[o.x,o.z,0,0,o.yaw,0,0,-1,o.y]:p}
+ cell(o){super.cell(o);if(o.pid!=null)o.smp=[r2(this.T),r2(o.x),r2(o.z),0,0,r2(o.yaw),0,0,-1,r2(o.y)]}
  // 端末からの申し出: h=コンピューターの鬼にぶつかった、c=つかまえた、r=凍った仲間にさわった
- claim(o,m,T){const S=VR.slack;if(o.kind=='run'){if(m.r!=null){const q=this.who(m.r);if(q&&q!=o&&q.ice&&this.touch(q,o,1.75,S))this.thaw(q,o)}
-   if(m.h!=null&&!(o.sa>T)){const c=this.C[m.h];if(c&&c.kind=='oni'&&!(c.stun>0)&&this.touch(c,o,1.3,S))this.tagged(c,o)}}
-  else if(m.c!=null){const q=this.who(m.c);if(q&&q!=o&&q.kind=='run'&&!q.ice&&!(q.sa>T)&&!(q.safe>0)&&Math.abs(q.y-o.y)<2.9&&this.touch(q,o,1.75,S))this.tagged(o,q)}}
+ claim(o,m,T){const S=VR.slack;if(o.kind=='run'){if(m.r!=null&&this.rule=='jail'){if(this.frozen().length&&!(T<this.jl)&&this.atJail(o,S))this.open(o)}else if(m.r!=null){const q=this.who(m.r);if(q&&q!=o&&q.ice&&this.touch(q,o,1.75,S))this.thaw(q,o)}
+   if(m.h!=null&&!(o.sa>T)){const c=this.C[m.h];if(c&&c.kind=='oni'&&!(c.stun>0)&&this.can(c,o)&&this.touch(c,o,1.3,S))this.tagged(c,o)}}
+  else if(m.c!=null){const q=this.who(m.c);if(q&&q!=o&&q.kind=='run'&&!q.ice&&!(q.sa>T)&&!(q.safe>0)&&this.can(o,q)&&Math.abs(q.y-o.y)<2.9&&this.touch(q,o,1.75,S))this.tagged(o,q)}}
  // 人の無敵と気絶は時刻 (sa・su) で持つので、変わったところを写す
  stamp2(...L){for(const a of L)if(a.pid!=null){a.sa=a.safe>0?this.T+a.safe:0;a.su=a.stun>0?this.T+a.stun:0}}
- tagged(o,q){super.tagged(o,q);this.ev.length=0;if(o.pid!=null)o.tags++;if(this.rule=='ice'&&o.pid!=null)o.u+=XR.help;this.stamp2(o,q);this.note(this.rule,this.idOf(o),this.idOf(q))}
- thaw(q,h){super.thaw(q,h);this.ev.length=0;this.stamp2(q);if(h&&h.pid!=null)h.u+=XR.help;this.note('thaw',this.idOf(h),this.idOf(q))}
+ tagged(o,q){super.tagged(o,q);this.ev.length=0;if(o.pid!=null)o.tags++;if(this.team()&&o.pid!=null)o.u+=XR.help;this.stamp2(o,q);this.note(this.rule,this.idOf(o),this.idOf(q))}
+ open(h){const L=this.frozen();super.open(h);this.ev.length=0;this.note('out',this.idOf(h),L.map(q=>this.idOf(q)))}
+ thaw(q,h){super.thaw(q,h);this.ev.length=0;this.stamp2(q);if(h&&h.pid!=null)h.u+=XR.help;if(this.rule=='ice')this.note('thaw',this.idOf(h),this.idOf(q))}
  play(T,dt){const n=this.n,on=this.P.filter(o=>!o.gone),A=[...on,...this.C],M=this.onis();for(const o of on){o.safe=Math.max(0,o.sa-T);o.stun=Math.max(0,o.su-T)}
   if((this.flT-=dt)<=0&&M.length){this.flT=.45;n.flee(M)}const R=this.runners();
   for(const o of this.C){if(o.safe>0)o.safe=Math.max(0,o.safe-dt);if(o.ice){o.stun=0;this.acc(o,0,0,30,dt);o.out=null}else if(o.stun>0){o.stun=Math.max(0,o.stun-dt);this.acc(o,0,0,9,dt);o.out=null}else if(o.kind=='oni')this.oniAI(o,R,dt);else{o.reach=0;this.runAI(o,dt)}if(o.out)this.free(o,{x:0,z:0},dt);this.phys(o,dt)}
   // コンピューターどうし
-  for(const o of this.C)if(o.kind=='oni'&&!(o.stun>0))for(const q of this.C)if(q.kind=='run'&&!q.ice&&!(q.safe>0)&&Math.abs(o.y-q.y)<1.5&&Math.hypot(o.x-q.x,o.z-q.z)<1.3&&this.see(o,q)){this.tagged(o,q);break}
-  if(this.rule=='ice'){this.melt();if(!A.some(o=>o.kind=='run'&&!o.ice))this.end('ice')}}
- ruleRank(why){const ice=this.rule=='ice',w=o=>why=='left'||(ice?(o.kind=='oni')==(why=='ice'):o.kind!='oni')?1:0,L=this.P.filter(a=>!a.gone).sort((a,b)=>w(b)-w(a)||b.u-a.u||a.ot-b.ot);this.over={y:why,r:L.map((a,i)=>[a.pid,a.u,Math.round(a.ot),a.tags,i+1,w(a),a.help||0,a.kind=='oni'?1:0])}}
+  for(const o of this.C)if(o.kind=='oni'&&!(o.stun>0))for(const q of this.C)if(q.kind=='run'&&!q.ice&&!(q.safe>0)&&this.can(o,q)&&Math.abs(o.y-q.y)<1.5&&Math.hypot(o.x-q.x,o.z-q.z)<1.3&&this.see(o,q)){this.tagged(o,q);break}
+  if(this.team()){this.melt();if(!A.some(o=>o.kind=='run'&&!o.ice))this.end('ice')}}
+ ruleRank(why){const ice=this.team(),w=o=>why=='left'||(ice?(o.kind=='oni')==(why=='ice'):o.kind!='oni')?1:0,L=this.P.filter(a=>!a.gone).sort((a,b)=>w(b)-w(a)||b.u-a.u||a.ot-b.ot);this.over={y:why,r:L.map((a,i)=>[a.pid,a.u,Math.round(a.ot),a.tags,i+1,w(a),a.help||0,a.kind=='oni'?1:0])}}
  gustBy(o,T){o.w--;let k=0;const oni=o.kind=='oni';for(const a of this.A){if(a==o||a.gone||a.kind==o.kind||a.sa>T||a.ice)continue;const dx=a.x-o.x,dz=a.z-o.z,d=Math.hypot(dx,dz);if(d>26||Math.abs(a.y-o.y)>2.5)continue;const u=d<.1?[1,0]:[dx/d,dz/d],p=(26-d*.5)*(oni?.55:1);if(a.pid==null){a.vx=u[0]*p;a.vz=u[1]*p;a.stun=oni?1.7:3.4;a.path=null}else{a.q++;a.qx=r2(u[0]*p);a.qz=r2(u[1]*p);a.su=Math.max(a.su,T+(oni?VR.gStunO:VR.gStun))}k++}this.note('gust',o.pid,k)}
- drop(id){const o=this.at(id);if(!o)return;o.gone=true;const T=this.T,L=this.P.filter(a=>!a.gone);this.note('gone',id);for(const c of this.C)if(c.tgt==o)c.tgt=null;if(this.over)return;const was=o.kind;if(this.rule){this.reset(o);o.ice=false;o.kind='out'}if(L.length<2)this.end('left');else if(this.rule?was=='oni'&&!this.onis().length:o.kind=='oni'&&!L.some(a=>a.kind=='oni')){const q=L.reduce((a,b)=>b.u>a.u?b:a);this.swap(null,q,Math.max(0,T));this.note('newoni',q.pid)}}
+ drop(id){const o=this.at(id);if(!o)return;o.gone=true;const T=this.T,L=this.P.filter(a=>!a.gone);this.note('gone',id);for(const c of this.C)if(c.tgt==o)c.tgt=null;if(this.over)return;const was=o.kind;for(const a of this.A)if(a.nb==o)a.nb=null;if(this.rule){this.reset(o);o.ice=false;o.kind='out'}if(L.length<2)this.end('left');else if(this.rule?was=='oni'&&!this.onis().some(a=>a.kind=='oni')/* this.C には逃げるコンピューターもいる */:o.kind=='oni'&&!L.some(a=>a.kind=='oni')){const q=L.reduce((a,b)=>b.u>a.u?b:a);this.swap(null,q,Math.max(0,T));this.note('newoni',q.pid)}}
  end(why){if(this.rule){this.ruleRank(why);return}const L=this.P.filter(a=>!a.gone).sort((a,b)=>b.u-a.u||a.ot-b.ot);let k=0;this.over={y:why,r:L.map((a,i)=>{if(!i||a.u!=L[i-1].u||Math.abs(a.ot-L[i-1].ot)>.5)k=i+1;return[a.pid,a.u,Math.round(a.ot),a.tags,k]})}}
  step(now){let r=Math.min(1.5,now-this.now);this.now=now;while(r>1e-6){const dt=Math.min(r,1/40);r-=dt;this.tick(now-r-this.e0,dt)}
   for(const o of this.P)if(!o.gone&&now-o.heard>VR.quiet)this.drop(o.pid)}
@@ -5066,15 +5276,15 @@ class Ref extends Game{
   {const A=[...this.P.filter(o=>!o.gone),...this.C];for(const l of this.lifts)l.step(dt,A,[])}
   if(this.rule){this.play(T,dt);if(this.over)return}else for(const o of this.C){if(o.stun>0){o.stun=Math.max(0,o.stun-dt);this.acc(o,0,0,9,dt);o.out=null}else this.oniAI(o,R,dt);/* 引っかかって抜けられない学生を、近い道まで歩かせる (Game.step と同じ) */if(o.out)this.free(o,{x:0,z:0},dt);this.phys(o,dt)}
   for(const c of this.coins)if(!c.on&&T>c.back)c.on=true;
-  for(const f of this.fans)if(!f.on&&(f.t-=dt)<=0){const p=this.far(...START,10,150);f.x=p[0];f.z=p[1];f.f=p[2];f.y=this.n.y(...p);f.on=true}
+  for(const f of this.fans)if(!f.on&&(f.t-=dt)<=0){const p=this.far(...this.S0,10,150);f.x=p[0];f.z=p[1];f.f=p[2];f.y=this.n.y(...p);f.on=true}
   if(T>=this.time)this.end('time')}
- snap(){return{k:'w',i:this.mid,s:++this.s,T:r2(this.now-this.e0),p:this.P.map(o=>[o.pid,o.kind=='oni'?1:0,o.u,o.w,r2(o.su),r2(o.sa),o.q,o.qx,o.qz,o.g,o.gone?1:0,o.ice?1:0]),m:this.P.filter(o=>!o.gone&&o.smp).map(o=>[o.pid,...o.smp]),
+ snap(){return{k:'w',i:this.mid,s:++this.s,T:r2(this.now-this.e0),p:this.P.map(o=>[o.pid,o.kind=='oni'?1:0,o.u,o.w,r2(o.su),r2(o.sa),o.q,o.qx,o.qz,o.g,o.gone?1:0,o.ice?1:0,o.kind=='oni'&&o.nb?this.idOf(o.nb):null]),m:this.P.filter(o=>!o.gone&&o.smp).map(o=>[o.pid,...o.smp]),
   c:this.C.map(o=>[r2(o.x),r2(o.z),r2(o.vx),r2(o.vz),r2(o.yaw),r2(Math.max(0,o.stun)),r2(o.reach),o.f,o.lift?this.lifts.indexOf(o.lift):-1,r2(o.y),...(this.rule?[o.kind=='oni'?1:0,o.ice?1:0,r2(o.safe||0)]:[])]),l:this.lifts.map(l=>[r2(l.y),l.f,l.to==null?-1:l.to,r2(l.door)]),b:bitsOut(this.coins.map(c=>c.on)),f:this.fans.map(f=>[r2(f.x),r2(f.z),f.on?1:0,f.f]),e:this.el,o:this.over}}}
 
 class VsGame extends Game{
  // pid が試合にいなければ観戦 (spec)。me は映している人になり、自分では何も動かさない
  constructor(nav,g,pid){super(nav,'run',0);this.vs=true;this.rule=okRule(g.ru);this.time=okTime(g.tm);this.pid=pid;this.lifts=IN.EV.map((E,i)=>new NetLift(E,this,i));this.ln=0;this.lq=null;this.mid=g.i;this.A=[];this.id=0;this.T=-9;this.off=null;this.now=0;this.s=0;this.os=0;this.en=0;this.gn=0;this.ga=0;this.wind=1;this.lat={};this.lost=false;this.oniAt=0;this.at=0;
-  this.P=arr(g.p).slice(0,4).map(([id,n,slot,x,z,k,ch])=>{const o=this.mk(inX(x),inZ(z),0,k?'oni':'run',id===pid);Object.assign(o,{pid:id,n:String(n).slice(0,10),slot:num(slot)&3,skin:phC(num(ch)),u:0,su:0,sa:0,q:0,buf:[],yaw:id===pid||k?Math.PI:Math.atan2(START[0]-x,START[1]-z)});return o});this.me=this.P.find(o=>o.pid===pid);this.spec=!this.me;if(this.spec)this.me=this.P.find(o=>o.kind=='oni')||this.P[0];
+  this.P=arr(g.p).slice(0,4).map(([id,n,slot,x,z,k,ch])=>{const o=this.mk(inX(x),inZ(z),0,k?'oni':'run',id===pid);Object.assign(o,{pid:id,n:String(n).slice(0,10),slot:num(slot)&3,skin:phC(num(ch)),u:0,su:0,sa:0,q:0,buf:[],yaw:id===pid||k?faceOpen(nav,inX(x),inZ(z)):Math.atan2(START[0]-x,START[1]-z)});return o});this.me=this.P.find(o=>o.pid===pid);this.spec=!this.me;if(this.spec)this.me=this.P.find(o=>o.kind=='oni')||this.P[0];
   this.C=arr(g.c).slice(0,8).map(([x,z,f,k],i)=>Object.assign(this.mk(inX(x),inZ(z),fl(f),k===0?'run':'oni'),{buf:[],c:1+i}));const at=([x,z,f])=>{x=inX(x);z=inZ(z);f=fl(f);return{x,z,f,y:nav.y(x,z,f),on:true}};this.coins=arr(g.o).slice(0,99).map(at);this.fans=arr(g.f).slice(0,9).map(at);for(const a of this.A)a.v=0}
  runners(){return this.A.filter(a=>a.kind=='run'&&!a.ice)}
  who(id){return typeof id=='string'?this.C[+id.slice(1)]:this.P.find(p=>p.pid===id)}
@@ -5083,7 +5293,7 @@ class VsGame extends Game{
  // 審判からの状態
  recv(m,now){if(m.i!==this.mid||!(num(m.s)>this.s)||this.lost)return;this.s=m.s;this.at=now;const d=num(m.T)-now;this.off=this.off==null?d:Math.max(this.off-.0005,d);this.clock(now);const T=this.T,me=this.spec?null:this.me;
   for(const p of arr(m.p)){const o=this.P.find(a=>a.pid===p[0]);if(!o)continue;if(p[10]){if(o==me){this.lost=true;return}const i=this.A.indexOf(o);if(i>=0)this.A.splice(i,1);o.gone=true;continue}
-   const k=p[1]?'oni':'run';if(k!=o.kind){o.kind=k;if(k=='oni'){o.grow=1;if(o==me)this.oniAt=T}o.path=null;if(o==me){me.sta=1;me.tired=false;this.lat={}}}if(!!p[11]!=!!o.ice){o.ice=!!p[11];if(o==me){me.sta=1;me.tired=false;this.lat={}}}o.u=num(p[2]);o.su=num(p[4]);o.sa=num(p[5]);
+   const k=p[1]?'oni':'run';if(k!=o.kind){o.kind=k;if(k=='oni'){o.grow=1;if(o==me)this.oniAt=T}o.path=null;if(o==me){me.sta=1;me.tired=false;this.lat={}}}o.nb=p[12]!=null?this.who(p[12]):null;if(!!p[11]!=!!o.ice){o.ice=!!p[11];if(o==me){me.sta=1;me.tired=false;this.lat={};if(o.ice&&this.rule=='jail'){this.cell(me);this.ev.push(['vs','jailed'])}}}o.u=num(p[2]);o.su=num(p[4]);o.sa=num(p[5]);
    if(num(p[6])>o.q){o.q=p[6];if(o==me){me.vx=inV(p[7]);me.vz=inV(p[8]);this.ev.push(['vs','blown'])}}if(o==me){this.units=o.u;this.wind=clamp(num(p[3])-(this.gn-num(p[9])),0,3)}}
   for(const q of arr(m.m)){const o=this.P.find(a=>a.pid===q[0]);if(o&&o!=me&&!o.gone)this.keep(o,num(q[1]),q.slice(2))}
   arr(m.l).forEach((q,i)=>{const l=this.lifts[i];if(l)l.take(arr(q),num(m.T))});
@@ -5104,17 +5314,17 @@ class VsGame extends Game{
  step(dt,inp){if(this.over||this.lost)return;const T=this.T,m=this.me,L=this.lat,now=this.now;this.gust*=Math.exp(-dt*1.1);for(const o of this.P){o.stun=Math.max(0,o.su-T);o.safe=o.kind=='run'?Math.max(0,o.sa-T):0}
   for(const l of this.lifts){l.me=false;l.sync(dt,T)}
   if(this.spec){for(const o of this.A)this.ghost(o,dt);this.reachOut(dt);return}
-  if(m.ice){this.acc(m,0,0,30,dt);m.dash=false;m.out=null}else if(m.stun>0){this.acc(m,0,0,9,dt);m.dash=false;m.out=null}else {this.boost=m.kind=='oni'&&this.rule!='ice'?1+clamp((T-this.oniAt-VR.warm)*.01,0,.2):1;this.drive(m,inp,dt);this.free(m,inp,dt)}this.phys(m,dt);m.li=-1;const was=m.lift;m.lift=false;for(const l of this.lifts){if(was==l)m.lift=l;if(l.mine(m)){l.me=true;break}m.lift=false}if(!m.lift&&m.li<0)this.n.settle(m);for(const o of this.A)if(o!=m)this.ghost(o,dt);
+  if(m.ice){if(this.rule=='jail')this.drive(m,{x:inp.x*.45,z:inp.z*.45},dt);else this.acc(m,0,0,30,dt);m.dash=false;m.out=null}else if(m.stun>0){this.acc(m,0,0,9,dt);m.dash=false;m.out=null}else {this.boost=m.kind=='oni'&&!this.team()?1+clamp((T-this.oniAt-VR.warm)*.01,0,ST.bo):1;this.drive(m,inp,dt);this.free(m,inp,dt)}this.phys(m,dt);if(m.ice&&this.rule=='jail')this.pen(m);m.li=-1;const was=m.lift;m.lift=false;for(const l of this.lifts){if(was==l)m.lift=l;if(l.mine(m)){l.me=true;break}m.lift=false}if(!m.lift&&m.li<0)this.n.settle(m);for(const o of this.A)if(o!=m)this.ghost(o,dt);
   this.reachOut(dt);
   if(m.stun>0||m.ice)return;
-  if(this.rule)this.reachRule(m,L,now,T);else if(m.kind=='oni'){for(const q of this.P)if(q.kind=='run'&&!q.gone&&!(q.sa>T)&&this.reachable(q,m,1.75)){if(!L.c||now-L.c[1]>.5)this.rush=true;L.c=[q.pid,now];break}}
+  if(this.rule)this.reachRule(m,L,now,T);else if(m.kind=='oni'){for(const q of this.P)if(q.kind=='run'&&!q.gone&&!(q.sa>T)&&this.can(m,q)&&this.reachable(q,m,1.75)){if(!L.c||now-L.c[1]>.5)this.rush=true;L.c=[q.pid,now];break}}
   if(m.kind=='run'){if(!this.rule&&!(m.sa>T))for(let i=0;i<this.C.length;i++){const c=this.C[i];if(!(c.stun>0)&&this.reachable(c,m,1.3)){if(!L.h||now-L.h[1]>.5)this.rush=true;L.h=[i,now];break}}
    this.coins.forEach((c,i)=>{if(c.on&&this.touch(c,m,1.7)){c.on=false;c.pre=now;(L.o=L.o||[]).push([i,now]);this.ev.push(['coin',c])}})}
   if(this.wind<3)this.fans.forEach((f,i)=>{if(f.on&&this.touch(f,m,1.8)){f.on=false;f.pre=now;(L.f=L.f||[]).push([i,now]);this.ev.push(['fan',f])}})}
  // 氷鬼と代わり鬼で、手がとどいた相手を申し出る
  reachRule(m,L,now,T){const put=(k,v)=>{if(!L[k]||now-L[k][1]>.5)this.rush=true;L[k]=[v,now]},id=q=>q.pid??'c'+this.C.indexOf(q);
-  if(m.kind=='oni'){for(const q of this.A)if(q.kind=='run'&&!q.ice&&!q.gone&&!(q.safe>0)&&this.reachable(q,m,1.75)){put('c',id(q));break}}
-  else{for(const q of this.A)if(q!=m&&q.ice&&!q.gone&&this.reachable(q,m,1.75)){put('r',id(q));break}
+  if(m.kind=='oni'){for(const q of this.A)if(q.kind=='run'&&!q.ice&&!q.gone&&!(q.safe>0)&&this.can(m,q)&&this.reachable(q,m,1.75)){put('c',id(q));break}}
+  else{if(this.rule=='jail'){const q=this.frozen()[0];if(q&&this.atJail(m))put('r',id(q))}else for(const q of this.A)if(q!=m&&q.ice&&!q.gone&&this.reachable(q,m,1.75)){put('r',id(q));break}
    if(!(m.sa>T))for(let i=0;i<this.C.length;i++){const c=this.C[i];if(c.kind=='oni'&&!(c.stun>0)&&this.reachable(c,m,1.3)){put('h',i);break}}}}
  // はさまったときの助け (Game.free) は、どの向きにも本当に動けないときだけ。広い所で小きざみに動いて、ずるに使えないようにする
  free(m,inp,dt){const was=m.out;super.free(m,inp,dt);if(!was&&m.out&&!this.wedged(m)){m.out=null;this.ev=this.ev.filter(e=>e[0]!='free')}}
@@ -5203,7 +5413,7 @@ function menu(){bigMap(false);vsLeave();state='title';if(G&&!G.vs)mode=G.mode;G=
 function best(){const b=save.best[bkey(mode,level,mode=='walk'?'':ruleSel,mode=='walk'?TIME:timeSel)];put('bestline',b?(ruleSel&&mode!='walk'?`最高記録　${b.g}`+(b.c==null?`　${b.u}単位`:`　${b.c}人${b.left?`　残り${b.left}秒`:''}`):mode=='run'?(b.g=='不可'?`いちばん長く逃げた時間　${b.s}秒`:`最高記録　${b.g}　${b.u}単位`):`最高記録　${b.g}　${b.c}人${b.left?`　残り${b.left}秒`:''}`):'まだ記録はありません');
  $('brun').setAttribute('aria-pressed',mode=='run');$('boni').setAttribute('aria-pressed',mode=='oni');for(let i=0;i<3;i++)$('b'+i).setAttribute('aria-pressed',i==level);walkTitle();misView();ruleView()}
 $('brun').addEventListener('click',()=>{mode='run';best()});$('boni').addEventListener('click',()=>{mode='oni';best()});for(let i=0;i<3;i++)$('b'+i).addEventListener('click',()=>{level=i;best()});
-function begin(e,g){if(!g&&vsAgain())return;snd.start();letGo();if(!g&&G&&!G.vs)mode=G.mode;/* 代わり鬼では、遊んでいる間に mode が変わる */G=g||(mode=='walk'?new Game(S.nav,mode,level):new Game(S.nav,mode,level,Math.random,ruleSel,timeSel));phCast();parts.length=0;state='count';cnt=3.2;endT=goT=danger=0;cam.yaw=Math.PI;cam.pitch=.24;cam.cut=true;lastLook=-9;coinK=0;lastN=null;
+function begin(e,g){if(!g&&vsAgain())return;snd.start();letGo();if(!g&&G&&!G.vs)mode=G.mode;/* 代わり鬼では、遊んでいる間に mode が変わる */G=g||(mode=='walk'?new Game(S.nav,mode,level):new Game(S.nav,mode,level,Math.random,ruleSel,timeSel));phCast();parts.length=0;state='count';cnt=3.2;endT=goT=danger=0;cam.yaw=G.me?G.me.yaw:Math.PI;cam.pitch=.24;cam.cut=true;lastLook=-9;coinK=0;lastN=null;
  for(const id of['title','pause','result'])show(id,false);show('hud',true);show('count',true);show('bwind',true);txt.count=null;$('say').classList.remove('on');cv.focus({preventScroll:true});if(document.activeElement&&document.activeElement!=cv)document.activeElement.blur();fpBegin();hud(0)}
 for(const id of['bstart','bagain','bagain2'])$(id).addEventListener('click',begin);for(const id of['btitle','bquit'])$(id).addEventListener('click',()=>{snd.start();menu()});
 let before='play';function pause(){if(state!='play'&&state!='count')return;bigMap(false);if(G.vs){if(vsMenuOn&&performance.now()-FP.esc<400)return;if(!document.hidden)vsMenu(!vsMenuOn);else if(!G.spec)vsMenu(true);return}before=state;state='pause';letGo();show('pause',true);$('bresume').focus()}
@@ -5230,9 +5440,9 @@ const inB=(x,z,f)=>S&&S.nav.bld(x,z,f)>=0;
 
 // ---------- 人と鬼を並べる ----------
 const push12=(o,...a)=>{if(o.i<o.max)o.d.set(a,o.i++*12)};
-function drawActor(a,t){if(a.ice){if(a.iph==null)a.iph=a.ph;a.ph=a.iph;iceFog(a)}else a.iph=null;const run=clamp((a.v||0)/7,0,1.15);let fall=0,ch=a.reach||0;
+function drawActor(a,t){if(a.ice&&G.rule=='ice'){if(a.iph==null)a.iph=a.ph;a.ph=a.iph;iceFog(a)}else a.iph=null;const run=clamp((a.v||0)/7,0,1.15);let fall=0,ch=a.reach||0;
  if(a.conv>0)fall=ss(1.7,1.45,a.conv)*(1-ss(.35,.05,a.conv));if(a.stun>0)fall=Math.max(fall,Math.min(1,a.stun*2.4)*(a.fallT=Math.min(1,(a.fallT||0)+.12)));else a.fallT=0;if(a.cheer)ch=-1;if(a.down)fall=1;
- const o=a.kind=='oni'?S.on:S.hu;const c=a.kind=='oni'?(a.me||a.pid!=null?OC[0]:OC[a.c%5]):a.ice?ICEC:a.slot!=null?VCL[a.slot]:(a.me?MEC:RC[a.c%8]);const s=a.kind=='oni'?(a.me?1.02:1.14)*(a.grow?1-.5*a.grow:1):.97+((a.id||0)*37%10)*.008;const r=[a.x,a.y||0,a.z,a.yaw,a.ph,run*(1-fall),ch*(1-fall),fall,...c,s+(inB(a.x,a.z,a.f)?10:0)];if(!phActor(a,r)&&!fpBody(o,a,r))push12(o,...r)}
+ const o=a.kind=='oni'?S.on:S.hu;const c=a.kind=='oni'?G&&G.rule=='jail'?COPC:(a.me||a.pid!=null?OC[0]:OC[a.c%5]):a.ice&&G.rule=='ice'?ICEC:a.slot!=null?VCL[a.slot]:(a.me?MEC:RC[a.c%8]);const s=a.kind=='oni'?(a.me?1.02:1.14)*(a.grow?1-.5*a.grow:1):.97+((a.id||0)*37%10)*.008;const r=[a.x,a.y||0,a.z,a.yaw,a.ph,run*(1-fall),ch*(1-fall),fall,...c,s+(inB(a.x,a.z,a.f)?10:0)];if(!phActor(a,r)&&!fpBody(o,a,r))push12(o,...r)}
 function actors(dt){S.ph.list.length=0;S.hu.i=S.on.i=S.co.i=S.fa.i=0;if(G){for(const a of G.A){if(a.grow)a.grow=Math.max(0,a.grow-dt*2.5);if(!(a.safe>0&&!calm&&clock*7%1<.35))drawActor(a)}fpBodyEnd();
   const near=[];for(const c of G.coins)if(c.on&&S.co.i<S.co.max)S.co.d.set([c.x,c.y+.85+Math.sin(clock*2.4+c.x)*.08,c.z,clock*2.2+c.z,1,0,0,c.in??(c.in=inB(c.x,c.z,c.f)?1:0)],S.co.i++*8);
   for(const f of G.fans)if(f.on){const h=inB(f.x,f.z,f.f);S.fa.d.set([f.x,f.y+1.15+Math.sin(clock*2+f.x)*.1,f.z,clock*1.6,1.05,0,0,h?1:0],S.fa.i++*8);if(!h&&S.parts.i<S.parts.max)S.parts.d.set([f.x,0,f.z,.75,1,.55,.30,1.55],S.parts.i++*8)}}
@@ -5286,20 +5496,20 @@ function mapBase(){base.width=Math.round(GW*GS*BS);base.height=Math.round(GH*GS*
 let mq=0,mz=62;function minimap(){const R=112,dp=Math.min(2,devicePixelRatio||1),W=R*dp;if(mapC.width!=W){mapC.width=mapC.height=W}const g=mapC.getContext('2d'),m=G.me,b=S.nav.bld(m.x,m.z,m.f);mz+=((b>=0?30:62)-mz)*.12;const z=W/2/mz,u=mz/62;g.setTransform(1,0,0,1,0,0);g.fillStyle='#17463a';g.fillRect(0,0,W,W);g.translate(W/2,W*.58);g.rotate(cam.yaw+Math.PI);g.scale(z,z);
  g.drawImage(base,GX0-m.x,GZ0-m.z,base.width/BS,base.height/BS);if(b>=0){const q=FLP[b][m.f]||FLP[b][0];g.save();g.translate(GX0-m.x,GZ0-m.z);g.fillStyle='#fffaf0';g.fill(q.o);g.strokeStyle='#e0941a';g.lineWidth=.45;g.stroke(q.t);g.strokeStyle='#4a4033';g.lineWidth=.5;g.stroke(q.p);g.restore()}
  const dot=(o,r,c)=>{g.globalAlpha=o.f==m.f?1:.4;g.fillStyle=c;g.beginPath();g.arc(o.x-m.x,o.z-m.z,r*u,0,TAU);g.fill();g.globalAlpha=1};for(const c of G.coins)if(c.on)dot(c,1.6,b>=0?'#d99a00':'#ffd23a');for(const f of G.fans)if(f.on){dot(f,3.6,'#fff');dot(f,2.5,'#d3301c')}
- const hide=m.kind=='run',al=hide?pingA():0;if(al>0)for(const o of PING.L){g.globalAlpha=al;g.fillStyle='#1d1a16';g.beginPath();g.arc(o.x-m.x,o.z-m.z,5*u,0,TAU);g.fill();g.fillStyle='#ff3b1f';g.beginPath();g.arc(o.x-m.x,o.z-m.z,3.9*u,0,TAU);g.fill();g.globalAlpha=1}{const p=misGoal();if(p){const dx=p[0]-m.x,dz=p[1]-m.z,l=Math.hypot(dx,dz),k=Math.min(1,mz*.72/l);g.strokeStyle='#fff';g.lineWidth=3.4*u;g.beginPath();g.arc(dx*k,dz*k,5*u,0,TAU);g.stroke();g.strokeStyle=MIS.go.have?'#1f9a5a':'#e08a00';g.lineWidth=2*u;g.stroke()}}
- for(const a of G.A){if(a.me||hide&&a.kind=='oni')continue;if(a.kind=='oni'){dot(a,4.6,'#1d1a16');dot(a,3.6,'#ff9a3a')}else if(a.ice){dot(a,4.8,'#1a4fa0');dot(a,3.4,'#eafaff')}else{dot(a,3.6,'#1d1a16');dot(a,2.7,'#7fd0ff')}}
+ if(G.rule=='jail')jailMark(g,m,u);const hide=m.kind=='run',al=hide?pingA():0;if(al>0)for(const o of PING.L){g.globalAlpha=al;g.fillStyle='#1d1a16';g.beginPath();g.arc(o.x-m.x,o.z-m.z,5*u,0,TAU);g.fill();g.fillStyle='#ff3b1f';g.beginPath();g.arc(o.x-m.x,o.z-m.z,3.9*u,0,TAU);g.fill();g.globalAlpha=1}{const p=misGoal();if(p){const dx=p[0]-m.x,dz=p[1]-m.z,l=Math.hypot(dx,dz),k=Math.min(1,mz*.72/l);g.strokeStyle='#fff';g.lineWidth=3.4*u;g.beginPath();g.arc(dx*k,dz*k,5*u,0,TAU);g.stroke();g.strokeStyle=MIS.go.have?'#1f9a5a':'#e08a00';g.lineWidth=2*u;g.stroke()}}
+ for(const a of G.A){if(a.me||hide&&a.kind=='oni')continue;if(G.rule=='jail'&&a.ice)continue;if(!G.can(m,a)){dot(a,3.6,'#1d1a16');dot(a,2.7,'#8d948f');continue}if(a.kind=='oni'){dot(a,4.6,'#1d1a16');dot(a,3.6,'#ff9a3a')}else if(a.ice){dot(a,4.8,'#1a4fa0');dot(a,3.4,'#eafaff')}else{dot(a,3.6,'#1d1a16');dot(a,2.7,'#7fd0ff')}}
  g.setTransform(dp,0,0,dp,W/2,W*.58);g.fillStyle='#fff';g.strokeStyle='#1d1a16';g.lineWidth=1.5;g.rotate(-angd(m.yaw,cam.yaw));g.beginPath();g.moveTo(0,-8);g.lineTo(5.5,6);g.lineTo(0,3);g.lineTo(-5.5,6);g.closePath();g.fill();g.stroke()}
 // いまいる場所の名前
 const HERE={stairs:'階段'};function placeName(m){const n=S.nav,b=n.bld(m.x,m.z,m.f);if(b<0){const a=areaAt(m.x,m.z);return a?a+' のあたり':''}const G=IN.B[b],sr=n.stair(m.x,m.z,m.y),k=sr?null:IN.cellAt(b,m.x,m.z,m.f);let r=sr?'階段':k?(k.n||TN[k.t]||''):'';r=r.replace(/^[12]階 ?/,'');return(k&&G.b.tw&&G.b.tw(k)?'地域科学部':G.n)+' '+(G.nf>1?(m.f+1)+'階 ':'')+r}
 const AR=[];for(let i=0;i<5;i++){const e=document.createElement('div');e.className='arrow';e.innerHTML='<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="15" fill="#d3301c" stroke="#fff" stroke-width="2.5"/><path d="M23 -1l7 9h-14z" fill="#fff"/></svg>';const b=document.createElement('b');e.append(b);$('arrows').append(e);AR.push({e,b,s:e.firstChild||e,on:0,t:''})}
-function arrows(){const m=G.me,W=innerWidth,H=innerHeight;const D=l=>l.filter(a=>!a.me).map(a=>({a,d:Math.hypot(a.x-m.x,a.z-m.z)+Math.abs((a.y||0)-m.y)*2})).sort((p,q)=>p.d-q.d);const L=G.rule=='ice'&&mode=='run'?iceArrows(m,D):(mode=='walk'?[]:mode=='run'?G.onis():G.runners()).filter(a=>!a.me).map(a=>({a,d:Math.hypot(a.x-m.x,a.z-m.z)+Math.abs((a.y||0)-m.y)*2})).filter(o=>mode=='oni'||o.d<55).sort((p,q)=>p.d-q.d).slice(0,mode=='oni'?2:5);const M=S.VP;
+function arrows(){const m=G.me,W=innerWidth,H=innerHeight;const D=l=>l.filter(a=>!a.me).map(a=>({a,d:Math.hypot(a.x-m.x,a.z-m.z)+Math.abs((a.y||0)-m.y)*2})).sort((p,q)=>p.d-q.d);const L=G.team()&&mode=='run'?iceArrows(m,D):(mode=='walk'?[]:mode=='run'?G.onis():G.runners()).filter(a=>!a.me&&G.can(m,a)).map(a=>({a,d:Math.hypot(a.x-m.x,a.z-m.z)+Math.abs((a.y||0)-m.y)*2})).filter(o=>mode=='oni'||o.d<55).sort((p,q)=>p.d-q.d).slice(0,mode=='oni'?2:5);const M=S.VP;
  AR.forEach((r,i)=>{const o=L[i];let on=0;if(o&&M){const x=o.a.x,y=(o.a.y||0)+1.1,z=o.a.z,w=M[3]*x+M[7]*y+M[11]*z+M[15],X=(M[0]*x+M[4]*y+M[8]*z+M[12])/w,Y=(M[1]*x+M[5]*y+M[9]*z+M[13])/w;if(!(w>0&&Math.abs(X)<.96&&Math.abs(Y)<.98)||mode=='oni'&&o.d>40||fpOn()&&o.d<35&&!fpSees(o.a)){const a=angd(fpOn()?fpYaw():cam.yaw,Math.atan2(x-m.x,z-m.z)),sx=Math.sin(a),sy=-Math.cos(a),rx=W/2-34,ry=H*.30,k=1/Math.max(Math.abs(sx)/rx,Math.abs(sy)/ry),px=W/2+sx*k,py=H*.47+sy*k;on=1;if(r.ic!=!!o.a.ice){r.ic=!!o.a.ice;r.e.classList.toggle('ice',r.ic)}r.e.style.transform=`translate(${px.toFixed(0)}px,${py.toFixed(0)}px)`;const dg=(Math.atan2(sx,-sy)*57.3).toFixed(0);if(r.dg!=dg){r.dg=dg;r.s.style.transform=`rotate(${dg}deg)`}const t=Math.round(o.d)+(o.a.f>m.f?'上':o.a.f<m.f?'下':'');if(r.t!=t){r.t=t;r.b.textContent=t}}}if(on!=r.on){r.on=on;r.e.style.opacity=on}})}
 // エレベーターの行き先ボタン: 乗っているあいだだけ出す
 const LIFT0=IN.EV.map(E=>({E,y:0,f:0,to:null,door:0}));let lfS='';function liftGo(f){if(G&&G.lift&&G.lift.me&&G.lift.go(f))snd.tick()}
 function liftHud(){const L=G.lift,on=!!(L&&L.me&&state=='play'&&!bigOn),s=on?L.E.nf+':'+L.f+'/'+L.to:'';if(s==lfS)return;lfS=s;show('lift',on);if(on)for(let i=0;i<7;i++){const b=$('lf'+i);b.hidden=i>=L.E.nf;b.classList.toggle('on',L.to==i);b.classList.toggle('here',L.to==null&&L.f==i)}}
 for(let i=0;i<7;i++)$('lf'+i).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();liftGo(i)}),$('lf'+i).addEventListener('click',e=>{if(!e.detail)liftGo(i)});
 let lastN=null,plT=0,danger=0,coinK=0;
-function hud(dt){if(G.spec){vsWatchHud(dt);return}const g=G,left=Math.ceil(g.left);put('time',String(left));$('time').classList.toggle('last',left<=20);$('hud').classList.toggle('iced',!!g.me.ice);const sc=g.rule?ruleScore(g):g.vs?`${mode=='run'?'逃げる':'鬼'}　${g.units}単位`:mode=='run'?g.units+' 単位':`あと ${g.A.filter(a=>a.kind=='run').length} 人`;put('score',sc);plT-=dt;if(plT<=0){plT=.4;put('place',placeName(g.me))}
+function hud(dt){if(G.spec){vsWatchHud(dt);return}const g=G,left=Math.ceil(g.left);put('time',String(left));$('time').classList.toggle('last',left<=20);$('hud').classList.toggle('iced',!!g.me.ice&&g.rule=='ice');const sc=g.rule?ruleScore(g):g.vs?`${mode=='run'?'逃げる':'鬼'}　${g.units}単位`:mode=='run'?g.units+' 単位':`あと ${g.A.filter(a=>a.kind=='run').length} 人`;put('score',sc);plT-=dt;if(plT<=0){plT=.4;put('place',placeName(g.me))}
  put('windn','あと'+g.wind);if($('bwind').disabled!=(g.wind<=0))$('bwind').disabled=g.wind<=0;const st=g.me.sta.toFixed(2);if(txt.sta!=st){txt.sta=st;$('bdash').style.setProperty('--sta',st)}$('bdash').classList.toggle('tired',!!g.me.tired);$('bdash').classList.toggle('on',!!g.me.dash);
  let nd=99;if(mode=='run'&&!g.me.ice)for(const o of g.onis())if(!(o.stun>0))nd=Math.min(nd,Math.hypot(o.x-g.me.x,o.z-g.me.z)+(o.f!=g.me.f?9:0));danger+=((state=='play'?1-ss(4,20,nd):0)-danger)*Math.min(1,dt*5);const dv=(danger*(calm?.6:.62+.3*Math.sin(clock*9))).toFixed(2);if(txt.dv!=dv){txt.dv=dv;$('danger').style.opacity=dv}
  liftHud();if(mq++%3==0)minimap();arrows();extraHud();if(g.vs)vsHud()}
@@ -5310,7 +5520,7 @@ function events(){for(const e of G.ev){const k=e[0];if(k=='vs')vsEvent(e);
   else if(k=='coin'){snd.coin(coinK++);puff(e[1].x,e[1].y+.9,e[1].z,7,{s:2.2,up:2.4,m:.45,r:.10,c:[1,.78,.22],a:.95,g:0})}
   else if(k=='fan'){snd.fan();say('うちわを拾った');puff(e[1].x,e[1].y+1,e[1].z,12,{s:2.6,up:2,m:.5,r:.13,c:[1,.5,.35],a:.9,g:0})}
   else if(k=='wind'){snd.gust();cam.shake=1;say(e[1]?`突風で${e[1]}人ふき飛ばした`:'突風');const m=G.me,u=inB(m.x,m.z,m.f)?.45:1;for(let i=0;i<46*u;i++){const a=i/(46*u)*TAU,s=(15+Math.random()*7)*u;parts.push({x:m.x+Math.cos(a),y:m.y+.3+Math.random()*1.4,z:m.z+Math.sin(a),vx:Math.cos(a)*s,vy:.6,vz:Math.sin(a)*s,t:0,m:.9+Math.random()*.4,r:.7,g:2.4,c:[.86,.80,.68],a:.42})}}
-  else if(k=='tired')say('息切れ',1);
+  else if(k=='tired')say(G.me.kind=='oni'?'息切れ　すぐ走れるようになる':'息切れ　満タンになるまで走れない',1.6);
   else if(k=='lift'){const l=e[2];if(l.me||Math.abs(G.me.y-l.y)<1&&l.near(G.me)){snd.coin(2);if(l.me)say((e[1]+1)+'階',1.1)}}
   else if(k=='catch'){snd.caught(e[2].me);puff(e[1].x,e[1].y+.7,e[1].z,10,{s:2,m:.5,r:.35});if(mode=='run')say(`ひとりつかまった。鬼が${G.A.filter(a=>a.kind=='oni'||a.conv>0).length}人に`);else{const n=G.runners().length;say(e[2].me?(n?`つかまえた。あと${n}人`:'全員つかまえた'):(n?`仲間がつかまえた。あと${n}人`:'全員つかまえた'));if(e[2].me)cam.shake=.5}}
   else if(k=='turn'){snd.turn();e[1].grow=1;puff(e[1].x,e[1].y+.5,e[1].z,20,{s:2.4,up:2,h:1.6,m:.8,r:.55,c:[.42,.12,.10],a:.75})}
@@ -5403,7 +5613,7 @@ function vsRoom(){const v=VS;if(!v||!v.ready)return;put('vscode',v.code);const u
 function vsRole(watch){const v=VS;if(!v||!v.host||v.ref||v.watch==watch)return;if(!watch&&v.ps.length>3){vsMsg('もう4人いるので、観戦だけになります。');return}vsMsg('');v.watch=watch;if(watch)v.ps=v.ps.filter(p=>p.id);else v.ps.unshift({id:0,n:v.name,slot:vsSlot(v)});v.tl=0;vsRoom()}
 function vsGo(){const v=VS;if(!v)return;if(!v.host){if(v.boss===v.me)v.L.send(0,{k:'go'});return}if(v.ref||v.ps.length<2)return;for(const p of v.ps)if(!p.id)p.ch=phMine();v.ref=new Ref(S.nav,v.ps,vnow(),vsLast,Math.random,v);vsLast=v.ref.first;v.endAt=0;const g=v.ref.info();for(const p of v.ps)if(p.id)v.L.send(p.id,g);v.tl=0;vsBegin(JSON.parse(JSON.stringify(g)))}
 function vsBegin(g){const v=VS;if(!v||G&&G.vs&&G.mid===g.i||v.old===g.i||!(v.host&&v.watch)&&!arr(g.p).some(p=>p[0]===v.me))return;if(vsMode==null)vsMode=mode;v.old=g.i;vsRes=false;const n=new VsGame(S.nav,g,v.host&&v.watch?null:v.me);mode=n.me.kind;begin(null,n);cam.yaw=n.me.yaw;$('say').classList.add('v');$('lift').classList.add('v');$('hud').classList.toggle('watch',n.spec);if(n.spec)vsWatchOn();put('bvsquit',v.host?'部屋を閉じる':'試合をぬける');show('vs',false);vsMenu(false);show('rank',true);show('names',true);for(const l of VLB){l.id=null;l.e.hidden=true}for(const r of VRW)r.k='?'
- say((n.rule?RULE[n.rule]+'　':'')+(!n.spec&&n.me.kind=='oni'?'あなたが最初の鬼':'鬼は '+(n.P.find(p=>p.kind=='oni')||{n:''}).n),3)}
+ say(n.rule=='jail'?jailHead(n):(n.rule?RULE[n.rule]+'　':'')+(!n.spec&&n.me.kind=='oni'?'あなたが最初の鬼':'鬼は '+(n.P.find(p=>p.kind=='oni')||{n:''}).n),3)}
 // 毎フレーム: 審判を進め、状態を送りあう
 function vsFrame(){const v=VS;if(!v||!v.ready&&v.host)return;const t=vnow();if(t-(v.ft||t)>2){const q=t-Math.min(6,VR.quiet-2);v.heard=Math.max(v.heard,q);for(const p of v.ps)if(p.at)p.at=Math.max(p.at,q);if(v.ref)for(const p of v.ref.P)p.heard=Math.max(p.heard,q);if(G&&G.vs)G.at=Math.max(G.at,t-2)}v.ft=t; // 眠っていた端末は、起きてから少し待つ
  if(v.ref){v.ref.step(t);if(G&&G.vs&&!G.spec&&G.mid===v.ref.mid)v.ref.input(0,G.out(t),t);if(v.ref.over&&!v.endAt)v.endAt=t+3;if(t-v.tw>=VSEND){v.tw=t;const m=v.ref.snap();for(const p of v.ref.P)if(p.pid&&(!p.gone||t-p.heard<VR.quiet+3))v.L.send(p.pid,m,true);if(G&&G.vs)G.recv(JSON.parse(JSON.stringify(m)),t)}
@@ -5434,13 +5644,15 @@ function vsBack(msg){for(const i of['result','hud'])show(i,false);letGo();G=null
 function vsMenu(on){const was=vsMenuOn;vsMenuOn=on;show('vsquit',on);if(on){letGo();$('bvsback').focus()}else{$('bvsback').blur();if(was&&state=='play')fpLock()}}
 function vsEvent(e){const P=id=>G.P.find(p=>p.pid===id)||{n:'',x:0,z:0},me=G.pid,k=e[1],a=P(e[2]),b=P(e[3]);
  if(k=='spark')puff(e[2].x,.9+e[2].y,e[2].z,5,{s:1.8,up:2,m:.4,r:.09,c:[1,.78,.22],a:.8,g:0});
- else if(k=='tag'){if(G.spec)VCM.hold=Math.max(VCM.hold,vnow()+2.5);puff(b.x,.8+(b.y||0),b.z,18,{s:2.6,up:2,h:1.4,m:.7,r:.5,c:[.42,.12,.10],a:.7});if(e[2]===me){snd.caught(true);cam.shake=.5;say(`${b.n}をつかまえた！ 逃げろ`,2.4)}else if(e[3]===me){snd.turn();cam.shake=1;say(`${a.n}につかまった。次は鬼`,2.8)}else{snd.caught(false);say(`${a.n}が${b.n}をつかまえた`,2.4)}}
- else if(k=='ice'||k=='swap'||k=='thaw'){const o=G.who(e[2]),q=G.who(e[3]);if(o&&q)ruleSay(k,o,q)}
+ else if(k=='tag'){if(G.spec)VCM.hold=Math.max(VCM.hold,vnow()+2.5);puff(b.x,.8+(b.y||0),b.z,18,{s:2.6,up:2,h:1.4,m:.7,r:.5,c:[.42,.12,.10],a:.7});if(e[2]===me){snd.caught(true);cam.shake=.5;say(`${b.n}をつかまえた！ 逃げろ`,2.4)}else if(e[3]===me){snd.turn();cam.shake=1;say(G.me.nb?`${a.n}につかまった。次は鬼　${a.n}には返せない`:`${a.n}につかまった。次は鬼`,2.8)}else{snd.caught(false);say(`${a.n}が${b.n}をつかまえた`,2.4)}}
+ else if(k=='jailed')cam.cut=true;
+ else if(k=='out'){const o=G.who(e[2]);if(o)ruleSay(k,o,arr(e[3]).map(i=>G.who(i)).filter(Boolean))}
+ else if(k=='ice'||k=='swap'||k=='thaw'||k=='jail'){const o=G.who(e[2]),q=G.who(e[3]);if(o&&q)ruleSay(k,o,q)}
  else if(k=='hit'){puff(a.x,.7+(a.y||0),a.z,12,{s:2.2,m:.6,r:.4});if(e[2]===me){snd.caught(true);cam.shake=.9;say(`鬼にぶつかった。${VR.hit}単位へった`,2.2)}}
  else if(k=='gust'){if(e[2]!==me){if(Math.hypot(a.x-G.me.x,a.z-G.me.z)<45)snd.gust();puff(a.x,.8+(a.y||0),a.z,24,{s:13,m:.9,r:.7,g:2.4,c:[.86,.80,.68],a:.4})}}
  else if(k=='blown'){cam.shake=1;say('突風で飛ばされた',1.4)}
  else if(k=='gone')say(`${a.n}が抜けました`,2);
- else if(k=='newoni'){snd.turn();say(e[2]===me?'鬼が抜けた。次はあなたが鬼':`鬼が抜けた。次の鬼は${a.n}`,2.6)}
+ else if(k=='newoni'){snd.turn();{const w=G.rule=='jail'?'警察':'鬼';say(e[2]===me?`${w}が抜けた。次はあなたが${w}`:`${w}が抜けた。次の${w}は${a.n}`,2.6)}}
  else if(k=='over'){state='over';endT=2.2;letGo();show('stick',false);vsMenu(false);const w=G.over.win;for(const p of G.P)if(G.over.r.some(r=>r[0]===p.pid&&(G.rule?r[5]&&!p.ice:r[4]==1))){p.cheer=true;p.stun=0}w||G.spec?snd.win():snd.lose();say(G.over.y=='left'?'相手がいなくなりました':'そこまで！',3)}}
 function vsFinish(){if(G.spec){vsWatchEnd();return}state='end';letGo();show('hud',false);const r=G.over.r,me=r.find(q=>q[0]===G.pid)||[0,0,0,0,4],top=r.filter(q=>q[4]==1),nm=id=>(G.P.find(p=>p.pid===id)||{n:''}).n,left=G.over.y=='left';vsRes=true;if(G.rule&&!left){ruleEnd();put('bagain','部屋にもどる');show('result',true);snd.stamp();$('bagain').focus();return}
  const s=$('stamp');s.textContent=me[4]+'位';s.classList.add('long');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');$('verdict').textContent=top.length>1&&me[4]==1?'引き分け':me[4]==1?(left?'最後まで残った':'あなたの勝ち'):top.map(q=>nm(q[0])).join('と')+'の勝ち';
@@ -5451,9 +5663,9 @@ function vsFinish(){if(G.spec){vsWatchEnd();return}state='end';letGo();show('hud
 // ---------- 名前と順位 ----------
 const VLB=[];for(let i=0;i<4;i++){const e=document.createElement('div');e.className='nm';e.hidden=true;$('names').append(e);VLB.push({e,t:'',id:null})}
 const VRW=[];for(let i=0;i<4;i++){const e=document.createElement('div'),c=document.createElement('i'),n=document.createElement('span'),u=document.createElement('b');e.append(c,n,u);e.hidden=true;$('rank').append(e);VRW.push({e,c,n,u,k:''})}
-function vsHud(){const g=G,M=S.VP,m=g.me,R=[],fs=g.spec?18:14;let i=0;for(const p of g.P){if(p==m&&!g.spec)continue;const l=VLB[i++];if(!l)break;let on=false;if(M&&!p.gone&&p.buf.length){const x=p.x,y=(p.y||0)+2.25,z=p.z,w=M[3]*x+M[7]*y+M[11]*z+M[15],X=(M[0]*x+M[4]*y+M[8]*z+M[12])/w,Y=(M[1]*x+M[5]*y+M[9]*z+M[13])/w;if(w>.5&&w<95&&Math.abs(X)<.95&&Math.abs(Y)<.95){on=true;const nx=(X*.5+.5)*innerWidth;let ny=(.5-Y*.5)*innerHeight,W=Math.min(g.spec?220:150,([...p.n].length+(p.kind=='oni'||p.ice?1.4:0))*fs+16);/* 名札が重なったら、上へずらして両方読めるようにする */for(let k=0;k<3;k++)for(const q of R)if(Math.abs(q[0]-nx)<(q[2]+W)/2&&Math.abs(q[1]-ny)<fs*1.5+4)ny=q[1]-fs*1.5-6;R.push([nx,ny,W]);l.e.style.transform=`translate(${nx.toFixed(0)}px,${ny.toFixed(0)}px) translate(-50%,-100%)`}const t=(p.kind=='oni'?'鬼 ':p.ice?'凍 ':'')+p.n+(p.quiet>2?' …':'');if(l.t!=t){l.t=t;l.e.textContent=t;l.e.classList.toggle('oni',p.kind=='oni')}if(l.id!==p.pid){l.id=p.pid;l.e.style.borderColor=VCOL[p.slot]}}if(l.e.hidden==on)l.e.hidden=!on}
+function vsHud(){const g=G,M=S.VP,m=g.me,R=[],fs=g.spec?18:14;let i=0;for(const p of g.P){if(p==m&&!g.spec)continue;const l=VLB[i++];if(!l)break;let on=false;if(M&&!p.gone&&p.buf.length){const x=p.x,y=(p.y||0)+2.25,z=p.z,w=M[3]*x+M[7]*y+M[11]*z+M[15],X=(M[0]*x+M[4]*y+M[8]*z+M[12])/w,Y=(M[1]*x+M[5]*y+M[9]*z+M[13])/w;if(w>.5&&w<95&&Math.abs(X)<.95&&Math.abs(Y)<.95){on=true;const nx=(X*.5+.5)*innerWidth;let ny=(.5-Y*.5)*innerHeight,W=Math.min(g.spec?220:150,(vsWd(p))*fs+16);/* 名札が重なったら、上へずらして両方読めるようにする */for(let k=0;k<3;k++)for(const q of R)if(Math.abs(q[0]-nx)<(q[2]+W)/2&&Math.abs(q[1]-ny)<fs*1.5+4)ny=q[1]-fs*1.5-6;R.push([nx,ny,W]);l.e.style.transform=`translate(${nx.toFixed(0)}px,${ny.toFixed(0)}px) translate(-50%,-100%)`}const t=vsTag(p)+p.n+(p.quiet>2?' …':'');if(l.t!=t){l.t=t;l.e.textContent=t;l.e.classList.toggle('oni',p.kind=='oni')}if(l.id!==p.pid){l.id=p.pid;l.e.style.borderColor=VCOL[p.slot]}}if(l.e.hidden==on)l.e.hidden=!on}
  for(;i<VLB.length;i++)if(!VLB[i].e.hidden)VLB[i].e.hidden=true;
- const lf=!$('lift').hidden;if(VS&&VS.lf!==lf){VS.lf=lf;$('say').classList.toggle('lf',lf)}/* 階のボタンが出ている間は、お知らせを下へよける */const L=g.P.filter(p=>!p.gone).sort((a,b)=>b.u-a.u||a.slot-b.slot);VRW.forEach((r,j)=>{const p=L[j],k=p?[p.pid,p.u,p.kind,p.ice?1:0].join():'';if(r.k==k)return;r.k=k;r.e.hidden=!p;if(p){r.c.style.background=VCOL[p.slot];r.n.textContent=(p.kind=='oni'?'鬼 ':p.ice?'凍 ':'')+p.n;r.u.textContent=p.u;r.e.classList.toggle('me',p==m&&!g.spec);r.e.classList.toggle('oni',p.kind=='oni')}})}
+ const lf=!$('lift').hidden;if(VS&&VS.lf!==lf){VS.lf=lf;$('say').classList.toggle('lf',lf)}/* 階のボタンが出ている間は、お知らせを下へよける */const L=g.P.filter(p=>!p.gone).sort((a,b)=>b.u-a.u||a.slot-b.slot);VRW.forEach((r,j)=>{const p=L[j],k=p?[p.pid,p.u,vsTag(p)].join():'';if(r.k==k)return;r.k=k;r.e.hidden=!p;if(p){r.c.style.background=VCOL[p.slot];r.n.textContent=vsTag(p)+p.n;r.u.textContent=p.u;r.e.classList.toggle('me',p==m&&!g.spec);r.e.classList.toggle('oni',p.kind=='oni')}})}
 
 // ---------- ボタン ----------
 const vsUrl=()=>location.origin+location.pathname+'?room='+(VS?VS.code:'');
@@ -5490,19 +5702,19 @@ function vsWatchHud(dt){const g=G,left=Math.ceil(g.left);put('time',String(left)
 // キャンパス全体の地図 (上が北)
 function vsMap(){const dp=Math.min(2,devicePixelRatio||1),W=Math.round(WM*dp);if(wmap.width!=W)wmap.width=wmap.height=W;const g=wmap.getContext('2d'),z=W/(GH*GS),ox=(W-GW*GS*z)/2;g.setTransform(1,0,0,1,0,0);g.fillStyle='#0f3329';g.fillRect(0,0,W,W);g.drawImage(base,ox,0,GW*GS*z,W);
  const X=x=>ox+(x-GX0)*z,Y=y=>(y-GZ0)*z,dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(X(x),Y(y),r*dp,0,TAU);g.fill()};for(const c of G.coins)if(c.on)dot(c.x,c.z,1.3,c.f?'#b98f1c':'#ffd23a');for(const f of G.fans)if(f.on){dot(f.x,f.z,3.6,'#fff');dot(f.x,f.z,2.4,'#d3301c')}
- for(const a of G.C)dot(a.x,a.z,5,'#1d1a16'),dot(a.x,a.z,3.6,'#ff3b1f');
+ if(G.rule=='jail')dot(JAIL.x,JAIL.z,9,'#fff'),dot(JAIL.x,JAIL.z,7,'#1d3f9a');for(const a of G.C)if(a.kind=='run'){if(!(a.ice&&G.rule=='jail'))dot(a.x,a.z,4.4,'#1d1a16'),dot(a.x,a.z,3.2,a.ice?'#eafaff':'#7fd0ff')}else dot(a.x,a.z,5,'#1d1a16'),dot(a.x,a.z,3.6,'#ff3b1f');
  for(const p of G.P)if(!p.gone){dot(p.x,p.z,p.kind=='oni'?10:8,p.kind=='oni'?'#ff3b1f':'#fff');dot(p.x,p.z,p.kind=='oni'?7:6,VCOL[p.slot]);if(p.f){g.font=`700 ${12*dp}px "Zen Kaku Gothic New",sans-serif`;g.textAlign='center';g.lineWidth=3*dp;g.strokeStyle='#0f3329';g.fillStyle='#fff';g.strokeText(p.f+1+'階',X(p.x),Y(p.z)-13*dp);g.fillText(p.f+1+'階',X(p.x),Y(p.z)-13*dp)}if(p==G.me){g.strokeStyle='#fff';g.lineWidth=2*dp;g.beginPath();g.arc(X(p.x),Y(p.z),13*dp,0,TAU);g.stroke()}}}
 // 結果。しばらくしたら、ひとりでに部屋の画面へもどる
 function vsWatchEnd(){state='end';letGo();show('hud',false);vsRes=true;if(G.rule&&G.over.y!='left'){ruleEnd();if(VS)VS.backAt=vnow()+20;put('bagain','部屋にもどる');show('result',true);snd.stamp();$('bagain').focus();return}const r=G.over.r,nm=id=>(G.P.find(p=>p.pid===id)||{n:''}).n,top=r.filter(q=>q[4]==1),left=G.over.y=='left',s=$('stamp');s.textContent='終了';s.classList.add('long');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');
  $('verdict').textContent=top.length>1?'引き分け':top.map(q=>nm(q[0])).join('')+(left?'が最後まで残った':'の勝ち');const dl=$('rows');dl.textContent='';for(const q of r){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=`${q[4]}位　${nm(q[0])}`;d.textContent=`${q[1]} 単位`;dl.append(t,d)}
  $('rnote').textContent=(left?'相手がいなくなったので、試合を終わりました。':`つかまえた回数は、${r.map(q=>`${nm(q[0])} ${q[3]}回`).join('、')}。`)+'20秒たつと、部屋の画面にもどります。';if(VS)VS.backAt=vnow()+20;put('bagain','部屋にもどる');show('result',true);snd.stamp();$('bagain').focus()}
 
-// ---------- 遊び方と時間をえらぶ画面、氷鬼と代わり鬼のことば ----------
-let ruleSel='',timeSel=TIME;const RKEY=['','ice','swap'],tname=t=>t/60+'分',tspan=t=>t/60+'分間';
+// ---------- 遊び方と時間をえらぶ画面、氷鬼と代わり鬼とけいどろのことば ----------
+let ruleSel='',timeSel=TIME;const RKEY=['','ice','swap','jail'],tname=t=>t/60+'分',tspan=t=>t/60+'分間';
 const bkey=(m,l,r,t)=>m+l+(r||t!=TIME?'-'+r+t:''); // いつもの2分の鬼ごっこは、前からの記録をそのまま使う
 const rset=(r,t)=>`${RULE[r]}　${tname(t)}`;
 function ruleView(){const w=mode=='walk';show('rurow',!w);show('tmrow',!w);RKEY.forEach((r,i)=>$('ru'+i).setAttribute('aria-pressed',r==ruleSel));TIMES.forEach((t,i)=>$('tm'+i).setAttribute('aria-pressed',t==timeSel));
- put('brs',ruleSel=='ice'?'仲間も助ける':ruleSel=='swap'?'はじめは逃げる':tspan(timeSel)+'逃げきる');put('bos',ruleSel=='ice'?'8人みんな凍らせる':ruleSel=='swap'?'はじめは鬼':'8人つかまえる');if(ruleSel)show('misrow',false)}
+ const jl=ruleSel=='jail';put('brn',jl?'泥棒':'逃げる');put('bon',jl?'警察':'鬼になる');put('brs',jl?'仲間も助ける':ruleSel=='ice'?'仲間も助ける':ruleSel=='swap'?'はじめは逃げる':tspan(timeSel)+'逃げきる');put('bos',jl?'8人とも牢屋へ':ruleSel=='ice'?'8人みんな凍らせる':ruleSel=='swap'?'はじめは鬼':'8人つかまえる');if(ruleSel)show('misrow',false)}
 RKEY.forEach((r,i)=>$('ru'+i).addEventListener('click',()=>{ruleSel=r;best()}));TIMES.forEach((t,i)=>$('tm'+i).addEventListener('click',()=>{timeSel=t;best()}));
 // 部屋の画面: 始められる人だけがえらべて、ほかの人には決まったものが見える
 function vsRuleView(can){const v=VS,no=!!v.ref||v.play;show('vsrule',can);show('vstime',can);show('vsset',!can);put('vsset',rset(v.ru,v.tm));RKEY.forEach((r,i)=>{const b=$('vr'+i);b.setAttribute('aria-pressed',r==v.ru);b.disabled=no});TIMES.forEach((t,i)=>{const b=$('vt'+i);b.setAttribute('aria-pressed',t==v.tm);b.disabled=no})}
@@ -5513,28 +5725,40 @@ RKEY.forEach((r,i)=>$('vr'+i).addEventListener('click',()=>{if(VS)vsSet(r,VS.tm)
 const ICEC=[.50,.80,1];
 function iceFog(a){const P=S.parts;if(fpOn()&&a.me)return;const y=a.y||0;for(let i=0;i<5&&P.i<P.max;i++)P.d.set([a.x,y+.22+i*.38,a.z,.62-.05*i,...ICEC,.42+.06*Math.sin(clock*2+i)],P.i++*8);if(P.i<P.max)P.d.set([a.x,y+.06,a.z,1.05,.8,.94,1,.5],P.i++*8)}
 const iceDots=(g,x,y,r,k)=>{for(const[q,c]of[[r+1.3*k,'#1a4fa0'],[r,'#eafaff']]){g.fillStyle=c;g.beginPath();g.arc(x,y,q,0,TAU);g.fill()}};
+// 牢屋: まるいさく。地図では青いしるし。中に人がいるあいだは、青い光の柱が立つ
+const COPC=lin('#1f49b8'),jailN=()=>G.frozen().length;
+function jailDraw(B){const n=16,R=JAIL.r,y=S.nav.y(JAIL.x,JAIL.z,0),w=2*R*Math.sin(Math.PI/n),add=(x,y,z,a,w,h,d,c)=>{if((B.i+2)*12<B.d.length)B.d.set([x,y,z,a,w,h,d,0,...c,0],B.i++*12)};for(let i=0;i<n;i++){const a=i/n*TAU,b=a+Math.PI/n,x=JAIL.x+Math.cos(a)*R,z=JAIL.z+Math.sin(a)*R;add(x,y,z,-a,.09,1.5,.09,[.16,.20,.30]);for(const h of[.55,1.36])add(JAIL.x+Math.cos(b)*R*.981,y+h,JAIL.z+Math.sin(b)*R*.981,Math.PI/2-b,w,.07,.06,[.93,.78,.16])}
+ const P=S.parts;if(jailN())for(let i=0;i<14&&P.i<P.max-2;i++){const h=(i+(clock*.7%1))*.95;P.d.set([JAIL.x,h,JAIL.z,.5,.35,.6,1,.38*(1-h/14)],P.i++*8)}if(P.i<P.max)P.d.set([JAIL.x,y+.05,JAIL.z,R*1.05,.45,.62,1,.35],P.i++*8)}
+function jailMark(g,m,u){const dx=JAIL.x-m.x,dz=JAIL.z-m.z,k=Math.min(1,mz*.74/(Math.hypot(dx,dz)||1)),n=jailN();g.fillStyle='#fff';g.beginPath();g.arc(dx*k,dz*k,6*u,0,TAU);g.fill();g.fillStyle='#1d3f9a';g.beginPath();g.arc(dx*k,dz*k,4.9*u,0,TAU);g.fill();if(n){g.save();g.translate(dx*k,dz*k);g.rotate(-cam.yaw-Math.PI);g.fillStyle='#fff';g.font=`900 ${8*u}px "Zen Kaku Gothic New",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(n,0,.4*u);g.restore()}}
+function jailBig(g,X,Y,dp,fs){const x=X(JAIL.x),y=Y(JAIL.z),n=jailN();g.fillStyle='#fff';g.beginPath();g.arc(x,y,9*dp,0,TAU);g.fill();g.fillStyle='#1d3f9a';g.beginPath();g.arc(x,y,7.4*dp,0,TAU);g.fill();g.fillStyle='#fff';g.font=`900 ${10*dp}px "Zen Kaku Gothic New",sans-serif`;if(n)g.fillText(n,x,y+.5*dp);g.font=`700 ${fs*dp}px "Zen Kaku Gothic New",sans-serif`;g.lineWidth=3*dp;g.strokeStyle='#fffaf0';/* 上は図書館の名前と重なるので右に置く */const tx=x+(11+fs)*dp;g.strokeText('牢屋',tx,y);g.fillStyle='#1d3f9a';g.fillText('牢屋',tx,y)}
+// 対戦の名札: 役目のしるし。返せない相手にも付ける
+const vsTag=p=>{const j=G.rule=='jail';return p.kind=='oni'?j?'警 ':'鬼 ':p.ice?j?'牢 ':'凍 ':!G.spec&&!G.can(G.me,p)?'返× ':''},vsWd=p=>[...p.n].length+[...vsTag(p)].length*.7;
+const jailHead=n=>{const L=n.P.filter(p=>p.kind=='oni');return!n.spec&&n.me.kind=='oni'?'けいどろ　あなたは警察'+(L.length>1?`　相棒は${L.find(p=>p!=n.me).n}`:''):(n.spec?'けいどろ　':'けいどろ　あなたは泥棒　')+'警察は '+L.map(p=>p.n).join('と')};
 // 矢印: 逃げる側には、鬼と、助けを待つ仲間 (青) を出す
-function iceArrows(m,D){const L=D(G.onis()).filter(o=>o.d<55).slice(0,3);return m.ice?L:[...L,...D(G.frozen().filter(a=>a!=m)).slice(0,2)]}
-function ruleScore(g){const m=g.me;if(g.rule=='ice'){const n=g.runners().length;return m.kind=='oni'?`あと ${n} 人`:m.ice?`凍った　動ける人 ${n}`:`${g.units}単位　動ける人 ${n}`}return`${m.kind=='run'?'逃げる':'鬼'}　${g.units}単位`}
-const rnm=a=>a?a.n||(a.kind=='oni'?'鬼':'学生'):'';
-// k: ice(o が q を凍らせた) / thaw(o が q を助けた) / swap(o と q が入れかわった)
+function iceArrows(m,D){const L=D(G.onis()).filter(o=>o.d<55).slice(0,3);if(G.rule=='jail')return!m.ice&&jailN()?[...L,...D([{x:JAIL.x,z:JAIL.z,y:0,f:0,ice:true}])]:L;return m.ice?L:[...L,...D(G.frozen().filter(a=>a!=m)).slice(0,2)]}
+function ruleScore(g){const m=g.me;if(g.rule=='jail'&&m.ice)return`牢屋の中　動ける人 ${g.runners().length}`;if(g.team()){const n=g.runners().length;return m.kind=='oni'?`あと ${n} 人`:m.ice?`凍った　動ける人 ${n}`:`${g.units}単位　動ける人 ${n}`}return`${m.kind=='run'?'逃げる':'鬼'}　${g.units}単位`}
+const rnm=a=>a?a.n||(G.rule=='jail'?a.kind=='oni'?'警察':'泥棒':a.kind=='oni'?'鬼':'学生'):'';
+// k: ice(o が q を凍らせた) / thaw(o が q を助けた) / swap(o と q が入れかわった) / jail(o が q を牢屋に入れた) / out(o が q たちを牢屋から出した)
 function ruleSay(k,o,q){const m=G.spec?null:G.me,n=G.runners().length;
- if(k=='ice'){puff(q.x,(q.y||0)+.8,q.z,18,{s:2.2,up:1.6,h:1.2,m:.7,r:.4,c:[.7,.9,1],a:.75});if(q==m){snd.caught(true);cam.shake=.8;say(n?'凍った　仲間がさわるまで動けない':'みんな凍った',2.8)}else if(o==m){snd.caught(true);cam.shake=.5;say(n?`${rnm(q)}を凍らせた　あと${n}人`:'全員凍らせた',2)}else{snd.caught(false);if(n)say(`${rnm(q)}が凍った　動けるのはあと${n}人`,2)}}
+ if(k=='jail'){puff(q.x,(q.y||0)+.8,q.z,18,{s:2.2,up:1.6,h:1.2,m:.7,r:.4,c:[.55,.65,1],a:.7});puff(o.x,(o.y||0)+.7,o.z,10,{s:2,m:.5,r:.35});if(q==m){cam.cut=true;snd.caught(true);cam.shake=.8;say(n?'つかまった　仲間が来るのを待とう':'みんなつかまった',2.8)}else if(o==m){snd.caught(true);cam.shake=.5;say(n?`${rnm(q)}を牢屋へ入れた　あと${n}人`:'全員つかまえた',2)}else{snd.caught(false);if(n)say(`${rnm(q)}がつかまった　動けるのはあと${n}人`,2)}}
+ else if(k=='out'){puff(JAIL.x,1,JAIL.z,26,{s:3.4,up:2.6,m:.7,r:.16,c:[.6,.8,1],a:.95,g:0});if(q.includes(m)){snd.fan();say(`${rnm(o)}が牢屋を開けた　逃げろ`,2.2)}else if(o==m){snd.coin(3);say(`${q.length}人を助けた　+${XR.help*q.length}単位`,2.2)}else{snd.turn();say(`牢屋が開いた　${q.length}人逃げた`,2.2)}}
+ else if(k=='ice'){puff(q.x,(q.y||0)+.8,q.z,18,{s:2.2,up:1.6,h:1.2,m:.7,r:.4,c:[.7,.9,1],a:.75});if(q==m){snd.caught(true);cam.shake=.8;say(n?'凍った　仲間がさわるまで動けない':'みんな凍った',2.8)}else if(o==m){snd.caught(true);cam.shake=.5;say(n?`${rnm(q)}を凍らせた　あと${n}人`:'全員凍らせた',2)}else{snd.caught(false);if(n)say(`${rnm(q)}が凍った　動けるのはあと${n}人`,2)}}
  else if(k=='thaw'){puff(q.x,(q.y||0)+.9,q.z,20,{s:2.8,up:2.4,m:.6,r:.14,c:[.6,1,.9],a:.95,g:0});if(q==m){snd.fan();say(`${rnm(o)}が助けてくれた　逃げろ`,2.2)}else if(o==m){snd.coin(3);say(`${rnm(q)}を助けた　+${XR.help}単位`,2)}else if(!m||m.kind=='oni')say(`${rnm(q)}がまた動きだした`,1.8)}
- else{puff(q.x,(q.y||0)+.8,q.z,18,{s:2.6,up:2,h:1.4,m:.7,r:.5,c:[.42,.12,.10],a:.7});if(q==m){snd.turn();cam.shake=1;say('つかまった　次は自分が鬼',2.8)}else if(o==m){snd.caught(true);cam.shake=.5;say(`${q.n||'学生'}と入れかわった　逃げろ`,2.4)}else{snd.caught(false);say(`${q.n||'学生'}が鬼になった`,2)}}}
-function ruleEvent(e){const k=e[0];if(k=='ice'||k=='swap')ruleSay(k,e[2],e[1]);else if(k=='thaw')ruleSay(k,e[2],e[1]);
+ else{puff(q.x,(q.y||0)+.8,q.z,18,{s:2.6,up:2,h:1.4,m:.7,r:.5,c:[.42,.12,.10],a:.7});if(q==m){snd.turn();cam.shake=1;say(m.nb?`つかまった　次は自分が鬼　${rnm(o)=='鬼'||!o.n?'その鬼':o.n}には返せない`:'つかまった　次は自分が鬼',3)}else if(o==m){snd.caught(true);cam.shake=.5;say(`${q.n||'学生'}と入れかわった　逃げろ`,2.4)}else{snd.caught(false);say(`${q.n||'学生'}が鬼になった`,2)}}}
+function ruleEvent(e){const k=e[0];if(k=='ice'||k=='swap'||k=='jail')ruleSay(k,e[2],e[1]);else if(k=='thaw'||k=='out')ruleSay(k,e[2],e[1]);
  else if(k=='over'){const w=G.over.win,m=G.me;state='over';endT=2.1;letGo();show('stick',false);w?snd.win():snd.lose();if(w)for(const a of G.A)if(a.kind==m.kind&&!a.ice)a.cheer=true;if(!w)cam.shake=calm?0:1;
-  say(G.rule=='swap'?(w?'時間です　逃げきった！':'時間です　鬼のまま終わった'):G.over.all?(w?'全員凍らせた！':'みんな凍ってしまった'):w?'逃げきった！':'時間切れ',3)}else return false;return true}
+  say(G.rule=='swap'?(w?'時間です　逃げきった！':'時間です　鬼のまま終わった'):G.over.all?G.rule=='jail'?(w?'全員つかまえた！':'みんなつかまった'):(w?'全員凍らせた！':'みんな凍ってしまった'):w?'逃げきった！':'時間切れ',3)}else return false;return true}
 // ひとり用の結果
 function ruleRows(g,sec,left){const m=g.me,lv=LEVELS[g.level].n+'　'+tname(g.time),z=g.frozen().length;if(g.rule=='swap')return[['終わったとき',m.kind=='oni'?'鬼':'逃げていた'],['集めた単位',g.units+' 単位'],['鬼だった時間',Math.round(g.ot||0)+' 秒'],['つかまった回数',(g.hit||0)+' 回'],['むずかしさ',lv]];
+ if(g.rule=='jail')return g.mode=='run'?[['つかまらずに残った泥棒',8-z+' / 8 人'],['集めた単位',g.units+' 単位'],['牢屋から出した仲間',(m.help||0)+' 人'],['むずかしさ',lv]]:[['牢屋に入れた人数',z+' / 8 人'],['自分でつかまえた',(g.mine||0)+' 回'],['残り時間',left+' 秒'],['むずかしさ',lv]];
  return g.mode=='run'?[['凍らずに残った人',8-z+' / 8 人'],['集めた単位',g.units+' 単位'],['助けた仲間',(m.help||0)+' 人'],['むずかしさ',lv]]:[['凍らせた人数',z+' / 8 人'],['自分で凍らせた',(g.mine||0)+' 回'],['残り時間',left+' 秒'],['むずかしさ',lv]]}
-const ruleVerdict=(g,w)=>g.rule=='swap'?(w?tspan(g.time)+'、逃げきった':'最後に鬼だったので負け'):g.mode=='run'?(w?tspan(g.time)+'、逃げきった':'みんな凍ってしまった'):w?'全員凍らせた':'時間切れ';
-const ruleHint=g=>g.rule=='swap'?'終わりが近いときに鬼になったら、近くの人をすぐねらいます。':g.mode=='run'?'仲間が凍ったら、鬼がはなれたすきにさわると助けられます。':'凍った人のそばで待つと、助けに来た人をつかまえられます。';
+const ruleVerdict=(g,w)=>g.rule=='swap'?(w?tspan(g.time)+'、逃げきった':'最後に鬼だったので負け'):g.mode=='run'?(w?tspan(g.time)+'、逃げきった':g.rule=='jail'?'みんなつかまった':'みんな凍ってしまった'):w?g.rule=='jail'?'全員を牢屋に入れた':'全員凍らせた':'時間切れ';
+const ruleHint=g=>g.rule=='swap'?'終わりが近いときに鬼になったら、近くの人をすぐねらいます。':g.rule=='jail'?g.mode=='run'?'警察が牢屋からはなれたすきにさわると、中の仲間がみんな逃げられます。':'牢屋の近くにいると、助けに来た泥棒をつかまえられます。':g.mode=='run'?'仲間が凍ったら、鬼がはなれたすきにさわると助けられます。':'凍った人のそばで待つと、助けに来た人をつかまえられます。';
 // 対戦の結果。r:[pid,単位,鬼だった秒,つかまえた,順位,勝ち,助けた,最後に鬼]
-function ruleEnd(){const g=G,r=g.over.r,sp=g.spec,me=r.find(q=>q[0]===g.pid),nm=id=>(g.P.find(p=>p.pid===id)||{n:''}).n,ice=g.rule=='ice',w=me&&me[5],s=$('stamp'),lose=r.filter(q=>!q[5]).map(q=>nm(q[0]));s.textContent=sp?'終了':w?'勝ち':'負け';s.classList.add('long');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');
- $('verdict').textContent=ice?(g.over.y=='ice'?'全員凍って、鬼の勝ち':'時間まで逃げて、逃げた側の勝ち'):lose.length?(me&&!w?'最後に鬼だったので負け':lose.join('と')+'が鬼で終わった'):'鬼で終わった人はいない';
- const dl=$('rows');dl.textContent='';for(const q of r){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=`${q[5]?'勝ち':'負け'}　${nm(q[0])}${q[0]===g.pid?'（あなた）':''}`;d.textContent=ice&&q[7]?`${q[3]} 回凍らせた`:`${q[1]} 単位`;dl.append(t,d)}
- $('rnote').textContent=(sp?rset(g.rule,g.time)+'の試合でした。':!me?'':ice?(me[7]?'凍った人のそばで待つと、助けに来た人をつかまえられます。':`助けた回数 ${me[6]}回。助けると${XR.help}単位もらえます。`):`つかまえた回数 ${me[3]}回、鬼だった時間 ${me[2]}秒。`)+(sp?'20秒たつと、部屋の画面にもどります。':'')}
+function ruleEnd(){const g=G,r=g.over.r,sp=g.spec,me=r.find(q=>q[0]===g.pid),nm=id=>(g.P.find(p=>p.pid===id)||{n:''}).n,ice=g.team(),jl=g.rule=='jail',w=me&&me[5],s=$('stamp'),lose=r.filter(q=>!q[5]).map(q=>nm(q[0]));s.textContent=sp?'終了':w?'勝ち':'負け';s.classList.add('long');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');
+ $('verdict').textContent=jl?(g.over.y=='ice'?'全員つかまえて、警察の勝ち':'時間まで残って、泥棒の勝ち'):ice?(g.over.y=='ice'?'全員凍って、鬼の勝ち':'時間まで逃げて、逃げた側の勝ち'):lose.length?(me&&!w?'最後に鬼だったので負け':lose.join('と')+'が鬼で終わった'):'鬼で終わった人はいない';
+ const dl=$('rows');dl.textContent='';for(const q of r){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=`${q[5]?'勝ち':'負け'}　${nm(q[0])}${q[0]===g.pid?'（あなた）':''}`;d.textContent=ice&&q[7]?`${q[3]} 回${jl?'つかまえた':'凍らせた'}`:`${q[1]} 単位`;dl.append(t,d)}
+ $('rnote').textContent=(sp?rset(g.rule,g.time)+'の試合でした。':!me?'':jl?(me[7]?'牢屋の近くにいると、助けに来た泥棒をつかまえられます。':`牢屋から出した仲間 ${me[6]}人。1人助けると${XR.help}単位もらえます。`):ice?(me[7]?'凍った人のそばで待つと、助けに来た人をつかまえられます。':`助けた回数 ${me[6]}回。助けると${XR.help}単位もらえます。`):`つかまえた回数 ${me[3]}回、鬼だった時間 ${me[2]}秒。`)+(sp?'20秒たつと、部屋の画面にもどります。':'')}
 
 // ---------- 一人称視点と散歩 ----------
 // game.js からは、名前が fp・walk で始まる関数だけを呼ぶ。視点は save.fp に覚える。試合を映すだけのとき (G.spec) は使わない。
@@ -5609,14 +5833,14 @@ const misOn=()=>!!G&&!G.vs&&!G.rule&&G.mode=='run'&&save.mis!==false;
 function misStep(){const g=G;if(!misOn()){return}if(MIS.g!=g)Object.assign(MIS,{g,go:null,next:MIS.from,n:0,done:0,last:MIS.last||0});const m=g.me;
  if(!MIS.go){if(g.t<MIS.next||g.left<18)return;const P=misPlaces();
   // 1つ目は正門から技術棟。2つ目からは、残り時間で間に合いそうなもの
-  let c=null;if(!MIS.n)c=MLIST[0];else{const L=MLIST.slice(1).map(q=>[q,Math.hypot(P[q[0]][0]-m.x,P[q[0]][1]-m.z)+Math.hypot(P[q[1]][0]-P[q[0]][0],P[q[1]][1]-P[q[0]][1])]).filter(([,d])=>d*1.35/8.5<g.left-4);if(!L.length){MIS.next=1e9;return}c=L[Math.random()*L.length|0][0]}
+  let c=null;if(!MIS.n&&Math.hypot(P.gate[0]-m.x,P.gate[1]-m.z)<230)c=MLIST[0];else{const L=MLIST.slice(1).map(q=>[q,Math.hypot(P[q[0]][0]-m.x,P[q[0]][1]-m.z)+Math.hypot(P[q[1]][0]-P[q[0]][0],P[q[1]][1]-P[q[0]][1])]).filter(([,d])=>d*1.35/8.5<g.left-4);if(!L.length){MIS.next=1e9;return}c=L[Math.random()*L.length|0][0]}
   MIS.n++;MIS.go={a:c[0],b:c[1],have:false};say(`ミッション　${MNAME[c[0]]}の荷物を${MNAME[c[1]]}へ`,3.4);snd.fan();return}
  const q=MIS.go,p=MPL[q.have?q.b:q.a];if(Math.abs(m.y)<1.6&&Math.hypot(p[0]-m.x,p[1]-m.z)<2.6){puff(p[0],m.y+1,p[1],18,{s:2.8,up:2.4,m:.6,r:.13,c:q.have?[.4,1,.6]:[1,.8,.3],a:.95,g:0});
   if(!q.have){q.have=true;snd.fan();say(`荷物を取った　${MNAME[q.b]}へ運ぼう`,2.4)}else{g.units+=MIS.r;MIS.done++;MIS.go=null;MIS.next=g.t+MIS.rest;for(let i=0;i<4;i++)setTimeout(()=>snd.coin(i+2),i*90);say(`ミッション成功　+${MIS.r}単位`,2.4)}}
  g.boost=MIS.go&&MIS.go.have?.95:1}
 const misGoal=()=>misOn()&&MIS.g==G&&MIS.go&&MPL?MPL[MIS.go.have?MIS.go.b:MIS.go.a]:null;
 // 荷物の箱と、目印の光の柱
-function misDraw(){const B=S.bx;if(!B)return;B.i=0;const p=misGoal();if(!p)return;const h=MIS.go.have,add=(x,y,z,a,w,ht,d,c)=>B.d.set([x,y,z,a,w,ht,d,0,...c,0],B.i++*12),box=(x,y,z,a)=>{add(x,y,z,a,.52,.40,.42,[.62,.42,.22]);add(x,y+.001,z,a,.10,.403,.424,[.85,.72,.45])};
+function misDraw(){const B=S.bx;if(!B)return;B.i=0;if(G&&G.rule=='jail')jailDraw(B);const p=misGoal();if(!p)return;const h=MIS.go.have,add=(x,y,z,a,w,ht,d,c)=>B.d.set([x,y,z,a,w,ht,d,0,...c,0],B.i++*12),box=(x,y,z,a)=>{add(x,y,z,a,.52,.40,.42,[.62,.42,.22]);add(x,y+.001,z,a,.10,.403,.424,[.85,.72,.45])};
  if(h){const m=G.me;box(m.x-Math.sin(m.yaw)*.12,m.y+1.98,m.z-Math.cos(m.yaw)*.12,m.yaw)}else box(p[0],.5+Math.sin(clock*2.4)*.1,p[1],clock*1.2);
  const c=h?[.35,1,.62]:[1,.78,.25],P=S.parts,k=P.d;for(let i=0;i<16&&P.i<P.max-2;i++){const y=(i+(clock*.9%1))*.85;k.set([p[0],y,p[1],.55,...c,.42*(1-y/14.5)],P.i++*8)}if(P.i<P.max)k.set([p[0],.05,p[1],1.5,...c,.5],P.i++*8)}
 function misHud(){const e=$('mis'),p=misGoal();if(!p){if(!e.hidden)e.hidden=true;return}e.hidden=false;const m=G.me,q=MIS.go;put('mist',`${q.have?MNAME[q.b]+'へ運ぶ':MNAME[q.a]+'の荷物を取る'}　${Math.round(Math.hypot(p[0]-m.x,p[1]-m.z))}m`);const a=(-angd(Math.atan2(p[0]-m.x,p[1]-m.z),fpOn()?fpYaw():cam.yaw)*57.3).toFixed(0);if(e.dg!=a){e.dg=a;$('misa').style.transform=`rotate(${a}deg)`}}
@@ -5629,8 +5853,8 @@ function bigDraw(){const bx=$('big').getBoundingClientRect(),dp=Math.min(2,devic
  const g=bigC.getContext('2d'),k=z*dp,X=x=>(x-x0)*k,Y=y=>(y-z0)*k,m=G.me,dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(X(x),Y(y),r*dp,0,TAU);g.fill()};g.setTransform(1,0,0,1,0,0);g.fillStyle='#17463a';g.fillRect(0,0,W,H);g.drawImage(base,X(GX0),Y(GZ0),GW*GS*k,GH*GS*k);
  const run=m.kind=='run';for(const c of G.coins)if(c.on)dot(c.x,c.z,1.5,'#ffd23a');for(const f of G.fans)if(f.on){dot(f.x,f.z,3.6,'#fff');dot(f.x,f.z,2.5,'#d3301c')}
  if(!LBS){const s=new Set;LBS=LAB().filter(l=>!s.has(l[0])&&s.add(l[0]))}g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const fs=Math.max(9,Math.min(12,z*17));g.font=`700 ${fs*dp}px "Zen Kaku Gothic New",sans-serif`;const used=[];for(const[t,x,y]of LBS){const w=g.measureText(t).width/2,q=[clamp(X(x),w+3,W-w-3),Y(y)];if(used.some(u=>Math.abs(u[0]-q[0])<u[2]+w&&Math.abs(u[1]-q[1])<fs*dp*1.05))continue;used.push([...q,w]);g.lineWidth=3*dp;g.strokeStyle='#fffaf0';g.fillStyle='#2a2620';g.strokeText(t,...q);g.fillText(t,...q)}
- for(const a of G.A){if(a==m||a.gone||a.kind=='oni'&&run)continue;if(a.ice){dot(a.x,a.z,5.2,'#1a4fa0');dot(a.x,a.z,3.8,'#eafaff');continue}dot(a.x,a.z,4.4,'#1d1a16');dot(a.x,a.z,3.2,a.kind=='oni'?'#ff9a3a':'#7fd0ff')}
- if(run){const al=pingA();if(al>0){g.globalAlpha=al;for(const o of PING.L){dot(o.x,o.z,6.6,'#1d1a16');dot(o.x,o.z,5,'#ff3b1f')}g.globalAlpha=1}}
+ for(const a of G.A){if(a==m||a.gone||a.kind=='oni'&&run||a.ice&&G.rule=='jail')continue;if(a.ice){dot(a.x,a.z,5.2,'#1a4fa0');dot(a.x,a.z,3.8,'#eafaff');continue}dot(a.x,a.z,4.4,'#1d1a16');dot(a.x,a.z,3.2,a.kind=='oni'?'#ff9a3a':G.can(m,a)?'#7fd0ff':'#8d948f')}
+ if(G.rule=='jail')jailBig(g,X,Y,dp,fs);if(run){const al=pingA();if(al>0){g.globalAlpha=al;for(const o of PING.L){dot(o.x,o.z,6.6,'#1d1a16');dot(o.x,o.z,5,'#ff3b1f')}g.globalAlpha=1}}
  const p=misGoal();if(p){const r=7+2*Math.sin(clock*5);g.strokeStyle='#fff';g.lineWidth=5*dp;g.beginPath();g.arc(X(p[0]),Y(p[1]),r*dp,0,TAU);g.stroke();g.strokeStyle=MIS.go.have?'#1f9a5a':'#e08a00';g.lineWidth=3*dp;g.stroke()}
  g.save();g.translate(X(m.x),Y(m.z));g.scale(dp*1.25,dp*1.25);g.rotate(Math.PI-m.yaw);g.fillStyle='#e8541e';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-9);g.lineTo(6,6.5);g.lineTo(0,3.4);g.lineTo(-6,6.5);g.closePath();g.stroke();g.fill();g.restore()}
 $('mapbox').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();bigMap(!bigOn)});$('big').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();bigMap(false)});

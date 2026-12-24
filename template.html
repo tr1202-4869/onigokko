@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>岐阜大学 鬼ごっこ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 12L5 2l9 6zM24 12l3-10-9 6z' fill='%23f6b91e'/%3E%3Ccircle cx='16' cy='18' r='12' fill='%23d3301c'/%3E%3Cpath d='M9 14l5 2M23 14l-5 2' stroke='%231d1a16' stroke-width='2.4'/%3E%3Cpath d='M10 22h12l-2 4-2-4h-4l-2 4z' fill='%23f3ecd9'/%3E%3C/svg%3E">
-<meta name="description" content="岐阜大学の柳戸キャンパスを3Dで走りまわる鬼ごっこゲーム。鬼から逃げながら単位を集めるか、自分が鬼になって学生8人を追いかける。氷鬼と代わり鬼もでき、時間は1分から5分までえらべる。スマホのタッチとパソコンのキーボードで遊べる。むずかしさは3段階。友だちと2〜4人の対戦、一人称視点、鬼のいない散歩もできる。">
+<meta name="description" content="岐阜大学の柳戸キャンパスを3Dで走りまわる鬼ごっこゲーム。鬼から逃げながら単位を集めるか、自分が鬼になって学生8人を追いかける。氷鬼、代わり鬼、けいどろもでき、時間は1分から5分までえらべる。スマホのタッチとパソコンのキーボードで遊べる。むずかしさは3段階。友だちと2〜4人の対戦、一人称視点、鬼のいない散歩もできる。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17463a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@ h1,h2,p,dl,dd,ul{margin:0;padding:0}
 .pick{display:grid;gap:8px;margin-bottom:10px}
 .two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
 .pick button{min-height:46px;padding:6px 4px;background:var(--ita2);font-weight:900;font-size:16px;line-height:1.3}
-.pick.three button{padding:6px 2px}.pick.four{grid-template-columns:repeat(4,1fr)}.pick.four button{padding:6px 2px}
+.pick.three button{padding:6px 2px}.pick.four{grid-template-columns:repeat(4,1fr)}.pick.four button{padding:6px 0}@media (max-width:379px){#rurow button,#vsrule button{font-size:14px}}
 .pick button small{display:block;font-weight:700;font-size:13px;opacity:.85}
 .pick button[aria-pressed=true]{background:var(--kami);color:var(--sumi)}
 .go{display:block;width:100%;min-height:58px;background:var(--shu);color:#fff;font:400 24px/1 var(--disp);letter-spacing:.08em;box-shadow:0 5px 0 var(--shu2)}
@@ -128,7 +128,7 @@ body:not(.pc) #keys{display:none}
 #vslist span{overflow-wrap:anywhere}#vslist small{display:block;font-size:12px;color:var(--ki)}
 #vsmsg,#vswait{font-size:14px}#vsmsg:empty{display:none}#vsmsg{color:var(--ki)}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#rank{display:grid;gap:3px;margin-top:4px;width:172px}
+#rank{display:grid;gap:3px;margin-top:4px;width:182px}
 #rank div{display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.35;padding-left:2px}
 #rank span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rank b{font-weight:900;font-variant-numeric:tabular-nums}
 #say.v{z-index:1}
@@ -159,7 +159,7 @@ body:not(.pc) #bvspc{display:none}
 #hud.watch .nm{font-size:18px;max-width:220px}#hud.watch #say{font-size:34px;top:20%;padding:0 340px}#hud.watch #vsnet{bottom:80px}
 @media (max-width:1000px),(max-height:620px){#hud.watch #wmap{width:200px;height:200px}#hud.watch #time{font-size:60px}#hud.watch #rank{width:250px}#hud.watch #rank div{font-size:18px}#hud.watch #say{padding:0 24px;top:28%}#hud.watch #vscam{flex-wrap:wrap;right:236px}}
 @media (orientation:landscape) and (max-height:480px){#vs .board{width:min(620px,100%);gap:7px;padding:14px 18px}#vs h2{font-size:20px}#vshome{grid-template-columns:1fr 1fr;align-items:end}#vs .join{border:0;padding:0}#vscode{font-size:42px}#vsroom .vsl{display:flex;align-items:center;justify-content:center;gap:14px}#vslist{grid-template-columns:repeat(4,1fr)}#vsroom{gap:7px}#rank div{font-size:13px;line-height:1.2}#place{display:none}#say.v{padding:0 210px;font-size:20px}#vsnet{bottom:94px}}
-@media (orientation:portrait) and (max-width:374px){#rank{width:156px}}
+@media (orientation:portrait) and (max-width:374px){#rank{width:168px}#rank div{font-size:12.5px}}
 @media (orientation:landscape) and (max-height:480px){#title .board{width:min(420px,52vw);padding:10px 14px 6px;gap:6px}#title .pick{margin-bottom:6px}#title .pick button{min-height:40px;padding:3px 4px}}
 /* 休けいと結果 */
 #title #bestline{margin:0 0 6px}#gorow{display:contents}@media (max-height:810px){#title #gorow{display:grid;grid-template-columns:3fr 2fr;gap:8px;position:sticky;bottom:-1px;z-index:2;background:var(--ita);padding:4px 0 6px}#title #gorow #bstart{min-height:52px;font-size:22px}#title #gorow #bvs{margin:0;min-height:52px;font-size:14px;line-height:1.25;padding:2px 4px}#title #bestline{margin:0 0 2px}}
@@ -236,12 +236,12 @@ body:not(.pc) #bvspc{display:none}
   <div id="logo"><span>岐阜大学</span><h1>鬼<b>ごっこ</b></h1></div>
   <div class="board">
    <div class="pick three" role="group" aria-label="遊び方">
-    <button id="brun" type="button" aria-pressed="true">逃げる<small id="brs">2分間逃げきる</small></button>
-    <button id="boni" type="button" aria-pressed="false">鬼になる<small id="bos">8人つかまえる</small></button>
+    <button id="brun" type="button" aria-pressed="true"><span id="brn">逃げる</span><small id="brs">2分間逃げきる</small></button>
+    <button id="boni" type="button" aria-pressed="false"><span id="bon">鬼になる</span><small id="bos">8人つかまえる</small></button>
     <button id="bwalk" type="button" aria-pressed="false">散歩<small>鬼なしで自由</small></button>
    </div>
-   <div id="rurow" class="pick three" role="group" aria-label="ルール">
-    <button id="ru0" type="button" aria-pressed="true">鬼ごっこ</button><button id="ru1" type="button" aria-pressed="false">氷鬼</button><button id="ru2" type="button" aria-pressed="false">代わり鬼</button>
+   <div id="rurow" class="pick four" role="group" aria-label="ルール">
+    <button id="ru0" type="button" aria-pressed="true">鬼ごっこ</button><button id="ru1" type="button" aria-pressed="false">氷鬼</button><button id="ru2" type="button" aria-pressed="false">代わり鬼</button><button id="ru3" type="button" aria-pressed="false">けいどろ</button>
    </div>
    <div id="tmrow" class="pick four" role="group" aria-label="試合の時間">
     <button id="tm0" type="button" aria-pressed="false">1分</button><button id="tm1" type="button" aria-pressed="true">2分</button><button id="tm2" type="button" aria-pressed="false">3分</button><button id="tm3" type="button" aria-pressed="false">5分</button>
@@ -267,7 +267,9 @@ body:not(.pc) #bvspc{display:none}
    <details><summary>あそび方</summary><div id="how">
     <h2>逃げる</h2><ul><li>時間いっぱいつかまらなければ合格。時間は1分・2分・3分・5分からえらべる。つかまった学生は鬼になるので、鬼はだんだん増える。</li><li>落ちている単位は1枚2単位。集めた数で成績が決まる（2分のとき、60で秀、40で優、20で良。短いと少なく、長いと多くいる）。</li></ul>
     <h2>氷鬼</h2><ul><li>つかまると、その場で凍って動けなくなる。動ける仲間がさわると、また動ける。助けると4単位。</li><li>時間まで1人でも動けていたら、逃げる側の勝ち。全員凍ったら鬼の勝ち。</li><li>凍った仲間は、地図では白と青の点、画面のはしでは青い矢印で分かる。</li></ul>
-    <h2>代わり鬼</h2><ul><li>つかまえた鬼と、つかまった人が入れかわる。新しい鬼は2秒動けず、入れかわった人は3秒つかまらない。</li><li>時間切れのときに鬼だった人の負け。逃げている間に拾った単位で成績が決まる。</li></ul>
+    <h2>代わり鬼</h2><ul><li>つかまえた鬼と、つかまった人が入れかわる。新しい鬼は2秒動けず、入れかわった人は3秒つかまらない。</li><li>時間切れのときに鬼だった人の負け。逃げている間に拾った単位で成績が決まる。</li><li>鬼返しはなし。自分をつかまえた人は、つかまえ返せない（地図では灰色の点）。</li></ul>
+    <h2>けいどろ</h2><ul><li>警察と泥棒に分かれる。つかまった泥棒は、噴水の広場にある牢屋に入る。</li><li>動ける仲間が牢屋までさわりに来ると、中の全員が逃げられる。1人助けるごとに4単位。だれかが入った直後の2秒は開かない。</li><li>泥棒が全員牢屋に入ったら警察の勝ち。時間まで1人でも残れば泥棒の勝ち。</li></ul>
+    <h2>ダッシュと息切れ</h2><ul><li>ダッシュを使い切ると息切れになり、満タンにもどるまでダッシュできない。少し残してはなせば、すぐまた使える。</li><li>鬼と警察は、ほとんどずっと走っていられる。</li></ul>
     <h2>地図</h2><ul><li>右上の丸い地図を押すと、キャンパス全体が見える。見ているあいだも試合は止まらない。</li><li>逃げる側の地図には、鬼の位置が5秒に1回だけ出て、すぐ消える。</li></ul>
     <h2>ミッション</h2><ul><li>ひとりで逃げるときに出る。決まった場所の荷物を取って、別の建物へ運ぶと20単位。はじめは正門から技術棟まで。運んでいるあいだは少し遅い。</li></ul>
     <h2>鬼になる</h2><ul><li>時間のうちに8人みんなつかまえたら勝ち。つかまえた学生は鬼になって手伝う。</li></ul>
@@ -276,7 +278,7 @@ body:not(.pc) #bvspc{display:none}
     <h2>散歩</h2><ul><li>鬼も時間制限もない。歩きはじめる場所をえらんで、外も建物の中も自由に歩ける。終わるときは休けいからタイトルへ。</li></ul>
     <h2>視点</h2><ul><li>始める前のボタンか、遊んでいるあいだの目のマークで、一人称視点といつもの視点を切りかえられる。</li><li>一人称視点では、うしろの鬼や壁のむこうの鬼は赤い矢印で分かる。「うしろ」を押しているあいだは、ふり返って見られる。</li></ul>
     <h2>突風</h2><ul><li>近くの相手を吹き飛ばして、しばらく動けなくする。赤いうちわを拾うと1回増える。</li></ul>
-    <h2>友だちと対戦</h2><ul><li>2〜4人が、それぞれのスマホやパソコンで遊ぶ。1人が部屋を作り、ほかの人はリンクか部屋番号で入る。</li><li>PCがあれば「このPCをサーバーにする」がおすすめ。PCは試合を動かして大きく映す役で、4人は別の端末から入る。部屋の画面で、PCの人もいっしょに遊ぶ形に変えられる。</li><li>鬼は1人。つかまえると10単位もらって、つかまった人と鬼を交代する。つかまった人は10単位へる。鬼が長くつづくと、少しずつ足が速くなる。</li><li>逃げる人は単位を拾う（1枚2単位）。時間切れのときに単位がいちばん多い人の勝ち。</li><li>ルールと時間は、試合を始める人が部屋の画面でえらぶ。氷鬼では、最初の鬼1人とコンピューターの鬼1人が、ほかの6人（たりない分はコンピューター）を追う。代わり鬼は、2人か3人ならコンピューターを入れて6人で鬼は2人、4人なら人だけで鬼は1人。</li><li>2〜3人のときは、コンピューターの鬼も出る。ぶつかると6単位へる。</li><li>部屋を作った人がページを閉じると、部屋も試合も終わる。</li><li>相手をさがすときに外部の無料サービス（PeerJS）を使い、そのあとは端末どうしが直接通信する。名前は本名でなくてよい。</li></ul>
+    <h2>友だちと対戦</h2><ul><li>2〜4人が、それぞれのスマホやパソコンで遊ぶ。1人が部屋を作り、ほかの人はリンクか部屋番号で入る。</li><li>PCがあれば「このPCをサーバーにする」がおすすめ。PCは試合を動かして大きく映す役で、4人は別の端末から入る。部屋の画面で、PCの人もいっしょに遊ぶ形に変えられる。</li><li>鬼は1人。つかまえると10単位もらって、つかまった人と鬼を交代する。つかまった人は10単位へる。鬼が長くつづくと、少しずつ足が速くなる。</li><li>逃げる人は単位を拾う（1枚2単位）。時間切れのときに単位がいちばん多い人の勝ち。</li><li>ルールと時間は、試合を始める人が部屋の画面でえらぶ。氷鬼では、最初の鬼1人とコンピューターの鬼1人が、ほかの6人（たりない分はコンピューター）を追う。代わり鬼は、2人か3人ならコンピューターを入れて6人で鬼は2人、4人なら人だけで鬼は1人。けいどろは警察2人と泥棒6人で、4人なら警察は人が2人、2人か3人なら人とコンピューターが1人ずつ。</li><li>3人以上なら、鬼返しはなし。つかまって鬼になったら、別の人をねらう。</li><li>2〜3人のときは、コンピューターの鬼も出る。ぶつかると6単位へる。</li><li>部屋を作った人がページを閉じると、部屋も試合も終わる。</li><li>相手をさがすときに外部の無料サービス（PeerJS）を使い、そのあとは端末どうしが直接通信する。名前は本名でなくてよい。</li></ul>
     <h2>スマホ・iPad</h2><ul><li>左側を指ですべらせると走る。右側をすべらせると見まわす。ダッシュは押しているあいだ。</li><li>一人称視点では、ダッシュを押したまま指をすべらせても見まわせる。</li></ul>
     <h2>パソコン</h2><ul><li>走る <kbd>W A S D</kbd> か矢印、ダッシュ <kbd>Space</kbd> か <kbd>Shift</kbd>、突風 <kbd>E</kbd>、全体の地図 <kbd>T</kbd>、休けい <kbd>P</kbd>。画面をドラッグすると見まわす。</li><li>一人称視点では、画面をクリックするとマウスだけで見まわせる（使えないときはドラッグ）。<kbd>←</kbd> <kbd>→</kbd> で向きを変え、<kbd>Q</kbd> でうしろを見る。視点の切りかえは <kbd>V</kbd>。</li></ul>
     <h2>このゲームについて</h2><p>地図をもとに個人で作った遊びです。岐阜大学の公式のものではありません。建物の高さは推定です。建物の中の間取りは想像で作りました。美術・技術棟だけは、2階のろうかなどを動画をもとに再現しています。</p><p>地図のもと: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>（ODbL）、<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 地理院タイル（全国最新写真）</a>を加工して作成。</p>
@@ -299,7 +301,7 @@ body:not(.pc) #bvspc{display:none}
    <div class="vsr">
     <div id="vsrole" class="two2" role="group" aria-label="このPCの役" hidden><button id="bvswatch" class="sub" type="button">観戦だけ</button><button id="bvsplay" class="sub" type="button">いっしょに遊ぶ</button></div>
     <ul id="vslist"></ul><p id="vswait"></p>
-    <div id="vsrule" class="pick three" role="group" aria-label="ルール" hidden><button id="vr0" type="button" aria-pressed="true">鬼ごっこ</button><button id="vr1" type="button" aria-pressed="false">氷鬼</button><button id="vr2" type="button" aria-pressed="false">代わり鬼</button></div>
+    <div id="vsrule" class="pick four" role="group" aria-label="ルール" hidden><button id="vr0" type="button" aria-pressed="true">鬼ごっこ</button><button id="vr1" type="button" aria-pressed="false">氷鬼</button><button id="vr2" type="button" aria-pressed="false">代わり鬼</button><button id="vr3" type="button" aria-pressed="false">けいどろ</button></div>
     <div id="vstime" class="pick four" role="group" aria-label="試合の時間" hidden><button id="vt0" type="button" aria-pressed="false">1分</button><button id="vt1" type="button" aria-pressed="true">2分</button><button id="vt2" type="button" aria-pressed="false">3分</button><button id="vt3" type="button" aria-pressed="false">5分</button></div>
     <p id="vsset" hidden></p>
     <button id="bvsgo" class="go" type="button">試合を始める</button>
