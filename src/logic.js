@@ -43,10 +43,10 @@ class Game{
  go(o,x,z,sp,dt,acc){let dx=x-o.x,dz=z-o.z;const l=Math.hypot(dx,dz)||1;const wx=dx/l*sp,wz=dz/l*sp;this.acc(o,wx,wz,acc,dt)}
  acc(o,wx,wz,a,dt){const dx=wx-o.vx,dz=wz-o.vz,l=Math.hypot(dx,dz),m=a*dt;if(l<=m){o.vx=wx;o.vz=wz}else{o.vx+=dx/l*m;o.vz+=dz/l*m}}
  follow(o,x,z,f,sp,dt,acc){const n=this.n,ty=o.ty;if(f==o.f&&(ty==null||Math.abs(ty-o.y)<2.2)&&Math.hypot(x-o.x,z-o.z)<45&&n.clear(o.x,o.z,x,z,.42,f)){o.path=null;this.go(o,x,z,sp,dt,acc);return}
-  o.rep-=dt;if((!o.path||o.rep<=0)&&this.budget>0){this.budget--;o.rep=.55+this.r()*.3;o.path=n.path(o.x,o.z,o.f,x,z,f,o.y,ty);o.pi=0}
+  o.rep-=dt;if((!o.path||o.rep<=0)&&this.budget>0){this.budget--;o.rep=.55+this.r()*.3;const nr=f==o.f&&(ty==null||Math.abs(ty-o.y)<.5)&&Math.hypot(x-o.x,z-o.z)<9;o.path=nr&&n.local(o.x,o.z,x,z,f)||n.path(o.x,o.z,o.f,x,z,f,o.y,ty);o.pi=0}
   const p=o.path;if(!p||!p.length){this.go(o,x,z,sp*.6,dt,acc);return}
   // いちばん先の、まっすぐ行ける点へ
-  let k=Math.min(o.pi+7,p.length-1);while(k>o.pi&&(p[k][2]!=o.f||p[k][3]!=null&&Math.abs(p[k][3]-o.y)>2.2||!n.clear(o.x,o.z,p[k][0],p[k][1],.42,o.f)))k--;o.pi=k;if(k<p.length-1&&Math.hypot(p[k][0]-o.x,p[k][1]-o.z)<.8)o.pi++;this.go(o,p[o.pi][0],p[o.pi][1],sp,dt,acc)}
+  let k=Math.min(o.pi+7,p.length-1);while(k>o.pi&&(p[k][2]!=o.f||p[k][3]!=null&&Math.abs(p[k][3]-o.y)>2.2||!n.clear(o.x,o.z,p[k][0],p[k][1],.42,o.f)))k--;o.pi=k;if(k<p.length-1&&Math.hypot(p[k][0]-o.x,p[k][1]-o.z)<(p.fine?.3:.8))o.pi++;this.go(o,p[o.pi][0],p[o.pi][1],sp,dt,acc)}
  oniAI(o,R,dt){o.tt-=dt;if(!o.tgt||o.tgt.kind!='run'||o.tgt.conv||o.tt<=0){o.tt=.7+this.r()*.5;let b=null,bs=1e9;const hunters=this.A.filter(a=>a!=o&&a.kind=='oni'&&a.tgt==this.me).length;for(const q of R){let s=Math.hypot(q.x-o.x,q.z-o.z)+Math.min(3,Math.abs(q.f-o.f))*18;for(const w of this.A)if(w!=o&&w.kind=='oni'&&w.tgt==q)s+=14;if(q==o.tgt)s-=8;if(q.me)s=hunters<1+(this.t/40|0)?s*.45-20:s*.8;if(s<bs){bs=s;b=q}}o.tgt=b}
   const q=o.tgt;if(!q){this.acc(o,0,0,20,dt);return}const d=Math.hypot(q.x-o.x,q.z-o.z)+Math.abs(q.y-o.y)*3;o.near=d;
   let base=this.L.sp*o.sp*(this.mode=='run'?1+.06*this.t/TIME:this.L.help);
@@ -70,7 +70,7 @@ class Game{
  phys(o,dt){const n=this.n;if(o.out)return;let L=Math.hypot(o.vx,o.vz)*dt,k=Math.max(1,Math.ceil(L/.3));for(let i=0;i<k;i++){o.x+=o.vx*dt/k;o.z+=o.vz*dt/k;const bx=o.x,bz=o.z;if(n.push(o,R0)){const dx=o.x-bx,dz=o.z-bz,l=Math.hypot(dx,dz);if(l>1e-5){const c=(o.vx*dx+o.vz*dz)/l;if(c<0){o.vx-=c*dx/l;o.vz-=c*dz/l}}}for(const l of this.lifts)l.gate(o);n.settle(o)}
    const v=Math.hypot(o.vx,o.vz);if(v>.6&&!(o.stun>0)){let a=Math.atan2(o.vx,o.vz)-o.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));o.yaw+=a*Math.min(1,dt*(o.me?16:11))}o.v=v;o.ph+=dt*(v*(o.kind=='oni'?1.15:1.42)+(v<.3?1.6:0));
    // 引っかかったら道を選び直す
-   if(!o.me){o.stuck+=dt;if(o.stuck>1.2){const moved=Math.hypot(o.x-o.lx,o.z-o.lz);const want=o.kind=='oni'?o.tgt&&!o.stun:o.fl&&!o.hold&&!o.stun;if(moved<.7&&want&&!o.conv){o.jam=(o.jam||0)+1;o.path=null;o.rep=0;const c=n.near(o.x,o.z,o.f,o.y);if(c>=0){o.vx=(n.X[c]-o.x)*4+(this.r()-.5)*6;o.vz=(n.Z[c]-o.z)*4+(this.r()-.5)*6}this.jams=(this.jams||0)+1}else o.jam=0;o.stuck=0;o.lx=o.x;o.lz=o.z}}}
+   if(!o.me){o.stuck+=dt;if(o.stuck>1.2){const moved=Math.hypot(o.x-o.lx,o.z-o.lz);const want=o.kind=='oni'?o.tgt&&!o.stun:o.fl&&!o.hold&&!o.stun;if(moved<.7&&want&&!o.conv){o.jam=(o.jam||0)+1;o.path=null;o.rep=0;const c=n.near(o.x,o.z,o.f,o.y);if(c>=0){o.vx=(n.X[c]-o.x)*4+(this.r()-.5)*6;o.vz=(n.Z[c]-o.z)*4+(this.r()-.5)*6;/* 3回つづけて動けなければ、見えている近い道の点まで歩く速さで出す */if(o.jam>2&&!o.lift&&Math.hypot(n.X[c]-o.x,n.Z[c]-o.z)<3&&n.clear(o.x,o.z,n.X[c],n.Z[c],.3,o.f)){o.out=[n.X[c],n.Z[c],2];o.jam=0}}this.jams=(this.jams||0)+1}else o.jam=0;o.stuck=0;o.lx=o.x;o.lz=o.z}}}
  // 手がとどくか (上と下の階にいるときは、とどかない。s=通信のおくれを見こむゆとり)
  touch(a,b,r,s=0){return Math.abs(a.y-b.y)<1.6+s*.4&&Math.hypot(a.x-b.x,a.z-b.z)<r+s}
  // 間に壁や閉まったエレベーターの戸がないか。階がちがうときは、同じ1本の階段の上にいるか、どちらの階でも壁がないときだけとどく
@@ -82,7 +82,7 @@ class Game{
    else if(o.stun>0){o.stun=Math.max(0,o.stun-dt);this.acc(o,0,0,9,dt)}
    else if(o==m)this.drive(m,inp,dt);
    else if(o.kind=='oni')this.oniAI(o,R,dt);else this.runAI(o,dt)}
-  this.free(m,inp,dt);
+  this.free(m,inp,dt);for(const o of this.A)if(o!=m&&o.out)this.free(o,inp,dt);
   for(const l of this.lifts)l.step(dt,this.A,this.ev);
   // 動かして、壁から押し出す
   for(const o of this.A)this.phys(o,dt);

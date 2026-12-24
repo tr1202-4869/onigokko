@@ -42,7 +42,7 @@ class Ref extends Game{
   if(o.kind=='run'){for(const i of arr(m.o).slice(0,12)){const c=this.coins[i];if(c&&c.on&&this.touch(c,o,1.7,S)){c.on=false;c.back=T+VR.back;o.u+=VR.coin;this.note('coin',o.pid,i)}}
    if(m.h!=null&&!(o.sa>T)){const c=this.C[m.h];if(c&&!(c.stun>0)&&this.touch(c,o,1.3,S)){o.u=Math.max(0,o.u-VR.hit);o.su=T+VR.hStun;o.sa=T+VR.hSafe;c.stun=1.4;c.tgt=null;this.note('hit',o.pid,m.h)}}}
   for(const i of arr(m.f).slice(0,5)){const f=this.fans[i];if(f&&f.on&&o.w<3&&this.touch(f,o,1.8,S)){f.on=false;f.t=14;o.w++;this.note('fan',o.pid,i)}}
-  if(o.kind=='oni'&&m.c!=null){const q=this.at(m.c);if(q&&q!=o&&q.kind=='run'&&!(q.sa>T)&&this.touch(q,o,1.75,S)){q.u=Math.max(0,q.u-VR.tag);o.u+=VR.tag;o.tags++;this.swap(o,q,T);this.note('tag',o.pid,q.pid)}}}
+  if(o.kind=='oni'&&m.c!=null){const q=this.at(m.c);if(q&&q!=o&&q.kind=='run'&&!(q.sa>T)&&Math.abs(q.y-o.y)<2.9/* 上と下の階ではつかまえない。地面が高い所では階の差が3.2mほどになる */&&this.touch(q,o,1.75,S)){q.u=Math.max(0,q.u-VR.tag);o.u+=VR.tag;o.tags++;this.swap(o,q,T);this.note('tag',o.pid,q.pid)}}}
  swap(o,q,T){if(o){o.kind='run';o.sa=T+VR.safe;o.su=0}q.kind='oni';q.su=T+VR.stun;q.sa=0;for(const c of this.C)if(c.tgt==q)c.tgt=null}
  gustBy(o,T){o.w--;let k=0;const oni=o.kind=='oni';for(const a of this.A){if(a==o||a.gone||a.kind==o.kind||a.sa>T)continue;const dx=a.x-o.x,dz=a.z-o.z,d=Math.hypot(dx,dz);if(d>26||Math.abs(a.y-o.y)>2.5)continue;const u=d<.1?[1,0]:[dx/d,dz/d],p=(26-d*.5)*(oni?.55:1);if(a.pid==null){a.vx=u[0]*p;a.vz=u[1]*p;a.stun=3.4;a.path=null}else{a.q++;a.qx=r2(u[0]*p);a.qz=r2(u[1]*p);a.su=Math.max(a.su,T+(oni?VR.gStunO:VR.gStun))}k++}this.note('gust',o.pid,k)}
  drop(id){const o=this.at(id);if(!o)return;o.gone=true;const T=this.T,L=this.P.filter(a=>!a.gone);this.note('gone',id);for(const c of this.C)if(c.tgt==o)c.tgt=null;if(this.over)return;if(L.length<2)this.end('left');else if(o.kind=='oni'&&!L.some(a=>a.kind=='oni')){const q=L.reduce((a,b)=>b.u>a.u?b:a);this.swap(null,q,Math.max(0,T));this.note('newoni',q.pid)}}
@@ -52,7 +52,7 @@ class Ref extends Game{
  tick(T,dt){this.T=T;if(T<0||this.over)return;this.t=T;this.left=Math.max(0,TIME-T);this.budget=2;const R=this.runners();
   for(const o of this.P)if(!o.gone&&o.kind=='oni')o.ot+=dt;
   {const A=[...this.P.filter(o=>!o.gone),...this.C];for(const l of this.lifts)l.step(dt,A,[])}
-  for(const o of this.C){if(o.stun>0){o.stun=Math.max(0,o.stun-dt);this.acc(o,0,0,9,dt)}else this.oniAI(o,R,dt);this.phys(o,dt)}
+  for(const o of this.C){if(o.stun>0){o.stun=Math.max(0,o.stun-dt);this.acc(o,0,0,9,dt);o.out=null}else this.oniAI(o,R,dt);/* 引っかかって抜けられない学生を、近い道まで歩かせる (Game.step と同じ) */if(o.out)this.free(o,{x:0,z:0},dt);this.phys(o,dt)}
   for(const c of this.coins)if(!c.on&&T>c.back)c.on=true;
   for(const f of this.fans)if(!f.on&&(f.t-=dt)<=0){const p=this.far(...START,10,150);f.x=p[0];f.z=p[1];f.f=p[2];f.y=this.n.y(...p);f.on=true}
   if(T>=TIME)this.end('time')}
@@ -82,7 +82,7 @@ class VsGame extends Game{
  keep(o,t,a){const b=o.buf,l=b[b.length-1];if(l&&t<=l.t)return;b.push({t,x:inX(a[0]),z:inZ(a[1]),vx:inV(a[2]),vz:inV(a[3]),yaw:num(a[4]),dash:!!a[5],f:fl(a[6]),li:liN(a[7]),y:inY(a[8])});if(b.length>40)b.shift()}
  // ほかの人は少し前の時刻で、なめらかに動かす
  ghost(o,dt){const b=o.buf;if(!b.length)return;const t=this.T-VR.delay;while(b.length>2&&b[1].t<=t)b.shift();const p=b[0],q=b[1]||p;let k=q.t>p.t?(t-p.t)/(q.t-p.t):1;const far=Math.hypot(q.x-p.x,q.z-p.z)>14;
-  if(k>=1||far){const e=clamp(t-q.t,0,.25);o.x=q.x+q.vx*e;o.z=q.z+q.vz*e;o.vx=q.vx;o.vz=q.vz;o.yaw=q.yaw;o.f=q.f;o.li=q.li;o.y=q.y;if(e>0)this.n.push(o,R0);if(t-q.t>.6)o.vx=o.vz=0}
+  if(k>=1||far){const e=clamp(t-q.t,0,.25);o.x=q.x;o.z=q.z;o.vx=q.vx;o.vz=q.vz;o.yaw=q.yaw;o.f=q.f;o.li=q.li;o.y=q.y;/* 通信がおくれた分だけ先へ進める。30cmずつ押し出して、手すりや壁をつきぬけないように */if(e>0)for(let i=0,c=Math.max(1,Math.ceil(Math.hypot(q.vx,q.vz)*e/.3));i<c;i++){o.x+=q.vx*e/c;o.z+=q.vz*e/c;this.n.push(o,R0)}if(t-q.t>.6)o.vx=o.vz=0}
   else{k=clamp(k,0,1);o.x=mix(p.x,q.x,k);o.z=mix(p.z,q.z,k);o.vx=mix(p.vx,q.vx,k);o.vz=mix(p.vz,q.vz,k);let a=q.yaw-p.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));o.yaw=p.yaw+a*k;const s=k<.5?p:q;o.f=s.f;o.li=s.li;o.y=p.li<0&&q.li<0?mix(p.y,q.y,k):s.y}
   // エレベーターの中の人は、いつも箱といっしょに映す
   const E=this.lifts[o.li];if(E){E.carry(o);if(o==this.me)E.me=true}else{o.lift=false;this.n.settle(o)}
