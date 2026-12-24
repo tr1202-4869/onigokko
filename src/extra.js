@@ -16,14 +16,14 @@ const misOn=()=>!!G&&!G.vs&&!G.rule&&G.mode=='run'&&save.mis!==false;
 function misStep(){const g=G;if(!misOn()){return}if(MIS.g!=g)Object.assign(MIS,{g,go:null,next:MIS.from,n:0,done:0,last:MIS.last||0});const m=g.me;
  if(!MIS.go){if(g.t<MIS.next||g.left<18)return;const P=misPlaces();
   // 1つ目は正門から技術棟。2つ目からは、残り時間で間に合いそうなもの
-  let c=null;if(!MIS.n)c=MLIST[0];else{const L=MLIST.slice(1).map(q=>[q,Math.hypot(P[q[0]][0]-m.x,P[q[0]][1]-m.z)+Math.hypot(P[q[1]][0]-P[q[0]][0],P[q[1]][1]-P[q[0]][1])]).filter(([,d])=>d*1.35/8.5<g.left-4);if(!L.length){MIS.next=1e9;return}c=L[Math.random()*L.length|0][0]}
+  let c=null;if(!MIS.n&&Math.hypot(P.gate[0]-m.x,P.gate[1]-m.z)<230)c=MLIST[0];else{const L=MLIST.slice(1).map(q=>[q,Math.hypot(P[q[0]][0]-m.x,P[q[0]][1]-m.z)+Math.hypot(P[q[1]][0]-P[q[0]][0],P[q[1]][1]-P[q[0]][1])]).filter(([,d])=>d*1.35/8.5<g.left-4);if(!L.length){MIS.next=1e9;return}c=L[Math.random()*L.length|0][0]}
   MIS.n++;MIS.go={a:c[0],b:c[1],have:false};say(`ミッション　${MNAME[c[0]]}の荷物を${MNAME[c[1]]}へ`,3.4);snd.fan();return}
  const q=MIS.go,p=MPL[q.have?q.b:q.a];if(Math.abs(m.y)<1.6&&Math.hypot(p[0]-m.x,p[1]-m.z)<2.6){puff(p[0],m.y+1,p[1],18,{s:2.8,up:2.4,m:.6,r:.13,c:q.have?[.4,1,.6]:[1,.8,.3],a:.95,g:0});
   if(!q.have){q.have=true;snd.fan();say(`荷物を取った　${MNAME[q.b]}へ運ぼう`,2.4)}else{g.units+=MIS.r;MIS.done++;MIS.go=null;MIS.next=g.t+MIS.rest;for(let i=0;i<4;i++)setTimeout(()=>snd.coin(i+2),i*90);say(`ミッション成功　+${MIS.r}単位`,2.4)}}
  g.boost=MIS.go&&MIS.go.have?.95:1}
 const misGoal=()=>misOn()&&MIS.g==G&&MIS.go&&MPL?MPL[MIS.go.have?MIS.go.b:MIS.go.a]:null;
 // 荷物の箱と、目印の光の柱
-function misDraw(){const B=S.bx;if(!B)return;B.i=0;const p=misGoal();if(!p)return;const h=MIS.go.have,add=(x,y,z,a,w,ht,d,c)=>B.d.set([x,y,z,a,w,ht,d,0,...c,0],B.i++*12),box=(x,y,z,a)=>{add(x,y,z,a,.52,.40,.42,[.62,.42,.22]);add(x,y+.001,z,a,.10,.403,.424,[.85,.72,.45])};
+function misDraw(){const B=S.bx;if(!B)return;B.i=0;if(G&&G.rule=='jail')jailDraw(B);const p=misGoal();if(!p)return;const h=MIS.go.have,add=(x,y,z,a,w,ht,d,c)=>B.d.set([x,y,z,a,w,ht,d,0,...c,0],B.i++*12),box=(x,y,z,a)=>{add(x,y,z,a,.52,.40,.42,[.62,.42,.22]);add(x,y+.001,z,a,.10,.403,.424,[.85,.72,.45])};
  if(h){const m=G.me;box(m.x-Math.sin(m.yaw)*.12,m.y+1.98,m.z-Math.cos(m.yaw)*.12,m.yaw)}else box(p[0],.5+Math.sin(clock*2.4)*.1,p[1],clock*1.2);
  const c=h?[.35,1,.62]:[1,.78,.25],P=S.parts,k=P.d;for(let i=0;i<16&&P.i<P.max-2;i++){const y=(i+(clock*.9%1))*.85;k.set([p[0],y,p[1],.55,...c,.42*(1-y/14.5)],P.i++*8)}if(P.i<P.max)k.set([p[0],.05,p[1],1.5,...c,.5],P.i++*8)}
 function misHud(){const e=$('mis'),p=misGoal();if(!p){if(!e.hidden)e.hidden=true;return}e.hidden=false;const m=G.me,q=MIS.go;put('mist',`${q.have?MNAME[q.b]+'へ運ぶ':MNAME[q.a]+'の荷物を取る'}　${Math.round(Math.hypot(p[0]-m.x,p[1]-m.z))}m`);const a=(-angd(Math.atan2(p[0]-m.x,p[1]-m.z),fpOn()?fpYaw():cam.yaw)*57.3).toFixed(0);if(e.dg!=a){e.dg=a;$('misa').style.transform=`rotate(${a}deg)`}}
@@ -36,8 +36,8 @@ function bigDraw(){const bx=$('big').getBoundingClientRect(),dp=Math.min(2,devic
  const g=bigC.getContext('2d'),k=z*dp,X=x=>(x-x0)*k,Y=y=>(y-z0)*k,m=G.me,dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(X(x),Y(y),r*dp,0,TAU);g.fill()};g.setTransform(1,0,0,1,0,0);g.fillStyle='#17463a';g.fillRect(0,0,W,H);g.drawImage(base,X(GX0),Y(GZ0),GW*GS*k,GH*GS*k);
  const run=m.kind=='run';for(const c of G.coins)if(c.on)dot(c.x,c.z,1.5,'#ffd23a');for(const f of G.fans)if(f.on){dot(f.x,f.z,3.6,'#fff');dot(f.x,f.z,2.5,'#d3301c')}
  if(!LBS){const s=new Set;LBS=LAB().filter(l=>!s.has(l[0])&&s.add(l[0]))}g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const fs=Math.max(9,Math.min(12,z*17));g.font=`700 ${fs*dp}px "Zen Kaku Gothic New",sans-serif`;const used=[];for(const[t,x,y]of LBS){const w=g.measureText(t).width/2,q=[clamp(X(x),w+3,W-w-3),Y(y)];if(used.some(u=>Math.abs(u[0]-q[0])<u[2]+w&&Math.abs(u[1]-q[1])<fs*dp*1.05))continue;used.push([...q,w]);g.lineWidth=3*dp;g.strokeStyle='#fffaf0';g.fillStyle='#2a2620';g.strokeText(t,...q);g.fillText(t,...q)}
- for(const a of G.A){if(a==m||a.gone||a.kind=='oni'&&run)continue;if(a.ice){dot(a.x,a.z,5.2,'#1a4fa0');dot(a.x,a.z,3.8,'#eafaff');continue}dot(a.x,a.z,4.4,'#1d1a16');dot(a.x,a.z,3.2,a.kind=='oni'?'#ff9a3a':'#7fd0ff')}
- if(run){const al=pingA();if(al>0){g.globalAlpha=al;for(const o of PING.L){dot(o.x,o.z,6.6,'#1d1a16');dot(o.x,o.z,5,'#ff3b1f')}g.globalAlpha=1}}
+ for(const a of G.A){if(a==m||a.gone||a.kind=='oni'&&run||a.ice&&G.rule=='jail')continue;if(a.ice){dot(a.x,a.z,5.2,'#1a4fa0');dot(a.x,a.z,3.8,'#eafaff');continue}dot(a.x,a.z,4.4,'#1d1a16');dot(a.x,a.z,3.2,a.kind=='oni'?'#ff9a3a':G.can(m,a)?'#7fd0ff':'#8d948f')}
+ if(G.rule=='jail')jailBig(g,X,Y,dp,fs);if(run){const al=pingA();if(al>0){g.globalAlpha=al;for(const o of PING.L){dot(o.x,o.z,6.6,'#1d1a16');dot(o.x,o.z,5,'#ff3b1f')}g.globalAlpha=1}}
  const p=misGoal();if(p){const r=7+2*Math.sin(clock*5);g.strokeStyle='#fff';g.lineWidth=5*dp;g.beginPath();g.arc(X(p[0]),Y(p[1]),r*dp,0,TAU);g.stroke();g.strokeStyle=MIS.go.have?'#1f9a5a':'#e08a00';g.lineWidth=3*dp;g.stroke()}
  g.save();g.translate(X(m.x),Y(m.z));g.scale(dp*1.25,dp*1.25);g.rotate(Math.PI-m.yaw);g.fillStyle='#e8541e';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-9);g.lineTo(6,6.5);g.lineTo(0,3.4);g.lineTo(-6,6.5);g.closePath();g.stroke();g.fill();g.restore()}
 $('mapbox').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();bigMap(!bigOn)});$('big').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();bigMap(false)});

@@ -1,5 +1,5 @@
 // ---------- ルール ----------
-const LEVELS=[{n:'やさしい',oni:2,sp:6.5,wind:2,help:.92,run:6.2},{n:'ふつう',oni:3,sp:7.2,wind:1,help:.86,run:6.7},{n:'鬼むず',oni:5,sp:8,wind:1,help:.78,run:7.2}];
+const LEVELS=[{n:'やさしい',oni:2,sp:6,wind:2,help:.92,run:6.2},{n:'ふつう',oni:3,sp:7.2,wind:1,help:.86,run:6.7},{n:'鬼むず',oni:5,sp:7.2,wind:1,help:.78,run:7.2}];
 const TIME=120,COINS=62,RUN=8,DASH=11.4,R0=.45;
 // ---------- エレベーター ----------
 // 前に立つと来て、乗って階をえらぶと動く。閉まっているのは動くあいだだけで、着いた階では乗っている人がいるかぎり開いている。
@@ -27,12 +27,12 @@ class Game{
  // 自分が乗っているか、いちばん近いエレベーター
  get lift(){const m=this.me;let b=null,d=1e9;for(const l of this.lifts){if(l.me)return l;const p=l.loc(m),e=Math.hypot(p[0]-l.E.X,p[1]-l.E.Z);if(e<d){d=e;b=l}}return b}
  constructor(nav,mode,level,rand=Math.random,rule='',time=TIME){this.rule=rule;this.time=time;this.n=nav;this.mode=mode;this.L=LEVELS[level];this.level=level;this.r=rand;this.t=0;this.left=time;this.over=null;this.ev=[];this.units=0;this.caught=0;this.flT=0;this.A=[];this.coins=[];this.fans=[];this.wind=this.L.wind;this.id=0;this.gust=0;this.best=0;this.lifts=IN.EV.map(E=>new Lift(E));
-  const P=this.me=this.mk(START[0],START[1],0,mode=='run'||mode=='walk'?'run':'oni',true);P.yaw=Math.PI;
+  this.S0=mode=='walk'?START:startAt(nav,rand,rule);const P=this.me=this.mk(...this.S0,0,mode=='run'||mode=='walk'?'run':'oni',true);P.yaw=mode=='walk'?Math.PI:faceOpen(nav,P.x,P.z);
   const far=(x,z,a,b,sep=0)=>{for(let i=0;i<400;i++){const c=this.r()*nav.N|0,X=nav.X[c],Z=nav.Z[c],d=Math.hypot(X-x,Z-z);if(nav.F[c]>1&&this.r()<.8)continue;/* 上の階ばかりにならないように */if(d>a&&d<b&&nav.T[c]<2&&nav.dist(X,Z,nav.F[c])>(nav.T[c]?.7:1.2)&&!this.A.some(o=>Math.hypot(o.x-X,o.z-Z)<sep))return[X,Z,nav.F[c]]}const c=this.r()*nav.N|0;return[nav.X[c],nav.Z[c],nav.F[c]]};this.far=far;
-  if(rule)this.cast(far);else if(mode=='run'){for(let i=0;i<this.L.oni;i++)this.mk(...far(...START,62,115,30),'oni');for(let i=0;i<7;i++)this.mk(...far(...START,i<3?6:25,i<3?22:120,6),'run')}
-  else if(mode=='walk'){nav.F0.fill(999);for(let i=0;i<10;i++)this.mk(...far(...START,12,200,14),'run')}
-  else for(let i=0;i<8;i++)this.mk(...far(...START,i<2?22:40,i<2?40:160,12),'run');
-  if(mode=='run'||rule=='swap')this.layCoins();if(mode!='walk')for(let i=0;i<5;i++){const p=far(...START,25+i*18,60+i*30);this.fans.push({x:p[0],z:p[1],f:p[2],y:nav.y(...p),on:true,t:0})}}
+  if(rule)this.cast(far);else if(mode=='run'){for(let i=0;i<this.L.oni;i++)this.mk(...far(...this.S0,62,115,30),'oni');for(let i=0;i<7;i++)this.mk(...far(...this.S0,i<3?6:25,i<3?22:120,6),'run')}
+  else if(mode=='walk'){nav.F0.fill(999);for(let i=0;i<10;i++)this.mk(...far(...this.S0,12,200,14),'run')}
+  else for(let i=0;i<8;i++)this.mk(...far(...this.S0,i<2?22:40,i<2?40:160,12),'run');
+  if(mode=='run'||rule=='swap')this.layCoins();if(mode!='walk')for(let i=0;i<5;i++){const p=far(...this.S0,25+i*18,60+i*30);this.fans.push({x:p[0],z:p[1],f:p[2],y:nav.y(...p),on:true,t:0})}}
  mk(x,z,f,kind,me=false){const o={x,z,f,y:this.n.y(x,z,f),vx:0,vz:0,yaw:this.r()*6.28,kind,me,id:this.id++,stun:0,ph:this.r()*6,sta:1,rest:0,path:null,pi:0,rep:this.r()*.5,tgt:null,tt:0,reach:0,conv:0,c:this.A.length,sp:.95+this.r()*.1,wait:this.r()*2,stuck:0,lx:x,lz:z,sprint:1,near:99};this.n.settle(o);this.A.push(o);return o}
  layCoins(){const n=this.n,out=[];let g=0;while(out.length<COINS&&g++<500){const a=this.r()*n.N|0,b=this.r()*n.N|0,ax=n.X[a],az=n.Z[a],bx=n.X[b],bz=n.Z[b],d=Math.hypot(ax-bx,az-bz);if((n.F[a]>1||n.F[b]>1)&&this.r()<.85)continue;if(d<18||d>60||out.some(c=>Math.hypot(c.x-ax,c.z-az)<(g<200?26:12)))continue;const p=n.path(ax,az,n.F[a],bx,bz,n.F[b]);if(!p||p.length>70)continue;let acc=5,k=0;for(let i=1;i<p.length&&k<6&&out.length<COINS;i++){acc+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(acc>=5){if(!out.some(c=>c.f==p[i][2]&&Math.hypot(c.x-p[i][0],c.z-p[i][1])<4)&&!n.stair(p[i][0],p[i][1],p[i][2]*FH)){out.push({x:p[i][0],z:p[i][1],f:p[i][2],y:n.y(...p[i]),on:true});k++}acc=0}}}
   while(out.length<COINS){const c=this.r()*n.N|0;out.push({x:n.X[c],z:n.Z[c],f:n.F[c],y:n.y(n.X[c],n.Z[c],n.F[c]),on:true})}this.coins=out}
@@ -47,13 +47,13 @@ class Game{
   const p=o.path;if(!p||!p.length){this.go(o,x,z,sp*.6,dt,acc);return}
   // いちばん先の、まっすぐ行ける点へ
   let k=Math.min(o.pi+7,p.length-1);while(k>o.pi&&(p[k][2]!=o.f||p[k][3]!=null&&Math.abs(p[k][3]-o.y)>2.2||!n.clear(o.x,o.z,p[k][0],p[k][1],.42,o.f)))k--;o.pi=k;if(k<p.length-1&&Math.hypot(p[k][0]-o.x,p[k][1]-o.z)<(p.fine?.3:.8))o.pi++;this.go(o,p[o.pi][0],p[o.pi][1],sp,dt,acc)}
- oniAI(o,R,dt){if(this.rule=='ice'&&this.guard(o,R,dt))return;o.tt-=dt;if(!o.tgt||o.tgt.kind!='run'||o.tgt.conv||o.tgt.ice||o.tgt.safe>0||o.tt<=0){o.tt=.7+this.r()*.5;let b=null,bs=1e9;const hunters=this.A.filter(a=>a!=o&&a.kind=='oni'&&a.tgt==this.me).length;for(const q of R){if(q.safe>0)continue;let s=Math.hypot(q.x-o.x,q.z-o.z)+Math.min(3,Math.abs(q.f-o.f))*18;for(const w of this.A)if(w!=o&&w.kind=='oni'&&w.tgt==q)s+=14;if(q==o.tgt)s-=8;if(q.me)s=hunters<1+(this.t*(TIME/this.time)/40|0)?s*.45-20:s*.8;if(s<bs){bs=s;b=q}}o.tgt=b}
+ oniAI(o,R,dt){if(this.team()&&this.guard(o,R,dt))return;o.tt-=dt;if(!o.tgt||o.tgt.kind!='run'||o.tgt.conv||o.tgt.ice||o.tgt.safe>0||o.tt<=0){o.tt=.7+this.r()*.5;let b=null,bs=1e9;const hunters=this.A.filter(a=>a!=o&&a.kind=='oni'&&a.tgt==this.me).length;for(const q of R){if(q.safe>0||!this.can(o,q))continue;let s=Math.hypot(q.x-o.x,q.z-o.z)+Math.min(3,Math.abs(q.f-o.f))*18;for(const w of this.A)if(w!=o&&w.kind=='oni'&&w.tgt==q)s+=14;if(q==o.tgt)s-=8;if(q.me)s=hunters<1+(this.t*(TIME/this.time)/40|0)?s*.45-20:s*.8;if(s<bs){bs=s;b=q}}o.tgt=b}
   const q=o.tgt;if(!q){this.acc(o,0,0,20,dt);return}const d=Math.hypot(q.x-o.x,q.z-o.z)+Math.abs(q.y-o.y)*3;o.near=d;
   let base=this.L.sp*o.sp*(this.mode=='run'||this.rule=='swap'?1+.06*this.t/this.time:this.L.help)*(this.qo||1);
-  if(d<15&&o.sprint>0&&!o.rest){base*=1.2;o.sprint-=dt/2.2;if(o.sprint<=0)o.rest=2.6}else if(o.rest>0){o.rest=Math.max(0,o.rest-dt);base*=.84;if(!o.rest)o.sprint=1}
+  if(d<ST.near&&o.sprint>0&&!o.rest){base*=ST.q;o.sprint-=dt/ST.cpu;if(o.sprint<=0)o.rest=ST.rest}else if(o.rest>0){o.rest=Math.max(0,o.rest-dt);base*=.84;if(!o.rest)o.sprint=1}
   const k=o.id%2&&d>6?Math.min(1.3,d/14):Math.min(.25,d/30);let x=q.x+q.vx*k,z=q.z+q.vz*k;if(this.n.dist(x,z,q.f)<.5||!this.n.clear(q.x,q.z,x,z,.3,q.f)){x=q.x;z=q.z}
   o.reach+=((d<7?1:0)-o.reach)*Math.min(1,dt*8);o.ty=q.y;this.follow(o,x,z,q.f,base,dt,19)}
- runAI(o,dt){if(this.rule=='ice'&&this.rescue(o,dt))return;const n=this.n,c=n.near(o.x,o.z,o.f,o.y),d=n.F0[c];o.near=d;const scared=d<(o.fl?46:32);
+ runAI(o,dt){if(this.team()&&this.rescue(o,dt))return;const n=this.n,c=n.near(o.x,o.z,o.f,o.y),d=n.F0[c];o.near=d;const scared=d<(o.fl?46:32);
   if(scared){o.fl=true;o.sta=Math.max(0,o.sta-dt/9);let k=c,b=n.F1[c];for(let i=0;i<7;i++){let m=-1;for(let e=n.at[k];e<n.at[k+1];e++){const q=n.to[e];if(n.F1[q]<b){b=n.F1[q];m=q}}if(m<0)break;if(i>0&&(n.F[m]!=o.f||!n.lvl(m,o.y)||!n.clear(o.x,o.z,n.X[m],n.Z[m],.42,o.f)))break;k=m;if(n.F[m]!=o.f)break}
    const sp=this.L.run*o.sp*(.84+.24*o.sta)*(this.qr||1);if(k==c&&d<9){// 追いつめられたら、わきをすり抜ける
      let q=null,m=1e9;for(const a of this.A)if(a.kind=='oni'){const e=Math.hypot(a.x-o.x,a.z-o.z)+Math.abs(a.y-o.y)*2;if(e<m){m=e;q=a}}if(q){const s=o.id%2?1:-1,ux=(o.x-q.x)/m,uz=(o.z-q.z)/m;o.hold=false;this.go(o,o.x+ux-uz*s*1.5,o.z+uz+ux*s*1.5,sp,dt,26);return}}
@@ -65,7 +65,7 @@ class Game{
   if(Math.hypot(inp.x,inp.z)<.4)return;b.t+=dt;b.d|=1<<((Math.atan2(inp.z,inp.x)/Math.PI*4+8.5|0)%8);let c=0;for(let i=0;i<8;i++)c+=b.d>>i&1;
   if(b.t>2.5&&c>2&&[0,1,2,3].some(i=>(b.d>>i&1)&&(b.d>>i+4&1))){const k=n.near(m.x,m.z,m.f,m.y);if(k>=0&&Math.hypot(n.X[k]-m.x,n.Z[k]-m.z)<4){m.out=[n.X[k],n.Z[k],2];this.ev.push(['free'])}b.t=b.d=0}}
  // 人が動かす1人ぶん。 inp: {x,z}=世界座標での向き(長さ0..1), dash
- drive(m,inp,dt){let s=Math.hypot(inp.x,inp.z),dash=inp.dash&&s>.3&&!m.tired;if(dash){m.sta-=dt/3;if(m.sta<=0){m.sta=0;m.tired=true;this.ev.push(['tired'])}}else{m.sta=Math.min(1,m.sta+dt/(s>.3?6:3.6));if(m.sta>.3)m.tired=false}m.dash=dash;const v=(dash?DASH:RUN*(m.tired?.94:1))*(m.kind=='oni'?1.04:1)*(this.boost||1);if(s>1){inp={x:inp.x/s,z:inp.z/s};s=1}this.acc(m,inp.x*v,inp.z*v,s>.05?46:38,dt)}
+ drive(m,inp,dt){let s=Math.hypot(inp.x,inp.z),dash=inp.dash&&s>.3&&!m.tired;if(dash){m.sta-=dt/(m.kind=='oni'?ST.oni:3);if(m.sta<=0){m.sta=0;m.tired=true;this.ev.push(['tired'])}}else{m.sta=Math.min(1,m.sta+dt/(m.kind=='oni'?s>.3?ST.on1:ST.on2:s>.3?6:3.6));if(m.sta>=1)m.tired=false}m.dash=dash;const v=(dash?DASH*(m.kind=='oni'?ST.k:1):RUN*(m.tired?.94:1))*(m.kind=='oni'?1.04:1)*(this.boost||1);if(s>1){inp={x:inp.x/s,z:inp.z/s};s=1}this.acc(m,inp.x*v,inp.z*v,s>.05?46:38,dt)}
  // 1人ぶん動かして、壁から押し出す
  phys(o,dt){const n=this.n;if(o.out)return;let L=Math.hypot(o.vx,o.vz)*dt,k=Math.max(1,Math.ceil(L/.3));for(let i=0;i<k;i++){o.x+=o.vx*dt/k;o.z+=o.vz*dt/k;const bx=o.x,bz=o.z;if(n.push(o,R0)){const dx=o.x-bx,dz=o.z-bz,l=Math.hypot(dx,dz);if(l>1e-5){const c=(o.vx*dx+o.vz*dz)/l;if(c<0){o.vx-=c*dx/l;o.vz-=c*dz/l}}}for(const l of this.lifts)l.gate(o);n.settle(o)}
    const v=Math.hypot(o.vx,o.vz);if(v>.6&&!(o.stun>0)){let a=Math.atan2(o.vx,o.vz)-o.yaw;a=Math.atan2(Math.sin(a),Math.cos(a));o.yaw+=a*Math.min(1,dt*(o.me?16:11))}o.v=v;o.ph+=dt*(v*(o.kind=='oni'?1.15:1.42)+(v<.3?1.6:0));
@@ -78,7 +78,7 @@ class Game{
  step(dt,inp){if(this.over)return;if(this.rule||this.mode!='oni'||this.A.some(a=>a.kind=='run'&&!a.conv))this.t+=dt;/* 最後の1人をつかまえたら時計を止める */this.left=Math.max(0,this.time-this.t);this.budget=2;const n=this.n,m=this.me;this.gust*=Math.exp(-dt*1.1);
   const R=this.runners(),O=this.onis();this.flT-=dt;if(this.flT<=0&&O.length){this.flT=.45;n.flee(O)}
   for(const o of this.A){if(o.safe>0)o.safe=Math.max(0,o.safe-dt);
-   if(o.ice){o.stun=0;this.acc(o,0,0,30,dt);if(o==m)m.sta=Math.min(1,m.sta+dt/3.6)}
+   if(o.ice){o.stun=0;if(o==m&&this.rule=='jail')this.drive(m,{x:inp.x*.45,z:inp.z*.45},dt);else{this.acc(o,0,0,30,dt);if(o==m)m.sta=Math.min(1,m.sta+dt/3.6)}}
    else if(o.conv>0){o.conv-=dt;o.stun=Math.max(0,Math.min(o.stun-dt,o.conv));this.acc(o,0,0,30,dt);if(o.conv<=0){o.conv=0;o.kind='oni';o.tgt=null;o.path=null;o.rest=1.2;this.ev.push(['turn',o])}}
    else if(o.stun>0){o.stun=Math.max(0,o.stun-dt);this.acc(o,0,0,9,dt)}
    else if(o==m)this.drive(m,inp,dt);
@@ -92,7 +92,7 @@ class Game{
   // はなした先が壁の中なら、もう一度押し出す
   for(const o of this.A)if(o.nud){o.nud=false;n.push(o,R0);for(const l of this.lifts)l.gate(o);n.settle(o)}
   // つかまえる
-  for(const o of O){if(o.stun>0)continue;for(const q of R){if(q.conv||q.ice||q.safe>0||q.kind!='run')continue;if(Math.abs(o.y-q.y)<1.5&&Math.hypot(o.x-q.x,o.z-q.z)<(o.me?1.75:1.3)&&this.see(o,q)){if(this.rule){this.tagged(o,q);if(o.kind!='oni')break;continue}if(q.me){this.over={win:false,by:o};o.reach=1;this.ev.push(['over',o]);return}q.conv=1.7;q.tgt=null;q.path=null;o.tgt=null;this.caught++;if(o.me)this.mine=(this.mine||0)+1;this.ev.push(['catch',q,o])}}}
+  for(const o of O){if(o.stun>0)continue;for(const q of R){if(q.conv||q.ice||q.safe>0||q.kind!='run'||!this.can(o,q))continue;if(Math.abs(o.y-q.y)<1.5&&Math.hypot(o.x-q.x,o.z-q.z)<(o.me?1.75:1.3)&&this.see(o,q)){if(this.rule){this.tagged(o,q);if(o.kind!='oni')break;continue}if(q.me){this.over={win:false,by:o};o.reach=1;this.ev.push(['over',o]);return}q.conv=1.7;q.tgt=null;q.path=null;o.tgt=null;this.caught++;if(o.me)this.mine=(this.mine||0)+1;this.ev.push(['catch',q,o])}}}
   for(const c of this.coins)if(c.on&&m.kind=='run'&&!m.ice&&Math.abs(c.y-m.y)<1.6&&Math.hypot(c.x-m.x,c.z-m.z)<1.7){c.on=false;this.units+=2;this.ev.push(['coin',c])}
   for(const f of this.fans){if(!f.on){f.t-=dt;if(f.t<=0){const p=this.far(m.x,m.z,40,140);f.x=p[0];f.z=p[1];f.f=p[2];f.y=n.y(...p);f.on=true}}else if(this.wind<3&&!m.ice&&Math.abs(f.y-m.y)<1.6&&Math.hypot(f.x-m.x,f.z-m.z)<1.8){f.on=false;f.t=14;this.wind++;this.ev.push(['fan',f])}}
   if(this.rule)this.judge(dt);else if(this.mode=='run'){if(this.left<=0){this.over={win:true};this.ev.push(['over'])}}
