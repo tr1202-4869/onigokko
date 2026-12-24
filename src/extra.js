@@ -12,7 +12,7 @@ const MNAME={gate:'正門',tech:'技術棟',lib:'図書館',din2:'第二食堂',
 function misPlaces(){if(MPL)return MPL;const n=S.nav;MPL={};const snap=(x,z)=>{let b=null,bd=1e9;for(let i=0;i<n.N;i++){if(n.F[i]||n.bld(n.X[i],n.Z[i],0)>=0||n.dist(n.X[i],n.Z[i],0)<1)continue;const d=Math.hypot(n.X[i]-x,n.Z[i]-z);if(d<bd){bd=d;b=[n.X[i],n.Z[i]]}}return b};
  MPL.gate=snap(-127,250);for(const G of IN.B)if(MNAME[G.b.k]){const L=G.doors.filter(d=>!d.f).map(d=>snap(d.p[0]+d.n[0]*4,d.p[1]+d.n[1]*4)).filter(p=>p&&n.path(...START,0,p[0],p[1],0));L.sort((a,b)=>Math.hypot(a[0]-START[0],a[1]-START[1])-Math.hypot(b[0]-START[0],b[1]-START[1]));if(L.length)MPL[G.b.k]=L[0]}
  if(WALK[1].at||(walkSpots(),WALK[1].at))MPL.tech=snap(WALK[1].at[0],WALK[1].at[1]);return MPL}
-const misOn=()=>!!G&&!G.vs&&G.mode=='run'&&save.mis!==false;
+const misOn=()=>!!G&&!G.vs&&!G.rule&&G.mode=='run'&&save.mis!==false;
 function misStep(){const g=G;if(!misOn()){return}if(MIS.g!=g)Object.assign(MIS,{g,go:null,next:MIS.from,n:0,done:0,last:MIS.last||0});const m=g.me;
  if(!MIS.go){if(g.t<MIS.next||g.left<18)return;const P=misPlaces();
   // 1つ目は正門から技術棟。2つ目からは、残り時間で間に合いそうなもの
@@ -36,7 +36,7 @@ function bigDraw(){const bx=$('big').getBoundingClientRect(),dp=Math.min(2,devic
  const g=bigC.getContext('2d'),k=z*dp,X=x=>(x-x0)*k,Y=y=>(y-z0)*k,m=G.me,dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(X(x),Y(y),r*dp,0,TAU);g.fill()};g.setTransform(1,0,0,1,0,0);g.fillStyle='#17463a';g.fillRect(0,0,W,H);g.drawImage(base,X(GX0),Y(GZ0),GW*GS*k,GH*GS*k);
  const run=m.kind=='run';for(const c of G.coins)if(c.on)dot(c.x,c.z,1.5,'#ffd23a');for(const f of G.fans)if(f.on){dot(f.x,f.z,3.6,'#fff');dot(f.x,f.z,2.5,'#d3301c')}
  if(!LBS){const s=new Set;LBS=LAB().filter(l=>!s.has(l[0])&&s.add(l[0]))}g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';const fs=Math.max(9,Math.min(12,z*17));g.font=`700 ${fs*dp}px "Zen Kaku Gothic New",sans-serif`;const used=[];for(const[t,x,y]of LBS){const w=g.measureText(t).width/2,q=[clamp(X(x),w+3,W-w-3),Y(y)];if(used.some(u=>Math.abs(u[0]-q[0])<u[2]+w&&Math.abs(u[1]-q[1])<fs*dp*1.05))continue;used.push([...q,w]);g.lineWidth=3*dp;g.strokeStyle='#fffaf0';g.fillStyle='#2a2620';g.strokeText(t,...q);g.fillText(t,...q)}
- for(const a of G.A){if(a==m||a.gone||a.kind=='oni'&&run)continue;dot(a.x,a.z,4.4,'#1d1a16');dot(a.x,a.z,3.2,a.kind=='oni'?'#ff9a3a':'#7fd0ff')}
+ for(const a of G.A){if(a==m||a.gone||a.kind=='oni'&&run)continue;if(a.ice){dot(a.x,a.z,5.2,'#1a4fa0');dot(a.x,a.z,3.8,'#eafaff');continue}dot(a.x,a.z,4.4,'#1d1a16');dot(a.x,a.z,3.2,a.kind=='oni'?'#ff9a3a':'#7fd0ff')}
  if(run){const al=pingA();if(al>0){g.globalAlpha=al;for(const o of PING.L){dot(o.x,o.z,6.6,'#1d1a16');dot(o.x,o.z,5,'#ff3b1f')}g.globalAlpha=1}}
  const p=misGoal();if(p){const r=7+2*Math.sin(clock*5);g.strokeStyle='#fff';g.lineWidth=5*dp;g.beginPath();g.arc(X(p[0]),Y(p[1]),r*dp,0,TAU);g.stroke();g.strokeStyle=MIS.go.have?'#1f9a5a':'#e08a00';g.lineWidth=3*dp;g.stroke()}
  g.save();g.translate(X(m.x),Y(m.z));g.scale(dp*1.25,dp*1.25);g.rotate(Math.PI-m.yaw);g.fillStyle='#e8541e';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-9);g.lineTo(6,6.5);g.lineTo(0,3.4);g.lineTo(-6,6.5);g.closePath();g.stroke();g.fill();g.restore()}
